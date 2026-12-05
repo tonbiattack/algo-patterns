@@ -298,7 +298,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <span className="num">06</span>境界値テスト
         </h2>
         <p>
-          次の入力を試すと、境界で何が起きるかを確かめられる。「この入力を試す」を押すと入力欄に入る。
+          次の入力を試すと、境界で何が起きるかを確かめられる。「試す」を押すと入力欄に入る。
         </p>
         <ul className="case-list">
           {lesson.cases.map((testCase) => (
@@ -306,8 +306,13 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               <span className="case-list__label">{testCase.label}</span>
               <code>{testCase.input}</code>
               <span className="case-list__expect">→ {testCase.expect}</span>
-              <button type="button" className="btn btn--ghost btn--sm" onClick={() => commit(testCase.input)}>
-                この入力を試す
+              <button
+                type="button"
+                className="btn btn--ghost btn--sm"
+                aria-label={`${testCase.input} を入力欄に入れて再生する`}
+                onClick={() => commit(testCase.input)}
+              >
+                試す
               </button>
             </li>
           ))}
