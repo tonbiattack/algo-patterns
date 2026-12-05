@@ -119,6 +119,14 @@ src/
 - **ルーティングは HashRouter**。GitHub Pages のサブパスでも、教材の直接 URL を開ける。
 - **色だけに頼らない**。凡例・ラベル・点線・バッジを併用し、コントラスト比を確保する。
 
+## アクセス解析
+
+公開サイトは [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) で訪問状況だけを計測しています。
+
+- Cookie を使わず、個人を特定する情報は収集しません。
+- 教材の入力内容・コード・学習履歴（`localStorage`）は送信しません。
+- 解析用スクリプトは `index.html` の末尾にあり、`data-cf-beacon` のトークンで識別します。別の環境でフォークする場合は、自分の Cloudflare のトークンに置き換えてください。
+
 ## ライセンス
 
 [MIT](LICENSE) © 2026 tonbiattack
