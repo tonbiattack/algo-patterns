@@ -1,0 +1,368 @@
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { CATEGORY_MAP, type Lesson } from '../engine/lesson';
+import type { Frame, Trace } from '../engine/types';
+import { usePlayer } from '../hooks/usePlayer';
+import { useProgress } from '../hooks/useProgress';
+import { getLesson, LESSON_BY_ID } from '../lessons';
+import { CodePane } from '../components/CodePane';
+import { DifficultyBadge } from '../components/DifficultyBadge';
+import { InputEditor } from '../components/InputEditor';
+import { Player } from '../components/Player';
+import { RichText } from '../components/RichText';
+import { Stage } from '../components/viz/Stage';
+import { ChevronLeft } from '../components/icons';
+
+const FALLBACK_FRAME: Frame = {
+  caption: '入力を読み取れませんでした。入力欄を直して「更新」を押してください。',
+};
+
+function safeRun(lesson: Lesson, raw: string): { trace?: Trace; error?: string } {
+  try {
+    return { trace: lesson.run(raw) };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : '入力の解析に失敗しました。' };
+  }
+}
+
+function LessonView({ lesson }: { lesson: Lesson }) {
+  const initial = useMemo(() => safeRun(lesson, lesson.defaultInput), [lesson]);
+  const [input, setInput] = useState(lesson.defaultInput);
+  const [trace, setTrace] = useState<Trace | null>(initial.trace ?? null);
+  const [error, setError] = useState<string | undefined>(initial.error);
+  const { markSeen, seen } = useProgress();
+
+  const player = usePlayer(trace?.steps.length ?? 1, {
+    baseInterval: 1100,
+    resetKey: `${lesson.id}|${input}`,
+  });
+
+  const commit = (next: string) => {
+    const result = safeRun(lesson, next);
+    if (result.trace) {
+      setTrace(result.trace);
+      setError(undefined);
+      setInput(next);
+    } else {
+      setError(result.error);
+    }
+  };
+
+  const step = trace?.steps[player.index];
+  const atEnd = Boolean(trace) && player.index === trace!.steps.length - 1;
+
+  useEffect(() => {
+    if (atEnd && trace && trace.steps.length > 1) markSeen(lesson.id);
+  }, [atEnd, lesson.id, markSeen, trace]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        player.next();
+        event.preventDefault();
+      } else if (event.key === 'ArrowLeft') {
+        player.prev();
+        event.preventDefault();
+      } else if (event.key === ' ') {
+        player.toggle();
+        event.preventDefault();
+      } else if (event.key === 'Home') {
+        player.seek(0);
+        event.preventDefault();
+      } else if (event.key === 'End') {
+        player.seek(player.lastIndex);
+        event.preventDefault();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [player]);
+
+  const category = CATEGORY_MAP.get(lesson.category);
+  const related = (lesson.related ?? [])
+    .map((id) => LESSON_BY_ID[id])
+    .filter((item): item is Lesson => Boolean(item));
+
+  return (
+    <div className="shell">
+      <nav className="breadcrumbs" aria-label="パンくず">
+        <Link to="/lessons">図鑑</Link>
+        <span aria-hidden="true">/</span>
+        <span>{category?.label}</span>
+        <span aria-hidden="true">/</span>
+        <span>{String(lesson.plate).padStart(3, '0')}</span>
+      </nav>
+
+      <header className="lesson-head">
+        <div className="plate-line">
+          <b>PLATE {String(lesson.plate).padStart(3, '0')}</b>
+          <span className="dot" aria-hidden="true">
+            ·
+          </span>
+          <span>{lesson.pattern}</span>
+          <span className="dot" aria-hidden="true">
+            ·
+          </span>
+          <DifficultyBadge level={lesson.difficulty} />
+          {seen.includes(lesson.id) ? <span className="tag">読了</span> : null}
+        </div>
+        <h1>{lesson.title}</h1>
+        <p className="lesson-head__summary">
+          <RichText text={lesson.summary} />
+        </p>
+        <div className="lesson-tags">
+          {lesson.tags.map((tag) => (
+            <span className="tag" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      </header>
+
+      <div className="lesson-grid">
+        <div>
+          <div className="viz-stack">
+            <Stage
+              frame={step?.frame ?? FALLBACK_FRAME}
+              title="実行の様子"
+              meta={
+                trace
+                  ? `STEP ${String(player.index + 1).padStart(2, '0')} / ${String(trace.steps.length).padStart(2, '0')}`
+                  : '入力エラー'
+              }
+            />
+            {step ? (
+              <>
+                <div className="vars">
+                  {(step.vars ?? []).map((item) => (
+                    <span className="var" key={item.name} data-tone={item.tone ?? 'muted'}>
+                      <span className="var__name">{item.name}</span>
+                      <span className="var__value">{item.value}</span>
+                    </span>
+                  ))}
+                </div>
+                <div className="note">
+                  <span className="note__label">いま何をしているか</span>
+                  <p className="note__text">
+                    <RichText text={step.note} />
+                  </p>
+                  {step.detail ? (
+                    <p className="note__detail">
+                      <RichText text={step.detail} />
+                    </p>
+                  ) : null}
+                  {atEnd && trace ? (
+                    <p className="note__output">
+                      <span className="output">
+                        出力 <b>{trace.output}</b>
+                      </span>
+                    </p>
+                  ) : null}
+                </div>
+              </>
+            ) : null}
+            <Player controls={player} label={`${lesson.title}の再生`} />
+            <InputEditor
+              spec={lesson.inputSpec}
+              value={input}
+              presets={lesson.presets}
+              onCommit={commit}
+              error={error}
+            />
+          </div>
+
+          <p className="kbd-hint">
+            <kbd>←</kbd> <kbd>→</kbd> で一手ずつ、<kbd>Space</kbd> で再生 / 停止、<kbd>Home</kbd> で先頭へ。
+          </p>
+        </div>
+
+        <aside className="lesson-side">
+          <CodePane code={lesson.code} activeLine={step?.line} />
+          <div className="facts">
+            <h3>この型の輪郭</h3>
+            <dl>
+              <dt>時間</dt>
+              <dd className="mono">{lesson.complexity.time}</dd>
+              <dt>空間</dt>
+              <dd className="mono">{lesson.complexity.space}</dd>
+              <dt>入力</dt>
+              <dd>{lesson.inputSpec}</dd>
+              <dt>出力</dt>
+              <dd>{lesson.outputSpec}</dd>
+              <dt>難易度</dt>
+              <dd>{DIFFICULTY_TEXT[lesson.difficulty]}</dd>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <section className="lesson-prose">
+        <h2>
+          <span className="num">01</span>問題
+        </h2>
+        <p>
+          <RichText text={lesson.problem} />
+        </p>
+
+        <h2>
+          <span className="num">02</span>使える条件と、破れる条件
+        </h2>
+        <ul className="fit-list">
+          {lesson.applicability.map((item) => (
+            <li key={item}>
+              <span className="fit-list__mark" data-fit="yes">
+                使える
+              </span>
+              <RichText text={item} />
+            </li>
+          ))}
+          {lesson.counterexamples.map((item) => (
+            <li key={item}>
+              <span className="fit-list__mark" data-fit="no">
+                破れる
+              </span>
+              <RichText text={item} />
+            </li>
+          ))}
+        </ul>
+
+        <h2>
+          <span className="num">03</span>なぜ成り立つのか
+        </h2>
+        <div className="callout callout--key">
+          <span className="callout__label">Key idea</span>
+          <p>
+            <RichText text={lesson.insight} />
+          </p>
+        </div>
+
+        <h2>
+          <span className="num">04</span>つまずきやすい点
+        </h2>
+        <ul>
+          {lesson.pitfalls.map((item) => (
+            <li key={item}>
+              <RichText text={item} />
+            </li>
+          ))}
+        </ul>
+
+        <h2>
+          <span className="num">05</span>計算量
+        </h2>
+        {lesson.bruteForce ? (
+          <div className="callout">
+            <span className="callout__label">Brute force → 改善</span>
+            <p>
+              <strong>{lesson.bruteForce.name}</strong>（{lesson.bruteForce.time}）
+            </p>
+            <p>
+              <RichText text={lesson.bruteForce.description} />
+            </p>
+            <p>
+              本図版の型は <span className="mono">{lesson.complexity.time}</span> /{' '}
+              <span className="mono">{lesson.complexity.space}</span> に収まる。
+              {lesson.complexity.note ? (
+                <>
+                  {' '}
+                  <RichText text={lesson.complexity.note} />
+                </>
+              ) : null}
+            </p>
+          </div>
+        ) : (
+          <p>
+            時間 <span className="mono">{lesson.complexity.time}</span>、空間{' '}
+            <span className="mono">{lesson.complexity.space}</span>。
+            {lesson.complexity.note ? (
+              <>
+                {' '}
+                <RichText text={lesson.complexity.note} />
+              </>
+            ) : null}
+          </p>
+        )}
+
+        <h2>
+          <span className="num">06</span>境界値テスト
+        </h2>
+        <p>
+          次の入力を試すと、境界で何が起きるかを確かめられる。「この入力を試す」を押すと入力欄に入る。
+        </p>
+        <ul className="case-list">
+          {lesson.cases.map((testCase) => (
+            <li key={testCase.label}>
+              <span className="case-list__label">{testCase.label}</span>
+              <code>{testCase.input}</code>
+              <span className="case-list__expect">→ {testCase.expect}</span>
+              <button type="button" className="btn btn--ghost btn--sm" onClick={() => commit(testCase.input)}>
+                この入力を試す
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {related.length > 0 ? (
+        <section className="related">
+          <h2>近い図版</h2>
+          <ul>
+            {related.map((item) => (
+              <li key={item.id}>
+                <Link to={`/lessons/${item.id}`}>
+                  <span className="mono">{String(item.plate).padStart(3, '0')}</span>
+                  <span>{item.title}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      <nav className="breadcrumbs" aria-label="戻る" style={{ marginTop: '1.4rem' }}>
+        <Link to="/lessons">
+          <ChevronLeft size={13} style={{ verticalAlign: '-2px' }} /> 図鑑の一覧へ
+        </Link>
+      </nav>
+    </div>
+  );
+}
+
+const DIFFICULTY_TEXT = {
+  basic: '初級 — はじめて型に触れる',
+  intermediate: '中級 — 制約を読んで選ぶ',
+  advanced: '応用 — 組み合わせて使う',
+} as const;
+
+export function LessonPage() {
+  const { id } = useParams();
+  const lesson = getLesson(id);
+
+  if (!lesson) {
+    return (
+      <div className="shell">
+        <div className="notfound">
+          <p className="eyebrow">404 · Plate not found</p>
+          <h1>その図版は見つかりません</h1>
+          <p>URL が変わったか、まだ図鑑に収録されていない可能性があります。</p>
+          <Link className="btn" to="/lessons">
+            図鑑の一覧へ
+          </Link>
+        </div>
+      </div>
+    );
+  }
+
+  return <LessonView lesson={lesson} key={lesson.id} />;
+}

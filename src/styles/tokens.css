@@ -1,0 +1,80 @@
+/* ------------------------------------------------------------------ *
+ * デザイントークン — 紙の図鑑（light）と夜のフィールドノート（dark）
+ * ------------------------------------------------------------------ */
+
+:root {
+  color-scheme: light;
+
+  --font-display: 'Shippori Mincho', 'Yu Mincho', 'YuMincho', 'Hiragino Mincho ProN', 'Noto Serif JP', serif;
+  --font-sans: 'IBM Plex Sans JP', 'Hiragino Sans', 'Yu Gothic UI', 'Noto Sans JP', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+
+  --paper: #f5f1e7;
+  --paper-2: #fbf8f0;
+  --paper-3: #ebe5d6;
+  --ink: #1b2124;
+  --ink-2: #465054;
+  --ink-3: #687074;
+  --line: #d8d1bf;
+  --line-strong: #b4ab96;
+  --grid: rgba(120, 108, 82, 0.16);
+
+  --accent: #ad3520;
+  --accent-strong: #8f2a18;
+  --accent-soft: #f1dcd1;
+  --accent-ink: #fff8f3;
+
+  --indigo: #2d4d5d;
+  --indigo-soft: #dde8ec;
+  --moss: #45663d;
+  --moss-soft: #dfe8d6;
+  --amber: #7f5310;
+  --amber-soft: #f2e5c9;
+  --danger: #9c2b2b;
+
+  --tone-active: var(--accent);
+  --tone-active-soft: var(--accent-soft);
+  --tone-compare: var(--indigo);
+  --tone-compare-soft: var(--indigo-soft);
+  --tone-done: var(--moss);
+  --tone-done-soft: var(--moss-soft);
+  --tone-warn: var(--amber);
+  --tone-warn-soft: var(--amber-soft);
+  --tone-muted: var(--ink-3);
+  --tone-muted-soft: var(--paper-3);
+
+  --shell: 1240px;
+  --radius: 3px;
+  --shadow-raise: 0 1px 2px rgba(27, 33, 36, 0.06), 0 8px 24px -18px rgba(27, 33, 36, 0.38);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 240ms;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --paper: #14191b;
+  --paper-2: #1b2225;
+  --paper-3: #232c2f;
+  --ink: #ece7db;
+  --ink-2: #bcb7aa;
+  --ink-3: #969186;
+  --line: #333d40;
+  --line-strong: #4d595d;
+  --grid: rgba(197, 186, 158, 0.1);
+
+  --accent: #e57c61;
+  --accent-strong: #f0947c;
+  --accent-soft: #3a2721;
+  --accent-ink: #1a1210;
+
+  --indigo: #9cc5d4;
+  --indigo-soft: #20333a;
+  --moss: #a6c79c;
+  --moss-soft: #24301f;
+  --amber: #e2b56e;
+  --amber-soft: #362a16;
+  --danger: #f08d8d;
+
+  --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -20px rgba(0, 0, 0, 0.8);
+}
