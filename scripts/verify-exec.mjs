@@ -9,7 +9,7 @@
  * 任意のユーザー入力コードは実行しない。リポジトリ内の教材だけを対象にする。
  */
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -218,6 +218,18 @@ const ADAPTERS = {
   },
 };
 
+// 教材ごとのアダプタはカテゴリ単位のファイルにも書ける（並行作業で衝突しないように）。
+const adapterDir = join(root, 'scripts', 'exec-adapters');
+for (const file of readdirSync(adapterDir).filter((name) => name.endsWith('.mjs') && name !== 'skipped.mjs')) {
+  const module = await import(pathToFileURL(join(adapterDir, file)).href);
+  Object.assign(ADAPTERS, module.default);
+}
+
+// 実行テストを持たない教材は、理由をここに書く（黙って抜け落ちないようにする）。
+const { SKIPPED } = await import(pathToFileURL(join(adapterDir, 'skipped.mjs')).href);
+// 理由つきで対象外にした教材は、古いアダプタが残っていても実行しない。
+for (const id of Object.keys(SKIPPED)) delete ADAPTERS[id];
+
 function numbers(raw) {
   return raw
     .split(',')
@@ -297,7 +309,7 @@ func __convert(v interface{}, t reflect.Type) reflect.Value {
 
 function runGo(source, fn, args, workDir) {
   const file = join(workDir, 'main.go');
-  const extraImports = [source.includes('sort.') ? '"sort"' : '', source.includes('math.') ? '"math"' : '']
+  const extraImports = [source.includes('sort.') && !/import[^(]*\"sort\"/.test(source) ? '"sort"' : '', source.includes('math.') && !/import[^(]*\"math\"/.test(source) ? '"math"' : '']
     .filter(Boolean)
     .join('\n\t');
   const program = `package main
@@ -375,17 +387,38 @@ async function main() {
         continue;
       }
 
-      for (const testCase of lesson.cases) {
-        const expected = adapter.expect(lesson.run(testCase.input).output);
-        const args = adapter.args(testCase.input);
+      let cases;
+      try {
+        cases = adapter.cases
+          ? adapter.cases.map((item) => ({ label: '', input: item.args, expected: item.expect, args: item.args }))
+          : lesson.cases.map((item) => ({
+              label: item.label,
+              input: item.input,
+              expected: adapter.expect(lesson.run(item.input).output),
+              args: adapter.args(item.input),
+            }));
+      } catch (error) {
+        failures.push(`${lesson.id} アダプタ: ${String(error.message).split('\n')[0]}`);
+        continue;
+      }
+
+      for (const testCase of cases) {
+        const args = testCase.args;
+        const expected = testCase.expected;
         for (const [lang, runner] of [
           ['ts', runTypescript],
           ['python', runPython],
           ['go', runGo],
         ]) {
           const source = lesson.code[lang];
-          const raw = runner(source, adapter.fn, args, workDir);
-          const actual = adapter.normalize ? adapter.normalize(raw) : raw;
+          let actual;
+          try {
+            const raw = runner(source, adapter.fn, args, workDir);
+            actual = adapter.normalize ? adapter.normalize(raw) : raw;
+          } catch (error) {
+            failures.push(`${lesson.id} [${lang}] 実行エラー: ${String(error.message).split('\n')[0]}`);
+            continue;
+          }
           runs += 1;
           if (canonical(actual) !== canonical(expected)) {
             failures.push(

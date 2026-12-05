@@ -1,0 +1,513 @@
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { applyRangeUpdates };
+         ^^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'applyRangeUpdates' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 17, in <module>
+    __out = apply_range_updates(*__args)
+            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'apply_range_updates' is not defined
+# command-line-arguments
+.\main.go:66:27: undefined: applyRangeUpdates
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { applyRangeUpdates };
+         ^^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'applyRangeUpdates' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 17, in <module>
+    __out = apply_range_updates(*__args)
+            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'apply_range_updates' is not defined
+# command-line-arguments
+.\main.go:66:27: undefined: applyRangeUpdates
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { applyRangeUpdates };
+         ^^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'applyRangeUpdates' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 17, in <module>
+    __out = apply_range_updates(*__args)
+            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'apply_range_updates' is not defined
+# command-line-arguments
+.\main.go:66:27: undefined: applyRangeUpdates
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { applyRangeUpdates };
+         ^^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'applyRangeUpdates' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 17, in <module>
+    __out = apply_range_updates(*__args)
+            ^^^^^^^^^^^^^^^^^^^
+NameError: name 'apply_range_updates' is not defined
+# command-line-arguments
+.\main.go:66:27: undefined: applyRangeUpdates
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:14
+export { compress };
+         ^^^^^^^^
+
+SyntaxError: Export 'compress' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 13, in <module>
+    __out = compress(*__args)
+            ^^^^^^^^
+NameError: name 'compress' is not defined. Did you mean: 'complex'?
+# command-line-arguments
+.\main.go:69:27: undefined: compress
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:14
+export { compress };
+         ^^^^^^^^
+
+SyntaxError: Export 'compress' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 13, in <module>
+    __out = compress(*__args)
+            ^^^^^^^^
+NameError: name 'compress' is not defined. Did you mean: 'complex'?
+# command-line-arguments
+.\main.go:69:27: undefined: compress
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:14
+export { compress };
+         ^^^^^^^^
+
+SyntaxError: Export 'compress' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 13, in <module>
+    __out = compress(*__args)
+            ^^^^^^^^
+NameError: name 'compress' is not defined. Did you mean: 'complex'?
+# command-line-arguments
+.\main.go:69:27: undefined: compress
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:14
+export { compress };
+         ^^^^^^^^
+
+SyntaxError: Export 'compress' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 13, in <module>
+    __out = compress(*__args)
+            ^^^^^^^^
+NameError: name 'compress' is not defined. Did you mean: 'complex'?
+# command-line-arguments
+.\main.go:69:27: undefined: compress
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:13
+export { maxSlidingWindow };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'maxSlidingWindow' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 18, in <module>
+    __out = max_sliding_window(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'max_sliding_window' is not defined
+# command-line-arguments
+.\main.go:65:27: undefined: maxSlidingWindow
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:13
+export { maxSlidingWindow };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'maxSlidingWindow' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 18, in <module>
+    __out = max_sliding_window(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'max_sliding_window' is not defined
+# command-line-arguments
+.\main.go:65:27: undefined: maxSlidingWindow
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:13
+export { maxSlidingWindow };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'maxSlidingWindow' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 18, in <module>
+    __out = max_sliding_window(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'max_sliding_window' is not defined
+# command-line-arguments
+.\main.go:65:27: undefined: maxSlidingWindow
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:13
+export { maxSlidingWindow };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'maxSlidingWindow' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 18, in <module>
+    __out = max_sliding_window(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'max_sliding_window' is not defined
+# command-line-arguments
+.\main.go:65:27: undefined: maxSlidingWindow
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { fenwickDemo };
+         ^^^^^^^^^^^
+
+SyntaxError: Export 'fenwickDemo' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 21, in <module>
+    __out = fenwick_demo(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'fenwick_demo' is not defined
+# command-line-arguments
+.\main.go:69:27: undefined: fenwickDemo
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { fenwickDemo };
+         ^^^^^^^^^^^
+
+SyntaxError: Export 'fenwickDemo' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 21, in <module>
+    __out = fenwick_demo(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'fenwick_demo' is not defined
+# command-line-arguments
+.\main.go:69:27: undefined: fenwickDemo
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { fenwickDemo };
+         ^^^^^^^^^^^
+
+SyntaxError: Export 'fenwickDemo' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 21, in <module>
+    __out = fenwick_demo(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'fenwick_demo' is not defined
+# command-line-arguments
+.\main.go:69:27: undefined: fenwickDemo
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs:17
+export { fenwickDemo };
+         ^^^^^^^^^^^
+
+SyntaxError: Export 'fenwickDemo' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 21, in <module>
+    __out = fenwick_demo(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'fenwick_demo' is not defined
+# command-line-arguments
+.\main.go:69:27: undefined: fenwickDemo
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 12, in <module>
+    __out = prefix_sum2d(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'prefix_sum2d' is not defined. Did you mean: 'prefix_sum_2d'?
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 12, in <module>
+    __out = prefix_sum2d(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'prefix_sum2d' is not defined. Did you mean: 'prefix_sum_2d'?
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 12, in <module>
+    __out = prefix_sum2d(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'prefix_sum2d' is not defined. Did you mean: 'prefix_sum_2d'?
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py", line 12, in <module>
+    __out = prefix_sum2d(*__args)
+            ^^^^^^^^^^^^
+NameError: name 'prefix_sum2d' is not defined. Did you mean: 'prefix_sum_2d'?
+# command-line-arguments
+.\main.go:12:2: sort redeclared in this block
+	.\main.go:8:2: other declaration of sort
+.\main.go:12:2: "sort" imported and not used
+# command-line-arguments
+.\main.go:12:2: sort redeclared in this block
+	.\main.go:8:2: other declaration of sort
+.\main.go:12:2: "sort" imported and not used
+# command-line-arguments
+.\main.go:12:2: sort redeclared in this block
+	.\main.go:8:2: other declaration of sort
+.\main.go:12:2: "sort" imported and not used
+# command-line-arguments
+.\main.go:12:2: sort redeclared in this block
+	.\main.go:8:2: other declaration of sort
+.\main.go:12:2: "sort" imported and not used
+# command-line-arguments
+.\main.go:12:9: undefined: bits
+# command-line-arguments
+.\main.go:12:9: undefined: bits
+# command-line-arguments
+.\main.go:12:9: undefined: bits
+# command-line-arguments
+.\main.go:12:9: undefined: bits
+
+
+実行した組み合わせ: 753
+不一致 79 件:
+対象外（アダプタ未定義）: 18 教材
+  median-stream, tree-dfs, tree-level-order, dijkstra, zero-one-bfs, bellman-ford, floyd-warshall, prim, kruskal, euler-tour, dag-longest-path, interval-dp, tree-dp-mis, bitmask-dp-tsp, digit-dp, edit-distance, n-queens, meet-in-the-middle
+  - difference-array [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.applyRangeUpdates(...[[1,2,3,4],[[1,2,3],[0,1,-1]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - difference-array [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[1,2,3,4],[[1,2,3],[0,1,-1]]]
+  - difference-array [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[1,2,3,4],[[1,2,3],[0,1,-1]]]
+  - difference-array [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.applyRangeUpdates(...[[5,5,5],[[1,2,2]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - difference-array [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[5,5,5],[[1,2,2]]]
+  - difference-array [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[5,5,5],[[1,2,2]]]
+  - difference-array [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.applyRangeUpdates(...[[3,1,4],[]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - difference-array [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[3,1,4],[]]
+  - difference-array [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[3,1,4],[]]
+  - difference-array [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.applyRangeUpdates(...[[0,0,0,0],[[0,2,1],[1,3,2]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - difference-array [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[0,0,0,0],[[0,2,1],[1,3,2]]]
+  - difference-array [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[0,0,0,0],[[0,2,1],[1,3,2]]]
+  - coordinate-compression [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.compress(...[[100,5,100,20]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - coordinate-compression [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[100,5,100,20]]
+  - coordinate-compression [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[100,5,100,20]]
+  - coordinate-compression [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.compress(...[[3,-2,3,0]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - coordinate-compression [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[3,-2,3,0]]
+  - coordinate-compression [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[3,-2,3,0]]
+  - coordinate-compression [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.compress(...[[42]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - coordinate-compression [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[42]]
+  - coordinate-compression [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[42]]
+  - coordinate-compression [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.compress(...[[7,7,7]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - coordinate-compression [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[7,7,7]]
+  - coordinate-compression [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[7,7,7]]
+  - sliding-window-max [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.maxSlidingWindow(...[[1,3,-1,-3,5,3,6,7],3]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - sliding-window-max [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[1,3,-1,-3,5,3,6,7],3]
+  - sliding-window-max [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[1,3,-1,-3,5,3,6,7],3]
+  - sliding-window-max [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.maxSlidingWindow(...[[1],1]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - sliding-window-max [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[1],1]
+  - sliding-window-max [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[1],1]
+  - sliding-window-max [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.maxSlidingWindow(...[[4,2],2]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - sliding-window-max [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[4,2],2]
+  - sliding-window-max [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[4,2],2]
+  - sliding-window-max [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.maxSlidingWindow(...[[2,1,5,1,3],2]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - sliding-window-max [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[2,1,5,1,3],2]
+  - sliding-window-max [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[2,1,5,1,3],2]
+  - fenwick-tree [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.fenwickDemo(...[[3,2,-1,6],[[0,1,3],[1,0,2]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - fenwick-tree [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[3,2,-1,6],[[0,1,3],[1,0,2]]]
+  - fenwick-tree [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[3,2,-1,6],[[0,1,3],[1,0,2]]]
+  - fenwick-tree [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.fenwickDemo(...[[1,2,3,4],[[1,0,3],[0,2,5],[1,1,3]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - fenwick-tree [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[1,2,3,4],[[1,0,3],[0,2,5],[1,1,3]]]
+  - fenwick-tree [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[1,2,3,4],[[1,0,3],[0,2,5],[1,1,3]]]
+  - fenwick-tree [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.fenwickDemo(...[[5],[[1,0,0]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - fenwick-tree [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[5],[[1,0,0]]]
+  - fenwick-tree [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[5],[[1,0,0]]]
+  - fenwick-tree [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-4AmZHm/snippet.mjs").then((m) => { const out = m.fenwickDemo(...[[2,1,1,3],[[0,3,-2],[1,2,3]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - fenwick-tree [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[2,1,1,3],[[0,3,-2],[1,2,3]]]
+  - fenwick-tree [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[2,1,1,3],[[0,3,-2],[1,2,3]]]
+  - segment-tree アダプタ: Cannot read properties of null (reading '1')
+  - prefix-sum-2d [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[[1,2,3],[4,5,6],[7,8,9]],0,0,1,1]
+  - prefix-sum-2d [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[[1,2,3],[4,5,6],[7,8,9]],1,1,2,2]
+  - prefix-sum-2d [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[[5,1],[2,3]],1,0,1,0]
+  - prefix-sum-2d [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\snippet.py [[[1,2],[3,4]],0,0,1,1]
+  - group-anagrams [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [["eat","tea","tan","ate","nat","bat"]]
+  - group-anagrams [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [["abc"]]
+  - group-anagrams [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [["ab","ba"]]
+  - group-anagrams [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [["a","b","c"]]
+  - lca [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[-1,0,0,1,1,2,2,5],4,6]
+  - lca [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[-1,0,0,1,1],3,3]
+  - lca [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[-1,0,0,1,1,2,2,5],1,4]
+  - lca [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-4AmZHm\main.go [[-1,0,1,2,3],4,2]
+  - tree-diameter アダプタ: adapter.expect is not a function
+  - sweep-line アダプタ: adapter.expect is not a function
+  - interval-cover アダプタ: adapter.expect is not a function
+  - directed-cycle-detect アダプタ: adapter.expect is not a function
+  - word-ladder アダプタ: adapter.expect is not a function
+  - grid-islands アダプタ: adapter.expect is not a function
+  - multi-source-bfs アダプタ: adapter.expect is not a function
+  - iterative-dfs アダプタ: adapter.expect is not a function
+  - fast-power アダプタ: adapter.expect is not a function
+  - ncr-mod アダプタ: adapter.expect is not a function
+  - catalan アダプタ: adapter.expect is not a function
+  - matrix-power-fib アダプタ: adapter.expect is not a function
+  - longest-palindromic-subsequence アダプタ: adapter.expect is not a function
+  - word-break アダプタ: adapter.expect is not a function
+  - partition-equal-subset アダプタ: adapter.expect is not a function
+  - unique-paths アダプタ: adapter.expect is not a function
+  - jump-game アダプタ: adapter.expect is not a function
+  - minimum-path-sum アダプタ: adapter.expect is not a function

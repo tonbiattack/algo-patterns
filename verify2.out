@@ -1,0 +1,312 @@
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:20
+export { minCover };
+         ^^^^^^^^
+
+SyntaxError: Export 'minCover' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 22, in <module>
+    __out = min_cover(*__args)
+            ^^^^^^^^^
+NameError: name 'min_cover' is not defined
+# command-line-arguments
+.\main.go:77:27: undefined: minCover
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:20
+export { minCover };
+         ^^^^^^^^
+
+SyntaxError: Export 'minCover' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 22, in <module>
+    __out = min_cover(*__args)
+            ^^^^^^^^^
+NameError: name 'min_cover' is not defined
+# command-line-arguments
+.\main.go:77:27: undefined: minCover
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:20
+export { minCover };
+         ^^^^^^^^
+
+SyntaxError: Export 'minCover' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 22, in <module>
+    __out = min_cover(*__args)
+            ^^^^^^^^^
+NameError: name 'min_cover' is not defined
+# command-line-arguments
+.\main.go:77:27: undefined: minCover
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:20
+export { minCover };
+         ^^^^^^^^
+
+SyntaxError: Export 'minCover' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 22, in <module>
+    __out = min_cover(*__args)
+            ^^^^^^^^^
+NameError: name 'min_cover' is not defined
+# command-line-arguments
+.\main.go:77:27: undefined: minCover
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:22
+export { hasCycleDirected };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'hasCycleDirected' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 25, in <module>
+    __out = has_cycle_directed(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'has_cycle_directed' is not defined
+# command-line-arguments
+.\main.go:85:27: undefined: hasCycleDirected
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:22
+export { hasCycleDirected };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'hasCycleDirected' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 25, in <module>
+    __out = has_cycle_directed(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'has_cycle_directed' is not defined
+# command-line-arguments
+.\main.go:85:27: undefined: hasCycleDirected
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:22
+export { hasCycleDirected };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'hasCycleDirected' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 25, in <module>
+    __out = has_cycle_directed(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'has_cycle_directed' is not defined
+# command-line-arguments
+.\main.go:85:27: undefined: hasCycleDirected
+file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs:22
+export { hasCycleDirected };
+         ^^^^^^^^^^^^^^^^
+
+SyntaxError: Export 'hasCycleDirected' is not defined in module
+    at compileSourceTextModule (node:internal/modules/esm/utils:355:16)
+    at ModuleLoader.moduleStrategy (node:internal/modules/esm/translators:94:18)
+    at #translate (node:internal/modules/esm/loader:441:20)
+    at afterLoad (node:internal/modules/esm/loader:509:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:514:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:567:36)
+    at afterResolve (node:internal/modules/esm/loader:614:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:620:12)
+    at node:internal/modules/esm/loader:639:32
+    at TracingChannel.tracePromise (node:diagnostics_channel:582:22)
+
+Node.js v26.13.1
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 25, in <module>
+    __out = has_cycle_directed(*__args)
+            ^^^^^^^^^^^^^^^^^^
+NameError: name 'has_cycle_directed' is not defined
+# command-line-arguments
+.\main.go:85:27: undefined: hasCycleDirected
+panic: unsupported kind: uint8
+
+goroutine 1 [running]:
+main.__convert({0x7ff77de678a8, 0xbd32a4ee310}, {0x7ff77de80608, 0x7ff77de67928})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:68 +0x387
+main.__convert({0x7ff77de59c80, 0xbd32a4ce450}, {0x7ff77de80608, 0x7ff77de5a888})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.__convert({0x7ff77de59c80, 0xbd32a4ce4f8}, {0x7ff77de80608, 0x7ff77de59858})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.main()
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:81 +0x1ea
+exit status 2
+panic: unsupported kind: uint8
+
+goroutine 1 [running]:
+main.__convert({0x7ff6f7b878a8, 0x1f7bdf092310}, {0x7ff6f7ba0608, 0x7ff6f7b87928})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:68 +0x387
+main.__convert({0x7ff6f7b79c80, 0x1f7bdf072450}, {0x7ff6f7ba0608, 0x7ff6f7b7a888})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.__convert({0x7ff6f7b79c80, 0x1f7bdf072498}, {0x7ff6f7ba0608, 0x7ff6f7b79858})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.main()
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:81 +0x1ea
+exit status 2
+panic: unsupported kind: uint8
+
+goroutine 1 [running]:
+main.__convert({0x7ff6f7b878a8, 0x272dd5804310}, {0x7ff6f7ba0608, 0x7ff6f7b87928})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:68 +0x387
+main.__convert({0x7ff6f7b79c80, 0x272dd57e4450}, {0x7ff6f7ba0608, 0x7ff6f7b7a888})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.__convert({0x7ff6f7b79c80, 0x272dd57e44c8}, {0x7ff6f7ba0608, 0x7ff6f7b79858})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.main()
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:81 +0x1ea
+exit status 2
+panic: unsupported kind: uint8
+
+goroutine 1 [running]:
+main.__convert({0x7ff6f7b878a8, 0x250e2a4942d0}, {0x7ff6f7ba0608, 0x7ff6f7b87928})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:68 +0x387
+main.__convert({0x7ff6f7b79c80, 0x250e2a492438}, {0x7ff6f7ba0608, 0x7ff6f7b7a888})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.__convert({0x7ff6f7b79c80, 0x250e2a492450}, {0x7ff6f7ba0608, 0x7ff6f7b79858})
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:46 +0x4f2
+main.main()
+	C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/main.go:81 +0x1ea
+exit status 2
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 27, in <module>
+    __out = iterative_d_f_s(*__args)
+            ^^^^^^^^^^^^^^^
+NameError: name 'iterative_d_f_s' is not defined. Did you mean: 'iterative_dfs'?
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 27, in <module>
+    __out = iterative_d_f_s(*__args)
+            ^^^^^^^^^^^^^^^
+NameError: name 'iterative_d_f_s' is not defined. Did you mean: 'iterative_dfs'?
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 27, in <module>
+    __out = iterative_d_f_s(*__args)
+            ^^^^^^^^^^^^^^^
+NameError: name 'iterative_d_f_s' is not defined. Did you mean: 'iterative_dfs'?
+Traceback (most recent call last):
+  File "C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py", line 27, in <module>
+    __out = iterative_d_f_s(*__args)
+            ^^^^^^^^^^^^^^^
+NameError: name 'iterative_d_f_s' is not defined. Did you mean: 'iterative_dfs'?
+
+実行した組み合わせ: 793
+
+不一致 46 件:
+対象外（アダプタ未定義）: 25 教材
+  median-stream, tree-dfs, tree-level-order, dijkstra, difference-array, coordinate-compression, sliding-window-max, fenwick-tree, prefix-sum-2d, group-anagrams, zero-one-bfs, bellman-ford, floyd-warshall, prim, kruskal, lca, euler-tour, dag-longest-path, interval-dp, tree-dp-mis, bitmask-dp-tsp, digit-dp, edit-distance, n-queens, meet-in-the-middle
+  - segment-tree アダプタ: Cannot read properties of null (reading '1')
+  - interval-cover [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.minCover(...[[0,10],[[0,3],[2,7],[6,10],[7,11]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - interval-cover [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [[0,10],[[0,3],[2,7],[6,10],[7,11]]]
+  - interval-cover [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[0,10],[[0,3],[2,7],[6,10],[7,11]]]
+  - interval-cover [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.minCover(...[[0,10],[[0,3],[4,7],[8,10]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - interval-cover [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [[0,10],[[0,3],[4,7],[8,10]]]
+  - interval-cover [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[0,10],[[0,3],[4,7],[8,10]]]
+  - interval-cover [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.minCover(...[[0,5],[[0,5],[1,2]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - interval-cover [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [[0,5],[[0,5],[1,2]]]
+  - interval-cover [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[0,5],[[0,5],[1,2]]]
+  - interval-cover [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.minCover(...[[0,6],[[0,2],[2,4],[4,6]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - interval-cover [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [[0,6],[[0,2],[2,4],[4,6]]]
+  - interval-cover [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[0,6],[[0,2],[2,4],[4,6]]]
+  - directed-cycle-detect [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.hasCycleDirected(...[["A","B","C"],[["A","B"],["B","C"],["C","A"]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - directed-cycle-detect [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C"],[["A","B"],["B","C"],["C","A"]]]
+  - directed-cycle-detect [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [["A","B","C"],[["A","B"],["B","C"],["C","A"]]]
+  - directed-cycle-detect [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.hasCycleDirected(...[["A","B","C","D"],[["A","B"],["A","C"],["B","D"],["C","D"]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - directed-cycle-detect [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C","D"],[["A","B"],["A","C"],["B","D"],["C","D"]]]
+  - directed-cycle-detect [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [["A","B","C","D"],[["A","B"],["A","C"],["B","D"],["C","D"]]]
+  - directed-cycle-detect [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.hasCycleDirected(...[["A","B","C","D"],[["A","B"],["C","D"],["D","C"]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - directed-cycle-detect [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C","D"],[["A","B"],["C","D"],["D","C"]]]
+  - directed-cycle-detect [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [["A","B","C","D"],[["A","B"],["C","D"],["D","C"]]]
+  - directed-cycle-detect [ts] 実行エラー: Command failed: C:\nvm4w\nodejs\node.exe --input-type=module -e import("file:///C:/Users/teni2/AppData/Local/Temp/algo-exec-j77rjo/snippet.mjs").then((m) => { const out = m.hasCycleDirected(...[["A","B"],[["A","B"]]]); process.stdout.write(JSON.stringify(out === undefined ? null : out)); });
+  - directed-cycle-detect [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B"],[["A","B"]]]
+  - directed-cycle-detect [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [["A","B"],[["A","B"]]]
+  - grid-islands [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[["1","1","0","0","0"],["1","1","0","0","0"],["0","0","1","0","0"],["0","0","0","1","1"]]]
+  - grid-islands [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[["0","0","0"],["0","0","0"]]]
+  - grid-islands [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[["1","1","1"],["1","0","1"],["1","1","1"]]]
+  - grid-islands [go] 実行エラー: Command failed: go run C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\main.go [[["1"]]]
+  - multi-source-bfs [ts] input=[[[0,-2,-1],[-2,-2,-1],[-1,-1,-1]]] expected=[[0,-2,3],[-2,-2,2],[2,1,2]] actual=[[0,-2,-1],[-2,-2,-1],[-1,-1,-1]]
+  - multi-source-bfs [python] input=[[[0,-2,-1],[-2,-2,-1],[-1,-1,-1]]] expected=[[0,-2,3],[-2,-2,2],[2,1,2]] actual=[[0,-2,-1],[-2,-2,-1],[-1,-1,-1]]
+  - multi-source-bfs [go] input=[[[0,-2,-1],[-2,-2,-1],[-1,-1,-1]]] expected=[[0,-2,3],[-2,-2,2],[2,1,2]] actual=[[0,-2,-1],[-2,-2,-1],[-1,-1,-1]]
+  - iterative-dfs [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C","D","E","F"],[["A","B"],["A","C"],["B","D"],["B","E"],["C","F"]],"A"]
+  - iterative-dfs [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C","D"],[["A","B"],["B","C"],["C","D"]],"A"]
+  - iterative-dfs [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C"],[["A","C"],["A","B"]],"A"]
+  - iterative-dfs [python] 実行エラー: Command failed: python C:\Users\teni2\AppData\Local\Temp\algo-exec-j77rjo\snippet.py [["A","B","C","D"],[["A","B"],["C","D"]],"A"]
+  - fast-power アダプタ: adapter.expect is not a function
+  - ncr-mod アダプタ: adapter.expect is not a function
+  - catalan アダプタ: adapter.expect is not a function
+  - matrix-power-fib アダプタ: adapter.expect is not a function
+  - longest-palindromic-subsequence アダプタ: adapter.expect is not a function
+  - word-break アダプタ: adapter.expect is not a function
+  - partition-equal-subset アダプタ: adapter.expect is not a function
+  - unique-paths アダプタ: adapter.expect is not a function
+  - jump-game アダプタ: adapter.expect is not a function
+  - minimum-path-sum アダプタ: adapter.expect is not a function

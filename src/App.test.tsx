@@ -34,7 +34,7 @@ describe('画面の組み立て', () => {
     renderAt('/lessons');
     const search = screen.getByRole('searchbox');
     fireEvent.change(search, { target: { value: 'トポロジカル' } });
-    expect(screen.getByText('1 / 40')).toBeInTheDocument();
+    expect(screen.getByText('2 / 100')).toBeInTheDocument();
     fireEvent.change(search, { target: { value: '存在しない教材' } });
     expect(screen.getByText(/条件に合う図版がありません/)).toBeInTheDocument();
   });
@@ -58,9 +58,9 @@ describe('画面の組み立て', () => {
     expect(screen.getByRole('button', { name: /次の問題/ })).toBeInTheDocument();
   });
 
-  it('ロードマップは 5 段階を出す', () => {
+  it('ロードマップは 6 段階を出す', () => {
     renderAt('/roadmap');
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(5);
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
     expect(screen.getAllByText(/読了/).length).toBeGreaterThan(0);
   });
 
@@ -73,3 +73,4 @@ describe('画面の組み立て', () => {
     expect(screen.getByRole('link', { name: 'アルゴリズム図鑑 ホーム' })).toBeInTheDocument();
   });
 });
+

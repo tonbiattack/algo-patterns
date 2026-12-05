@@ -4,7 +4,13 @@ export type Lang = 'ts' | 'python' | 'go';
 
 export type Difficulty = 'basic' | 'intermediate' | 'advanced';
 
-export type CategoryId = 'array-string' | 'search-stack' | 'graph-tree' | 'dp-backtracking' | 'bit';
+export type CategoryId =
+  | 'array-string'
+  | 'search-stack'
+  | 'graph-tree'
+  | 'dp-backtracking'
+  | 'bit'
+  | 'math';
 
 export interface TestCase {
   label: string;
@@ -85,6 +91,12 @@ export const CATEGORIES: Category[] = [
     label: 'ビット演算',
     latin: 'Bit Manipulation',
     description: '整数をビット列として読み、XOR とマスクで集合を扱う型。',
+  },
+  {
+    id: 'math',
+    label: '数学・数論',
+    latin: 'Number Theory',
+    description: '整数の割り算・素数・余りの世界を、反復と表で扱う型。',
   },
 ];
 

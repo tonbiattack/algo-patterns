@@ -14,6 +14,7 @@ const ADVICE: Record<CategoryId, string> = {
   'dp-backtracking':
     '全探索で選択の木を描いてから、同じ状態を表に畳む。いきなり DP から入らず、まず枝を全部見る。',
   bit: 'ビットは集合の別表記。XOR は「偶数回で消える」、マスクは「部分集合の列挙」と結びつける。',
+  math: '余りと素数は、範囲を絞って反復する型。0 除算・オーバーフロー・負数の剰余の境界を先に確認する。',
 };
 
 export function RoadmapPage() {

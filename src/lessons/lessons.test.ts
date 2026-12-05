@@ -3,7 +3,7 @@ import { CATEGORIES } from '../engine/lesson';
 import { lineCount } from '../engine/kit';
 import { FEATURED_IDS, LESSONS } from './index';
 
-const PLATES = Array.from({ length: 40 }, (_, i) => i + 1);
+const PLATES = Array.from({ length: 100 }, (_, i) => i + 1);
 
 describe('教材レジストリ', () => {
   it('番号と ID が重複しない', () => {
@@ -14,9 +14,9 @@ describe('教材レジストリ', () => {
     for (const plate of plates) {
       expect(Number.isInteger(plate), `${plate}`).toBe(true);
       expect(plate).toBeGreaterThanOrEqual(1);
-      expect(plate).toBeLessThanOrEqual(40);
+      expect(plate).toBeLessThanOrEqual(100);
     }
-    if (LESSONS.length === 40) {
+    if (LESSONS.length === 100) {
       expect([...plates].sort((a, b) => a - b)).toEqual(PLATES);
     }
   });
