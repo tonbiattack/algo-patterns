@@ -1,10 +1,13 @@
 import type { Lesson } from '../../engine/lesson';
 import { buildTree, queue, TraceBuilder, vars } from '../../engine/kit';
-import { parseLevelOrder } from '../../engine/parse';
+import { InputError, parseLevelOrder } from '../../engine/parse';
 import type { Trace } from '../../engine/types';
 
 function run(raw: string): Trace {
   const values = parseLevelOrder(raw);
+  if (values[0] === null || values[0] === undefined) {
+    throw new InputError('根が null の木は扱えません。先頭は必ず値にしてください。');
+  }
   const t = new TraceBuilder();
 
   const has = (index: number) => index < values.length && values[index] !== null;
@@ -225,3 +228,4 @@ def level_order(root):
   ],
   related: ['tree-dfs', 'shortest-path-bfs'],
 };
+

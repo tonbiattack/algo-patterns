@@ -39,7 +39,7 @@ const CODE_GO = `func knapsack(weights, values []int, capacity int) int {
   return dp[capacity]
 }
 
-knapsack([]int{2, 3, 4}, []int{3, 4, 5}, 6)`;
+// 使用例: knapsack([]int{2, 3, 4}, []int{3, 4, 5}, 6) は 8 を返す`;
 
 interface KnapsackInput {
   weights: number[];

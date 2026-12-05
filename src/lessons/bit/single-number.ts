@@ -29,7 +29,7 @@ const CODE_GO = `func singleNumber(nums []int) int {
   return acc
 }
 
-singleNumber([]int{4, 1, 2, 1, 2})`;
+// 使用例: singleNumber([]int{4, 1, 2, 1, 2}) は 4 を返す`;
 
 function parse(raw: string): number[] {
   const nums = parseNumberList(raw, { min: 1, max: 10, name: '数列' });

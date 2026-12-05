@@ -26,7 +26,6 @@ function run(raw: string): Trace {
         label: '高さ配列（末尾に番兵0）',
         pointers: i === null ? [] : [{ index: i, label: 'i', tone: 'active' as const }],
         marks: i === null ? [] : [{ index: i, tone: 'active' as const }],
-        subLabels: heightsWithSentinel.map((_, idx) => (idx < stackItems.length ? undefined : undefined)),
       }),
     ],
     lists: [
@@ -60,7 +59,8 @@ function run(raw: string): Trace {
       const left = st.length === 0 ? 0 : st[st.length - 1] + 1;
       const width = i - left;
       const area = height * width;
-      if (area > maxArea) {
+      const updated = area > maxArea;
+      if (updated) {
         maxArea = area;
       }
       t.push(
@@ -68,7 +68,7 @@ function run(raw: string): Trace {
         `h[${top}]=${height} を取り出す。高さ ${height} の長方形は幅 ${width}（left=${left}, i=${i}）で面積 ${area}。maxArea=${maxArea}。`,
         frameState(i, [...st], h, '単調増加スタック（高さの添字）'),
         {
-          vars: vars(['top', top], ['height', height], ['width', width], ['area', area], ['maxArea', maxArea, area >= maxArea && area === height * width ? 'done' : undefined]),
+          vars: vars(['top', top], ['height', height], ['width', width], ['area', area], ['maxArea', maxArea, updated ? 'done' : undefined]),
           detail: `面積 = height * (i - left)。left はスタック頂上+1、空なら0。番兵により最後まで処理される。`,
         },
       );

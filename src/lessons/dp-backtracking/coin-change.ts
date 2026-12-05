@@ -36,7 +36,7 @@ const CODE_GO = `func coinChange(coins []int, amount int) int {
 
   for a := 1; a <= amount; a++ {
     for _, coin := range coins {
-      if coin <= a && dp[a-coin]+1 < dp[a] {
+      if coin <= a && dp[a-coin] != math.MaxInt && dp[a-coin]+1 < dp[a] {
         dp[a] = dp[a-coin] + 1
       }
     }
@@ -53,8 +53,10 @@ function parse(raw: string): { coins: number[]; amount: number } {
   if (parts.length !== 2) {
     throw new InputError('「硬貨 | 金額」の形で入力してください。例: 1, 2, 5 | 11');
   }
-  const coins = parseNumberList(parts[0], { name: '硬貨', min: 1, max: 20 });
-  if (coins.length > 5) throw new InputError('硬貨は 5 種類以下にしてください。');
+  const coins = parseNumberList(parts[0], { name: '硬貨', min: 1, max: 5 });
+  if (coins.some((coin) => coin <= 0)) {
+    throw new InputError('硬貨は 1 以上にしてください。');
+  }
   const amount = parseInteger(parts[1], { name: '金額' });
   if (amount < 0) throw new InputError('金額は 0 以上にしてください。');
   if (amount > 20) throw new InputError('図で追えるように、金額は 20 以下にしてください。');
@@ -193,3 +195,4 @@ export const coinChange: Lesson = {
   ],
   related: ['knapsack', 'climb-stairs'],
 };
+

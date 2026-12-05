@@ -35,7 +35,7 @@ function run(raw: string): Trace {
     if (merged.length === 0) {
       merged.push({ start: cur.start, end: cur.end });
       t.push(
-        6,
+        4,
         `最初の区間 [${cur.start}, ${cur.end}] を結果に追加する。`,
         {
           intervals: intervals(
@@ -70,7 +70,7 @@ function run(raw: string): Trace {
       const newEnd = Math.max(last.end, cur.end);
       last.end = newEnd;
       t.push(
-        10,
+        9,
         `cur.start=${cur.start} ≤ last.end=${last.end} なので重なる。last.end を ${newEnd} に更新する。`,
         {
           intervals: intervals(
@@ -84,7 +84,7 @@ function run(raw: string): Trace {
     } else {
       merged.push({ start: cur.start, end: cur.end });
       t.push(
-        12,
+        11,
         `cur.start=${cur.start} > last.end=${last.end} なので重ならない。新しい区間として追加する。`,
         {
           intervals: intervals(
@@ -100,7 +100,7 @@ function run(raw: string): Trace {
 
   const output = merged.map((it) => `${it.start}-${it.end}`).join(', ');
   t.push(
-    15,
+    14,
     `すべての区間を処理した。併合結果は ${output}。`,
     {
       intervals: intervals(

@@ -54,9 +54,9 @@ const CODE_GO = `func productExceptSelf(nums []int) []int {
 }`;
 
 function parse(raw: string): number[] {
-  const nums = parseNumberList(raw, { name: '配列', min: -9, max: 9 });
-  if (nums.length > 8) {
-    throw new InputError('図で追えるように、要素は 8 個以下にしてください。');
+  const nums = parseNumberList(raw, { name: '配列', min: 1, max: 8 });
+  if (nums.some((value) => value < -9 || value > 9)) {
+    throw new InputError('各要素は -9 〜 9 の整数にしてください。');
   }
   return nums;
 }
@@ -111,58 +111,66 @@ export const productExceptSelf: Lesson = {
     const answer: number[] = new Array(n).fill(1);
     const builder = new TraceBuilder();
 
-    const frame = (index: number, markUpTo: number, caption: string) => ({
+    const marksOf = (index: number, doneFrom: number, doneTo: number) => [
+      ...(index >= 0 && index < n ? [{ index, tone: 'active' as const }] : []),
+      ...Array.from({ length: Math.max(0, doneTo - doneFrom + 1) }, (_, k) => ({
+        index: doneFrom + k,
+        tone: 'done' as const,
+      })),
+    ];
+
+    const frame = (index: number, doneFrom: number, doneTo: number, caption: string) => ({
       arrays: [
         arr(answer, {
           label: 'answer（自分以外の積）',
           pointers: index >= 0 && index < n ? [ptr(index, 'i')] : [],
-          marks: answer.slice(0, markUpTo).map((_, i) => ({ index: i, tone: 'done' as const })),
+          marks: marksOf(index, doneFrom, doneTo),
         }),
         arr(nums, { label: 'nums', size: 'sm' as const }),
       ],
       caption,
     });
 
-    builder.push(2, `要素数は ${n}`, frame(-1, 0, '入力の確認'), {
+    builder.push(2, `要素数は ${n}`, frame(-1, n, n - 1, '入力の確認'), {
       vars: vars(['n', n]),
     });
-    builder.push(3, 'answer をすべて 1 で初期化する', frame(-1, 0, '左の積を入れる準備'), {
+    builder.push(3, 'answer をすべて 1 で初期化する', frame(-1, n, n - 1, '左の積を入れる準備'), {
       vars: vars(['answer', `[${answer.join(', ')}]`]),
     });
 
     for (let i = 1; i < n; i++) {
-      builder.push(5, `i = ${i} に進む`, frame(i, i, '左側の積を順に作る'), {
+      builder.push(5, `i = ${i} に進む`, frame(i, n, n - 1, '左側の積を順に作る'), {
         vars: vars(['i', i]),
       });
       answer[i] = answer[i - 1] * nums[i - 1];
       builder.push(
         6,
         `answer[${i}] = answer[${i - 1}] × nums[${i - 1}] = ${answer[i]}`,
-        frame(i, i + 1, `左側 ${i + 1} 個の積が入った`),
+        frame(i, n, n - 1, `左側 ${i + 1} 個の積が入った`),
         { vars: vars(['answer[i]', answer[i], 'active']) },
       );
     }
 
-    builder.push(9, 'suffix を 1 から始める', frame(-1, n, '右の積を掛けていく'), {
+    builder.push(9, 'suffix を 1 から始める', frame(-1, n, n - 1, '右の積を掛けていく'), {
       vars: vars(['suffix', 1]),
     });
 
     let suffix = 1;
     for (let i = n - 1; i >= 0; i--) {
-      builder.push(10, `i = ${i} に戻る`, frame(i, n, '右側の積を掛ける'), {
+      builder.push(10, `i = ${i} に戻る`, frame(i, i + 1, n - 1, '右側の積を掛ける'), {
         vars: vars(['i', i], ['suffix', suffix]),
       });
       answer[i] *= suffix;
-      builder.push(11, `answer[${i}] ×= suffix ${suffix} → ${answer[i]}`, frame(i, i + 1, '左右の積がそろった'), {
+      builder.push(11, `answer[${i}] ×= suffix ${suffix} → ${answer[i]}`, frame(i, i, n - 1, '左右の積がそろった'), {
         vars: vars(['answer[i]', answer[i], 'done']),
       });
       suffix *= nums[i];
-      builder.push(12, 'suffix に nums[i] を掛けて、さらに左へ', frame(i, i + 1, '右側の積を広げる'), {
+      builder.push(12, 'suffix に nums[i] を掛けて、さらに左へ', frame(i, i, n - 1, '右側の積を広げる'), {
         vars: vars(['suffix', suffix]),
       });
     }
 
-    builder.push(15, 'answer を返す', frame(-1, n, 'すべての位置が確定'), {
+    builder.push(15, 'answer を返す', frame(-1, 0, n - 1, 'すべての位置が確定'), {
       vars: vars(['answer', answer.join(', '), 'done']),
     });
 

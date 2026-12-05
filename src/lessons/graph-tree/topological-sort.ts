@@ -220,6 +220,8 @@ export const topologicalSort: Lesson = {
     indeg[v]++;
   }
 
+  for (const list of adj) list.sort((a, b) => a - b);
+
   const q: number[] = [];
   for (let i = 0; i < nodes.length; i++) {
     if (indeg[i] === 0) q.push(i);
@@ -249,6 +251,7 @@ def topological_sort(nodes, edges):
         adj[u].append(v)
         indeg[v] += 1
 
+    adj = [sorted(neighbors) for neighbors in adj]
     q = deque([i for i in range(len(nodes)) if indeg[i] == 0])
     order = []
     while q:
@@ -260,7 +263,9 @@ def topological_sort(nodes, edges):
                 q.append(nxt)
 
     return order if len(order) == len(nodes) else None`,
-    go: `func topologicalSort(nodes []string, edges [][2]string) ([]string, bool) {
+    go: `import "sort"
+
+func topologicalSort(nodes []string, edges [][2]string) ([]string, bool) {
 	index := make(map[string]int)
 	for i, id := range nodes {
 		index[id] = i
@@ -271,6 +276,10 @@ def topological_sort(nodes, edges):
 		u, v := index[e[0]], index[e[1]]
 		adj[u] = append(adj[u], v)
 		indeg[v]++
+	}
+
+	for _, neighbors := range adj {
+		sort.Ints(neighbors)
 	}
 
 	q := []int{}

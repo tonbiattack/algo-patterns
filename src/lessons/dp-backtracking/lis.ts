@@ -51,7 +51,7 @@ const CODE_GO = `func lis(nums []int) int {
   return best
 }
 
-lis([]int{10, 9, 2, 5, 3, 7, 101, 18})`;
+// 使用例: lis([]int{10, 9, 2, 5, 3, 7, 101, 18}) は 4 を返す`;
 
 function parse(raw: string): number[] {
   const nums = parseNumberList(raw, { min: 1, max: 10, name: '数列' });

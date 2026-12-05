@@ -134,7 +134,7 @@ function run(raw: string): Trace {
           nums.map((v) => v),
           {
             label: 'arr（1〜n）',
-            marks: nums.map(() => ({ index: nums.indexOf(nums[0]), tone: 'done' })).map((_, idx) => ({ index: idx, tone: 'done' })),
+            marks: nums.map((_, idx) => ({ index: idx, tone: 'done' })),
           },
         ),
       ],

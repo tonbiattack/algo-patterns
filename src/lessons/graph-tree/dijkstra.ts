@@ -55,6 +55,7 @@ const CODE_PYTHON = `def dijkstra(graph: dict[str, list[tuple[str, int]]], start
 const CODE_GO = `func dijkstra(graph map[string][]Edge, start string) map[string]int {
   dist := make(map[string]int, len(graph))
   for node := range graph {
+    // 未確定の距離は math.MaxInt を∞の代用として置く
     dist[node] = math.MaxInt
   }
   dist[start] = 0

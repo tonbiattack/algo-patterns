@@ -48,7 +48,7 @@ const CODE_GO = `func subsets(nums []int) [][]int {
   return result
 }
 
-subsets([]int{1, 2, 3})`;
+// 使用例: subsets([]int{1, 2, 3}) は 8 通りの部分集合を返す`;
 
 function parse(raw: string): number[] {
   const nums = parseNumberList(raw, { min: 1, max: 4, name: '数列' });
@@ -102,8 +102,8 @@ export const bitmaskSubsets: Lesson = {
   complexity: { time: 'O(2ⁿ · n)', space: 'O(2ⁿ · n)', note: '出力自体が 2ⁿ 個あるため、これ未満にはならない。' },
   bruteForce: {
     name: '再帰で選ぶ／選ばない',
-    time: 'O(2ⁿ)',
-    space: 'O(n)',
+    time: 'O(n·2ⁿ)（出力のコピーを含む）',
+    space: 'O(n)（再帰の深さ。出力を除く）',
     description: '各要素で再帰を 2 分岐する。同じ列挙を再帰で書いた形で、ビット演算版はその反復形。',
   },
   defaultInput: '1, 2, 3',
@@ -122,7 +122,7 @@ export const bitmaskSubsets: Lesson = {
 
     const frame = (mask: number, comparing: number, caption: string) => ({
       bits: bits(toBits(mask, n), {
-        label: `mask のビット（要素 ${nums.join(', ')} を選ぶか）`,
+        label: `mask のビット（左が上位、右端が nums[0] = ${nums[0]}）`,
         valueLabel: `mask = ${mask}（0b${mask.toString(2).padStart(n, '0')}）`,
       }),
       arrays: [
@@ -130,7 +130,7 @@ export const bitmaskSubsets: Lesson = {
           label: 'nums',
           marks: nums.map((_, i) => ({
             index: i,
-            tone: mask >> i ? ('done' as const) : ('muted' as const),
+            tone: (mask >> i) & 1 ? ('done' as const) : ('muted' as const),
           })),
           pointers: comparing >= 0 ? [{ index: comparing, label: 'i', tone: 'active' as const }] : [],
         }),
@@ -170,7 +170,7 @@ export const bitmaskSubsets: Lesson = {
     { label: '1 個', input: '1', expect: '[] [1]' },
     { label: '2 個', input: '1, 2', expect: '[] [1] [2] [1, 2]' },
     { label: '3 個', input: '1, 2, 3', expect: '[] [1] [2] [1, 2] [3] [1, 3] [2, 3] [1, 2, 3]' },
-    { label: '空集合のみ', input: '9', expect: '[] [9]' },
+    { label: '1 要素', input: '9', expect: '[] [9]' },
   ],
   related: ['single-number', 'subsets'],
 };

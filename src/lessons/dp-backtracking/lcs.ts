@@ -54,7 +54,7 @@ const CODE_GO = `func lcs(a, b string) int {
   return dp[m][n]
 }
 
-lcs("ABCBDAB", "BDCABA")`;
+// 使用例: lcs("ABCBDAB", "BDCABA") は 4 を返す`;
 
 interface LcsInput {
   a: string;
@@ -135,10 +135,13 @@ export const lcs: Lesson = {
         rowLabels,
         colLabels,
         marks: [{ row: i, col: j, tone }],
-        links:
-          dp[i]?.[j] !== undefined && dp[i][j] > 0
-            ? [link(i, j, i - 1, j - 1, tone === 'done' ? 'done' : 'compare')]
-            : [],
+        links: (() => {
+          if (i === 0 || j === 0) return [];
+          const diagonal = a[i - 1] === b[j - 1];
+          const fromRow = diagonal || dp[i - 1][j] >= dp[i][j - 1] ? i - 1 : i;
+          const fromCol = diagonal || dp[i - 1][j] >= dp[i][j - 1] ? j - 1 : j;
+          return [link(i, j, fromRow, fromCol, tone === 'done' ? 'done' : 'compare')];
+        })(),
       }),
       caption: `a の ${i} 文字目 ${i > 0 ? a[i - 1] : '∅'} と b の ${j} 文字目 ${j > 0 ? b[j - 1] : '∅'} を比較`,
     });

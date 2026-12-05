@@ -42,7 +42,7 @@ const CODE_GO = `func climbStairs(n int) int {
   return prev1
 }
 
-climbStairs(5)`;
+// 使用例: climbStairs(5) は 8 を返す`;
 
 function parse(raw: string): number {
   const n = parseInteger(raw, { name: '段数' });

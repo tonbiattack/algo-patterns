@@ -81,7 +81,7 @@ function run(raw: string): Trace {
     );
   }
 
-  t.push(16, '和が k になる連続部分配列は ' + String(answer) + ' 個。', frame(null), {
+  t.push(17, '和が k になる連続部分配列は ' + String(answer) + ' 個。', frame(null), {
     vars: vars(['答え', answer, 'done']),
   });
   return t.done(String(answer));
@@ -189,3 +189,4 @@ export const subarraySumK: Lesson = {
   ],
   related: ['range-sum-query', 'two-sum'],
 };
+

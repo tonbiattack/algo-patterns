@@ -14,7 +14,7 @@ function parse(raw: string): BfsInput {
   if (edgesPart === undefined) {
     throw new InputError('入力は「始点 | 辺の列」の形式です（例: 0 | 0-1, 0-2, 1-3, 2-3）。');
   }
-  const start = parseInteger(startPart, { min: 0, name: '始点' });
+  const start = parseInteger(startPart, { min: 0, max: 11, name: '始点' });
   const text = edgesPart.trim();
   const edges: { from: number; to: number }[] = [];
   let maxNode = start;
@@ -27,6 +27,7 @@ function parse(raw: string): BfsInput {
       if (from === to) throw new InputError(`「${token}」は自己ループです。使えません。`);
       const a = Math.min(from, to);
       const b = Math.max(from, to);
+      if (a > 11 || b > 11) throw new InputError(`「${token}」の頂点番号は 0 〜 11 にしてください。`);
       maxNode = Math.max(maxNode, a, b);
       if (!edges.some((e) => e.from === a && e.to === b)) {
         edges.push({ from: a, to: b });

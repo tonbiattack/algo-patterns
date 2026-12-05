@@ -94,9 +94,9 @@ function run(raw: string): Trace {
   }
 
   t.push(18, 'left と right が交差した。目標値になる組は存在しない。', frame(null, null), {
-    vars: vars(['答え', '-1', 'warn']),
+    vars: vars(['答え', '[-1]', 'warn']),
   });
-  return t.done('-1');
+  return t.done('[-1]');
 }
 
 export const twoSumSorted: Lesson = {
@@ -109,9 +109,9 @@ export const twoSumSorted: Lesson = {
   summary: '昇順の性質を使い、和が小さければ左を進め、大きければ右を戻して 1 回で探す。',
   tags: ['Two Pointers', 'ソート済み', 'ペア'],
   problem:
-    '番号順に並んだ棚から、合計がちょうど目標値になる 2 冊を選びたい。棚はすでに番号の小さい順に並んでいる。\n\n昇順にソートされた整数列 nums と目標値 target が与えられたとき、nums[left] + nums[right] = target を満たす添字の組を 1 つ返せ。見つからなければ -1 を返す。',
+    '番号順に並んだ棚から、合計がちょうど目標値になる 2 冊を選びたい。棚はすでに番号の小さい順に並んでいる。\n\n昇順にソートされた整数列 nums と目標値 target が与えられたとき、nums[left] + nums[right] = target を満たす添字の組を 1 つ返せ。見つからなければ [-1] を返す。',
   inputSpec: 'カンマ区切りの昇順整数列と、区切り「|」の後に目標値を書く。例: 2, 7, 11, 15 | 9',
-  outputSpec: '見つかった 2 つの添字を "left, right" の形で返す。見つからなければ "-1"。',
+  outputSpec: '見つかった 2 つの添字を "left, right" の形で返す。見つからなければ "[-1]"（配列）。',
   constraints: ['2 ≤ nums.length ≤ 10,000', 'nums は昇順にソート済み', '同じ要素を 2 回使わない'],
   applicability: [
     '配列がソート済みで、2 要素の和を探したい。',
@@ -201,7 +201,7 @@ export const twoSumSorted: Lesson = {
   cases: [
     { label: '基本', input: '2, 7, 11, 15 | 9', expect: '0, 1' },
     { label: '末尾で一致', input: '1, 2, 4, 8 | 12', expect: '2, 3' },
-    { label: '見つからない', input: '1, 2, 3, 4 | 10', expect: '-1' },
+    { label: '見つからない', input: '1, 2, 3, 4 | 10', expect: '[-1]' },
     { label: '隣同士', input: '1, 5, 6, 9 | 11', expect: '1, 2' },
   ],
   related: ['two-sum', 'binary-search-bound'],

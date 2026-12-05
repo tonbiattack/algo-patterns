@@ -74,8 +74,8 @@ function run(raw: string): Trace {
       upper.sort((a, b) => a - b);
     }
     t.push(
-      10,
-      `下側の最大 ${maxLower} を上側に移動し、上側を昇順ソート（最小を先頭に）する。`,
+      7,
+      `ヒープの先頭（下側の最大 ${maxLower}）を上側ヒープへ移す。`,
       frameState(i, null),
       { vars: vars(['移動', maxLower ?? 'なし'], ['upper', upper.join(', ')]) },
     );
@@ -87,8 +87,8 @@ function run(raw: string): Trace {
         lower.sort((a, b) => b - a);
       }
       t.push(
-        13,
-        `上側が多いので上側の最小 ${upper.length >= 0 ? 'を移動' : ''}。バランスを調整する。`,
+        9,
+        `上側が多くなったので、上側の最小 ${minUpper} を下側へ戻して釣り合いを取る。`,
         frameState(i, null),
         { vars: vars(['調整後 lower', lower.join(', ')], ['調整後 upper', upper.join(', ')]) },
       );
@@ -98,7 +98,7 @@ function run(raw: string): Trace {
     const currentMedian = medianOf(combined);
     medians.push(currentMedian);
     t.push(
-      18,
+      14,
       `現在の中央値は ${currentMedian}。これまでの中央値列: ${medians.join(', ')}。`,
       frameState(i, currentMedian),
       { vars: vars(['i', i], ['中央値', currentMedian, 'done'], ['中央値列', medians.join(', ')]) },
@@ -131,7 +131,7 @@ export const medianStream: Lesson = {
     '中央値が小数になる場合（偶数個）は平均を返す必要がある。',
   ],
   insight:
-    '下側ヒープは小さい半分を保持（最大値が中央値候補）、上側ヒープは大きい半分を保持（最小値が中央値候補）。要素追加後にサイズの差が2以上にならないよう調整する。2つの list レイヤーで下側・上側を表示する。実装では配列のソートで近似的に可視化する。',
+    '下側ヒープは小さい半分を保持（最大値が中央値候補）、上側ヒープは大きい半分を保持（最小値が中央値候補）。要素追加後にサイズの差が 2 以上にならないよう調整する。図では lower / upper の中身を整列して表示する（ヒープの内部配列の順序とは異なる）。',
   pitfalls: [
     '奇数個と偶数個で中央値の定義が異なる（奇数は中央、偶数は中央2つの平均）。',
     'ヒープのバランス調整を忘れると中央値が取れない。',
@@ -152,38 +152,119 @@ export const medianStream: Lesson = {
   ],
   code: {
     ts: `class MedianFinder {
-  private lower: number[] = [];
-  private upper: number[] = [];
-  addNum(val: number) {
-    this.lower.push(val);
-    this.lower.sort((a, b) => b - a);
-    this.upper.push(this.lower.shift()!);
-    this.upper.sort((a, b) => a - b);
+  private lower: number[] = []; // 負値で持つ最大ヒープ
+  private upper: number[] = []; // 最小ヒープ
+
+  addNum(val: number): void {
+    push(this.lower, -val, (a, b) => a < b);
+    push(this.upper, -pop(this.lower, (a, b) => a < b), (a, b) => a < b);
     if (this.upper.length > this.lower.length) {
-      this.lower.push(this.upper.shift()!);
-      this.lower.sort((a, b) => b - a);
+      push(this.lower, -pop(this.upper, (a, b) => a < b), (a, b) => a < b);
     }
   }
+
   findMedian(): number {
-    if (this.lower.length > this.upper.length) return this.lower[0];
-    return (this.lower[0] + this.upper[0]) / 2;
+    if (this.lower.length > this.upper.length) {
+      return -this.lower[0];
+    }
+    return (-this.lower[0] + this.upper[0]) / 2;
   }
+}
+
+function push(heap: number[], value: number, less: (a: number, b: number) => boolean): void {
+  heap.push(value);
+  let i = heap.length - 1;
+  while (i > 0) {
+    const parent = (i - 1) >> 1;
+    if (!less(heap[i], heap[parent])) break;
+    [heap[i], heap[parent]] = [heap[parent], heap[i]];
+    i = parent;
+  }
+}
+
+function pop(heap: number[], less: (a: number, b: number) => boolean): number {
+  const top = heap[0];
+  const last = heap.pop()!;
+  if (heap.length > 0) {
+    heap[0] = last;
+    let i = 0;
+    for (;;) {
+      const left = i * 2 + 1;
+      const right = left + 1;
+      let smallest = i;
+      if (left < heap.length && less(heap[left], heap[smallest])) smallest = left;
+      if (right < heap.length && less(heap[right], heap[smallest])) smallest = right;
+      if (smallest === i) break;
+      [heap[i], heap[smallest]] = [heap[smallest], heap[i]];
+      i = smallest;
+    }
+  }
+  return top;
 }`,
     python: `import heapq
+
 class MedianFinder:
     def __init__(self):
-        self.lower = []
+        self.lower = []  # 負値で持つ最大ヒープ
         self.upper = []
+
     def add_num(self, val):
         heapq.heappush(self.lower, -val)
         heapq.heappush(self.upper, -heapq.heappop(self.lower))
         if len(self.upper) > len(self.lower):
             heapq.heappush(self.lower, -heapq.heappop(self.upper))
+
     def find_median(self):
         if len(self.lower) > len(self.upper):
             return -self.lower[0]
         return (-self.lower[0] + self.upper[0]) / 2`,
-    go: `// Two heaps approach (conceptual). Go standard library has no heap helpers shown here.`,
+    go: `import "container/heap"
+
+type maxHeap []int
+
+func (h maxHeap) Len() int           { return len(h) }
+func (h maxHeap) Less(i, j int) bool { return h[i] > h[j] }
+func (h maxHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *maxHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *maxHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+type minHeap []int
+
+func (h minHeap) Len() int           { return len(h) }
+func (h minHeap) Less(i, j int) bool { return h[i] < h[j] }
+func (h minHeap) Swap(i, j int)      { h[i], h[j] = h[j], h[i] }
+func (h *minHeap) Push(x any)        { *h = append(*h, x.(int)) }
+func (h *minHeap) Pop() any {
+	old := *h
+	x := old[len(old)-1]
+	*h = old[:len(old)-1]
+	return x
+}
+
+type MedianFinder struct {
+	lower maxHeap
+	upper minHeap
+}
+
+func (m *MedianFinder) AddNum(val int) {
+	heap.Push(&m.lower, val)
+	heap.Push(&m.upper, heap.Pop(&m.lower))
+	if m.upper.Len() > m.lower.Len() {
+		heap.Push(&m.lower, heap.Pop(&m.upper))
+	}
+}
+
+func (m *MedianFinder) FindMedian() float64 {
+	if m.lower.Len() > m.upper.Len() {
+		return float64(m.lower[0])
+	}
+	return float64(m.lower[0]+m.upper[0]) / 2
+}`,
   },
   run,
   cases: [

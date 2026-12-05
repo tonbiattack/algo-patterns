@@ -25,6 +25,9 @@ function parse(raw: string): TrieInput {
     if (w.length > 10) throw new InputError(`単語「${w}」は 10 文字以内にしてください。`);
   }
   if (words.length > 10) throw new InputError('単語は 10 個までにしてください。');
+  if (new Set(words).size !== words.length) {
+    throw new InputError('同じ単語が重複しています。1 回ずつ入力してください。');
+  }
 
   const prefix = prefixPart.trim();
   if (prefix === '' || !/^[a-z]+$/.test(prefix)) {

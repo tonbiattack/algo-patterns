@@ -84,6 +84,9 @@ function run(raw: string): Trace {
   }
 
   const sorted = freqList();
+  if (k > sorted.length) {
+    throw new InputError(`k はユニークな要素数（${sorted.length}）以下にしてください。`);
+  }
   t.push(
     7,
     '頻度を降順にソートしたリストを作る（可視化用）。上位 k 件を選ぶ。',
@@ -166,14 +169,18 @@ export const topKFrequent: Lesson = {
 		num int
 		cnt int
 	}
+	seen := make(map[int]bool)
 	list := make([]pair, 0, len(freq))
-	for n, c := range freq {
-		list = append(list, pair{n, c})
+	for _, n := range nums {
+		if !seen[n] {
+			seen[n] = true
+			list = append(list, pair{n, freq[n]})
+		}
 	}
-	sort.Slice(list, func(i, j int) bool { return list[i].cnt > list[j].cnt })
-	res := make([]int, k)
+	sort.SliceStable(list, func(i, j int) bool { return list[i].cnt > list[j].cnt })
+	res := make([]int, 0, k)
 	for i := 0; i < k && i < len(list); i++ {
-		res[i] = list[i].num
+		res = append(res, list[i].num)
 	}
 	return res
 }`,

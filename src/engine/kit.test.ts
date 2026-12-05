@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { arr, buildGraph, buildTree, ptr, range, table, TraceBuilder, vars } from './kit';
+import {
+  arr,
+  bits,
+  buildGraph,
+  buildTree,
+  intervals,
+  ptr,
+  queue,
+  range,
+  stack,
+  table,
+  TraceBuilder,
+  vars,
+} from './kit';
 import type { Frame } from './types';
 
 const frame: Frame = { arrays: [arr([1, 2, 3], { pointers: [ptr(1, 'i')] })] };
@@ -76,3 +89,50 @@ describe('buildGraph', () => {
     });
   });
 });
+
+describe('フレームのスナップショット', () => {
+  it('arr は生成後に元配列が変わっても値を保持する', () => {
+    const values = [1, 2, 3];
+    const frame = arr(values);
+    values[0] = 99;
+    values.push(4);
+    expect(frame.values).toEqual([1, 2, 3]);
+  });
+
+  it('table は生成後に元配列が変わっても値を保持する', () => {
+    const rows = [
+      [1, 2],
+      [3, 4],
+    ];
+    const frame = table(rows);
+    rows[0][0] = 99;
+    rows.push([5, 6]);
+    expect(frame.rows).toEqual([
+      [1, 2],
+      [3, 4],
+    ]);
+  });
+
+  it('stack / queue / bits / intervals も複製する', () => {
+    const items = [1, 2];
+    const stackLayer = stack(items);
+    const queueLayer = queue(items);
+    const bitsValue: (0 | 1)[] = [1, 0, 1];
+    const bitsLayer = bits(bitsValue);
+    const spans = [{ start: 0, end: 2, label: 'a' }];
+    const intervalLayer = intervals(spans, 10);
+
+    items.push(3);
+    bitsValue[0] = 0;
+    spans[0].start = 5;
+
+    expect(stackLayer.items).toEqual([1, 2]);
+    expect(queueLayer.items).toEqual([1, 2]);
+    expect(bitsLayer.bits).toEqual([1, 0, 1]);
+    expect(intervalLayer.intervals[0].start).toBe(0);
+  });
+});
+
+
+
+

@@ -135,7 +135,7 @@ export const countingBits: Lesson = {
       );
     }
 
-    builder.push(8, '0 から n までの答えを返す', frame(-1, 'すべて埋まった'), {
+    builder.push(8, '0 から n までの答えを返す', frame(n, 'すべて埋まった'), {
       vars: vars(['答え', counts.join(', '), 'done']),
     });
 

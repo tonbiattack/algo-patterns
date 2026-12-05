@@ -51,11 +51,12 @@ function run(raw: string): Trace {
     );
 
     if (cur.start >= lastEnd) {
+      const prevLastEnd = lastEnd;
       selected.push({ start: cur.start, end: cur.end });
       lastEnd = cur.end;
       t.push(
         9,
-        `cur.start=${cur.start} ≥ lastEnd=${lastEnd === cur.end ? '（更新前）' : lastEnd} なので重ならない。選択に追加し lastEnd=${lastEnd} にする。`,
+        `cur.start=${cur.start} ≥ lastEnd=${prevLastEnd === -Infinity ? 'なし' : prevLastEnd} なので重ならない。選択に追加し lastEnd=${lastEnd} にする。`,
         {
           intervals: intervals(
             selected.map((it, idx) => ({ start: it.start, end: it.end, label: `S${idx}`, tone: 'done' as const })),
