@@ -60,7 +60,7 @@ function run(raw: string): Trace {
 
     if (sum === target) {
       t.push(
-        7,
+        8,
         '和が ' + String(target) + ' に一致した。位置 ' + String(left) + ' と ' + String(right) + ' が答え。',
         frame(left, right, [left, right]),
         { vars: vars(['left', left, 'done'], ['right', right, 'done'], ['sum', sum, 'done']) },

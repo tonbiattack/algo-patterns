@@ -95,7 +95,7 @@ function run(raw: string): Trace {
   while (q.length > 0) {
     const cur = q.shift() as number;
     t.push(
-      8,
+      14,
       `キューの先頭 ${cur} を取り出す。dist[${cur}] = ${dist[cur]}。`,
       frame(cur, null),
       { vars: vars(['cur', cur, 'active'], ['dist[cur]', dist[cur]]) },
@@ -105,14 +105,14 @@ function run(raw: string): Trace {
         dist[next] = dist[cur] + 1;
         q.push(next);
         t.push(
-          12,
+          17,
           `隣接 ${next} は未到達。dist[${next}] = dist[${cur}] + 1 = ${dist[next]} に確定し、キューへ追加する。`,
           frame(cur, next),
           { vars: vars(['cur', cur], ['next', next, 'done'], ['dist[next]', dist[next], 'done']) },
         );
       } else {
         t.push(
-          12,
+          16,
           `隣接 ${next} は到達済み（dist[${next}] = ${dist[next]}）。BFS では最初に着いた距離が最短なので更新しない。`,
           frame(cur, next),
           { vars: vars(['cur', cur], ['next', next, 'muted'], ['dist[next]', dist[next]]) },

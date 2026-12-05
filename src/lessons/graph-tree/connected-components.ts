@@ -101,7 +101,7 @@ function run(raw: string): Trace {
     const q: number[] = [v];
     visited[v] = true;
     t.push(
-      8,
+      14,
       `未訪問の頂点 ${v} を見つけた。新しい連結成分 ${components} として BFS を開始する。`,
       frame(q, v, `成分 ${components} の開始`),
       { vars: vars(['開始頂点', v, 'active'], ['成分数', components, 'done']) },

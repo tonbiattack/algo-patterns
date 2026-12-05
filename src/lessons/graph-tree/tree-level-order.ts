@@ -48,7 +48,7 @@ function run(raw: string): Trace {
     const levelSize = q.length;
     const level: string[] = [];
     t.push(
-      7,
+      9,
       `現在のキューには ${levelSize} 個ある。同じ階層としてまとめて処理する。`,
       buildFrame(q[0]),
       { vars: vars(['階層サイズ', levelSize], ['階層番号', levels.length]) },

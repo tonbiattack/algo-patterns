@@ -19,6 +19,10 @@ import type {
   TreeNode,
   Var,
 } from './types';
+import { InputError } from './parse';
+
+/** 1 つのトレースに残せるステップ数の上限。可視化と再生の応答性を守るための歯止め。 */
+export const MAX_TRACE_STEPS = 600;
 
 /* ------------------------------------------------------------------ *
  * レイヤーのビルダー。教材ファイルを短く、一貫した形に保つためのもの。
@@ -254,6 +258,11 @@ export class TraceBuilder {
   private steps: Step[] = [];
 
   push(line: number, note: string, frame: Frame, options: { vars?: Var[]; detail?: string } = {}): this {
+    if (this.steps.length >= MAX_TRACE_STEPS) {
+      throw new InputError(
+        `ステップが ${MAX_TRACE_STEPS} を超えました。入力を小さくすると最後まで再生できます。`,
+      );
+    }
     this.steps.push({ line, note, frame, vars: options.vars, detail: options.detail });
     return this;
   }

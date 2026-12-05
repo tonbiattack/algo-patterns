@@ -127,7 +127,7 @@ function run(raw: string): Trace {
     };
 
     t.push(
-      16,
+      18,
       `辺 ${e.from}-${e.to} を処理する。両端の根を調べる。`,
       frame([e.from, e.to], ei),
       { vars: vars(['辺', `${e.from}-${e.to}`, 'active'], ['成分数', components]) },

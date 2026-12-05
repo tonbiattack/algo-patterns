@@ -82,7 +82,7 @@ function run(raw: string): Trace {
   };
 
   t.push(
-    2,
+    3,
     '空の Trie（root）を用意する。単語を 1 文字ずつ挿入していく。',
     frame('', '初期状態'),
     { vars: vars(['単語数', words.length], ['接頭辞', prefix]) },

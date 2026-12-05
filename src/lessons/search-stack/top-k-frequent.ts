@@ -159,7 +159,8 @@ export const topKFrequent: Lesson = {
     python: `def top_k_frequent(nums, k):
     from collections import Counter
     freq = Counter(nums)
-    return [num for num, _ in freq.most_common(k)]`,
+    items = sorted(freq.items(), key=lambda pair: -pair[1])
+    return [num for num, _ in items[:k]]`,
     go: `func topKFrequent(nums []int, k int) []int {
 	freq := make(map[int]int)
 	for _, n := range nums {

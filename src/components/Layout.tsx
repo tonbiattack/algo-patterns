@@ -1,7 +1,8 @@
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 import { Moon, Sun } from './icons';
+import { ShortcutHelp } from './ShortcutHelp';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -57,11 +58,20 @@ export function Layout() {
           </nav>
 
           <ThemeToggle />
+          <ShortcutHelp />
         </div>
       </header>
 
       <main id="main">
-        <Outlet />
+        <Suspense
+          fallback={
+            <div className="shell page-loading" role="status" aria-live="polite">
+              <p>図版を開いています…</p>
+            </div>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="footer">

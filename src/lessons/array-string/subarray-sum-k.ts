@@ -64,7 +64,7 @@ function run(raw: string): Trace {
     if (matched > 0) {
       answer += matched;
       t.push(
-        10,
+        12,
         'answer に ' + String(matched) + ' を足して ' + String(answer) + ' にする。',
         frame(i),
         { vars: vars(['answer', answer, 'done']) },
@@ -74,7 +74,7 @@ function run(raw: string): Trace {
     const nextCount = (countBySum.get(prefix) ?? 0) + 1;
     countBySum.set(prefix, nextCount);
     t.push(
-      13,
+      14,
       '現在の累積和 ' + String(prefix) + ' の出現回数を ' + String(nextCount) + ' に更新する。',
       frame(i),
       { vars: vars(['prefix', prefix], ['count', nextCount, 'compare']) },

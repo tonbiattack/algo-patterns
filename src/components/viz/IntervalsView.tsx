@@ -8,8 +8,16 @@ export function IntervalsView({ layer }: { layer: IntervalLayer }) {
   for (let value = 0; value <= max; value += step) ticks.push(value);
   if (ticks[ticks.length - 1] !== max) ticks.push(max);
 
+  const description = layer.intervals
+    .map((interval) => `${interval.label ?? ''} ${interval.start}–${interval.end}`.trim())
+    .join('、');
+
   return (
-    <div className="intervals">
+    <div
+      className="intervals"
+      role="img"
+      aria-label={description ? `時間軸上の区間: ${description}` : '時間軸上の区間'}
+    >
       <div className="intervals__plot">
         <div className="intervals__axis" aria-hidden="true">
           {ticks.map((tick) => (

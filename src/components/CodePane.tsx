@@ -94,7 +94,8 @@ export function CodePane({
 
   return (
     <div className="code">
-      <div className="code__tabs" role="tablist" aria-label="コードの言語">
+      <div className="code__tabs">
+        <div className="code__tablist" role="tablist" aria-label="コードの言語">
         {LANGS.map((value) => (
           <button
             key={value}
@@ -108,7 +109,8 @@ export function CodePane({
           >
             {LANG_LABEL[value]}
           </button>
-        ))}
+          ))}
+        </div>
         <button
           type="button"
           className="code__copy"

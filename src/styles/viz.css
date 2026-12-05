@@ -1030,8 +1030,14 @@
 .code__tabs {
   display: flex;
   align-items: stretch;
+  justify-content: space-between;
   border-bottom: 1px solid var(--line);
   background: var(--paper-3);
+}
+
+.code__tablist {
+  display: flex;
+  align-items: stretch;
 }
 
 .code__tab {

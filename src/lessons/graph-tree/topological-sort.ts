@@ -124,7 +124,7 @@ function run(raw: string): Trace {
       indeg[next]--;
       const nextName = nodeList[next];
       t.push(
-        12,
+        25,
         `${nodeList[cur]} -> ${nextName} の辺を外す。${nextName} の入次数が ${indeg[next]} になる。`,
         frame(cur),
         { vars: vars(['辺', `${nodeList[cur]}->${nextName}`], ['入次数', `${nextName}=${indeg[next]}`, indeg[next] === 0 ? 'done' : 'compare']) },
@@ -132,7 +132,7 @@ function run(raw: string): Trace {
       if (indeg[next] === 0) {
         q.push(next);
         t.push(
-          14,
+          26,
           `${nextName} の入次数が 0 になったのでキューに追加する。`,
           frame(cur),
           { vars: vars(['追加', nextName, 'done'], ['キュー', q.map((i) => nodeList[i]).join(', ') || '(空)']) },

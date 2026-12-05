@@ -11,6 +11,8 @@ npm install
 npm run dev        # 開発サーバ（base は '/'）
 npm run check      # ESLint + 型検査 + テスト
 npm run build      # 型検査 + 本番ビルド（base '/algo-patterns/'）
+npm run test:exec  # TS / Python / Go のコードを実際に実行して出力を照合
+npm run test:e2e   # 本番ビルドを Playwright で操作（初回は npm run test:e2e:install）
 ```
 
 Node.js 22 以上を想定しています。`npm run preview` は production の `base` を適用しないため、サブパス配下のビルドを確認するときは `npx vite preview --base /algo-patterns/` を使います。
@@ -18,7 +20,8 @@ Node.js 22 以上を想定しています。`npm run preview` は production の
 1. 作業ブランチを切る（`feat/lesson-xxx`、`fix/player-xxx` など）。
 2. 変更を小さく保つ。無関係な整形・リネームを混ぜない。
 3. `npm run check` を通す。UI を変えたら 375px 幅でも確認する。
-4. Pull Request を作る。テンプレートのチェックリストを埋める。
+4. 教材を追加したら `npm run test:exec` の対象にできるか検討する（後述）。
+5. Pull Request を作る。テンプレートのチェックリストを埋める。
 
 ## 教材の構造
 
@@ -79,6 +82,20 @@ export const example: Lesson = {
 - `expect` は `trace.output` と完全一致させる。
 - 問題文・図・コードは自作。他サイトの問題文や解説を転載しない。
 
+### コード実行テストへの追加
+
+`npm run test:exec` は、教材のコードを実際に走らせてトレースの出力と照合します。追加した教材が「数値・真偽値・数値の配列」を返すなら、`scripts/verify-exec.mjs` の `ADAPTERS` に次の形で足せます。
+
+```ts
+'lesson-id': {
+  fn: 'functionName',                 // TS の関数名（Python は snake_case、Go は camelCase に自動変換）
+  args: (raw) => [/* Lesson.run と同じ引数 */],
+  expect: (output) => /* trace.output を比較できる値に変換 */,
+},
+```
+
+複数の解がある問題、区間や経路など複合的な戻り値の問題は、言語間で比較できる正規化を書ける場合だけ追加します。追加したら `npm run test:exec` と `--self-check` を通してください。
+
 ## レビューチェックリスト
 
 教材を追加・変更したら、次を確認します。
@@ -95,6 +112,7 @@ export const example: Lesson = {
 - [ ] 色に依存せず、凡例・ラベル・パターンでも状態が分かる
 - [ ] スマートフォン幅（375px）で横スクロールが不要
 - [ ] `npm run check` が通る
+- [ ] 実行テストの対象にできる場合、`npm run test:exec` が通る
 
 ## コードスタイル
 

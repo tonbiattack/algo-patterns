@@ -183,7 +183,7 @@ export const combinationSum: Lesson = {
     'remain が負になったら戻る（枝刈り）',
     '結果の順序や重複排除のルールに注意する',
   ],
-  complexity: { time: '指数時間（枝刈りで改善）', space: '再帰の深さ + 出力', note: 'target と候補の関係で変動' },
+  complexity: { time: '指数時間（枝刈りで改善）', space: 'O(n)（再帰の深さ。出力を除く）', note: 'target と候補の関係で変動' },
   defaultInput: '2, 3, 6, 7 | 7',
   presets: [
     { label: '基本', input: '2, 3, 6, 7 | 7' },

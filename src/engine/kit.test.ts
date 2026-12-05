@@ -5,6 +5,7 @@ import {
   buildGraph,
   buildTree,
   intervals,
+  MAX_TRACE_STEPS,
   ptr,
   queue,
   range,
@@ -14,6 +15,7 @@ import {
   vars,
 } from './kit';
 import type { Frame } from './types';
+import { InputError } from './parse';
 
 const frame: Frame = { arrays: [arr([1, 2, 3], { pointers: [ptr(1, 'i')] })] };
 
@@ -131,8 +133,12 @@ describe('フレームのスナップショット', () => {
     expect(bitsLayer.bits).toEqual([1, 0, 1]);
     expect(intervalLayer.intervals[0].start).toBe(0);
   });
+
+  it('ステップ数が上限を超えたら InputError を投げる', () => {
+    const builder = new TraceBuilder();
+    for (let index = 0; index < MAX_TRACE_STEPS; index += 1) {
+      builder.push(1, 'step', {});
+    }
+    expect(() => builder.push(1, 'overflow', {})).toThrow(InputError);
+  });
 });
-
-
-
-
