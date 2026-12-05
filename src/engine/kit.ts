@@ -27,22 +27,23 @@ import type {
 type ArrayOptions = Omit<ArrayLayer, 'kind' | 'values'>;
 
 export function arr(values: (number | string | null)[], options: ArrayOptions = {}): ArrayLayer {
-  return { kind: 'array', values, ...options };
+  // フレームを作った時点の値で固定する。参照を共有すると、後の更新が過去のステップに漏れる。
+  return { kind: 'array', values: values.slice(), ...options };
 }
 
 export function table(
   rows: (number | string | null)[][],
   options: Omit<TableLayer, 'kind' | 'rows'> = {},
 ): TableLayer {
-  return { kind: 'table', rows, ...options };
+  return { kind: 'table', rows: rows.map((row) => row.slice()), ...options };
 }
 
 export function stack(items: (number | string)[], options: Omit<ListLayer, 'kind' | 'style' | 'items'> = {}): ListLayer {
-  return { kind: 'list', style: 'stack', items, ...options };
+  return { kind: 'list', style: 'stack', items: items.slice(), ...options };
 }
 
 export function queue(items: (number | string)[], options: Omit<ListLayer, 'kind' | 'style' | 'items'> = {}): ListLayer {
-  return { kind: 'list', style: 'queue', items, ...options };
+  return { kind: 'list', style: 'queue', items: items.slice(), ...options };
 }
 
 export function mapOf(
@@ -57,7 +58,7 @@ export function mapOf(
 }
 
 export function bits(bits: (0 | 1)[], options: Omit<BitLayer, 'kind' | 'bits'> = {}): BitLayer {
-  return { kind: 'bit', bits, ...options };
+  return { kind: 'bit', bits: bits.slice(), ...options };
 }
 
 export function intervals(
@@ -65,7 +66,7 @@ export function intervals(
   max: number,
   options: Omit<IntervalLayer, 'kind' | 'intervals' | 'max'> = {},
 ): IntervalLayer {
-  return { kind: 'interval', intervals: data, max, ...options };
+  return { kind: 'interval', intervals: data.map((interval) => ({ ...interval })), max, ...options };
 }
 
 /* ------------------------------------------------------------------ *

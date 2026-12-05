@@ -105,7 +105,7 @@ export const climbStairs: Lesson = {
         arr(dp, {
           label: 'dp（段数 → 上り方の場合の数）',
           pointers: [ptr(index, 'i')],
-          marks: dp.map((_, i) => ({ index: i, tone: i <= filled ? ('done' as const) : ('muted' as const) })),
+          marks: dp.slice(0, filled + 1).map((_, i) => ({ index: i, tone: 'done' as const })),
           indexBase: 0 as const,
         }),
       ],

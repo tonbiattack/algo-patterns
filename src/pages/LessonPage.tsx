@@ -134,6 +134,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         <div>
           <div className="viz-stack">
             <Stage
+              key={player.index}
               frame={step?.frame ?? FALLBACK_FRAME}
               title="実行の様子"
               meta={
@@ -358,9 +359,8 @@ export function LessonPage() {
     return (
       <div className="shell">
         <div className="notfound">
-          <p className="eyebrow">404 · Plate not found</p>
           <h1>その図版は見つかりません</h1>
-          <p>URL が変わったか、まだ図鑑に収録されていない可能性があります。</p>
+          <p>404 — URL が変わったか、まだ図鑑に収録されていない可能性があります。</p>
           <Link className="btn" to="/lessons">
             図鑑の一覧へ
           </Link>

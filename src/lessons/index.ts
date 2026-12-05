@@ -8,17 +8,21 @@ import { mergeIntervals } from './search-stack/merge-intervals';
 import { nextGreater } from './search-stack/next-greater';
 import { searchRotated } from './search-stack/search-rotated';
 import { topKFrequent } from './search-stack/top-k-frequent';
+import { validParentheses } from './search-stack/valid-parentheses';
 import { longestUniqueSubstring } from './array-string/longest-unique-substring';
 import { maxSumFixedWindow } from './array-string/max-sum-fixed-window';
 import { mostFrequentNumber } from './array-string/most-frequent-number';
 import { palindromeCheck } from './array-string/palindrome-check';
 import { rangeSumQuery } from './array-string/range-sum-query';
 import { subarraySumK } from './array-string/subarray-sum-k';
+import { productExceptSelf } from './array-string/product-except-self';
 import { twoSum } from './array-string/two-sum';
 import { twoSumSorted } from './array-string/two-sum-sorted';
+import { countingBits } from './bit/counting-bits';
 import { bitmaskSubsets } from './bit/bitmask-subsets';
 import { singleNumber } from './bit/single-number';
 import { connectedComponents } from './graph-tree/connected-components';
+import { dijkstraLesson } from './graph-tree/dijkstra';
 import { shortestPathBfs } from './graph-tree/shortest-path-bfs';
 import { topologicalSort } from './graph-tree/topological-sort';
 import { treeDfs } from './graph-tree/tree-dfs';
@@ -26,8 +30,10 @@ import { treeLevelOrder } from './graph-tree/tree-level-order';
 import { triePrefix } from './graph-tree/trie-prefix';
 import { unionFind } from './graph-tree/union-find';
 import { climbStairs } from './dp-backtracking/climb-stairs';
+import { coinChange } from './dp-backtracking/coin-change';
 import { combinationSum } from './dp-backtracking/combination-sum';
 import { combinations } from './dp-backtracking/combinations';
+import { houseRobber } from './dp-backtracking/house-robber';
 import { knapsack } from './dp-backtracking/knapsack';
 import { lcs } from './dp-backtracking/lcs';
 import { lis } from './dp-backtracking/lis';
@@ -70,6 +76,12 @@ export const LESSONS: Lesson[] = sortLessons([
   lis,
   singleNumber,
   bitmaskSubsets,
+  productExceptSelf,
+  validParentheses,
+  dijkstraLesson,
+  coinChange,
+  houseRobber,
+  countingBits,
 ]);
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(

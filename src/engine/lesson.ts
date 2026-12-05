@@ -53,8 +53,6 @@ export interface Category {
   label: string;
   latin: string;
   description: string;
-  /** 図鑑番号の帯 */
-  range: string;
 }
 
 export const CATEGORIES: Category[] = [
@@ -63,35 +61,30 @@ export const CATEGORIES: Category[] = [
     label: '配列・文字列',
     latin: 'Array & String',
     description: '走査の順番と、ポインタ・窓・累積和で状態を絞り込む型。',
-    range: '001–008',
   },
   {
     id: 'search-stack',
     label: '探索・区間',
     latin: 'Search & Intervals',
     description: '単調性を利用して候補を捨てる型。スタック・ヒープ・区間もここに。',
-    range: '009–017',
   },
   {
     id: 'graph-tree',
     label: 'グラフ・木',
     latin: 'Graph & Tree',
     description: '訪問済み・待ち行列・親を管理しながら構造をたどる型。',
-    range: '018–024',
   },
   {
     id: 'dp-backtracking',
     label: '全探索・DP',
     latin: 'Search & DP',
     description: '選択の木を描き、状態を表に畳む型。',
-    range: '025–032',
   },
   {
     id: 'bit',
     label: 'ビット演算',
     latin: 'Bit Manipulation',
     description: '整数をビット列として読み、XOR とマスクで集合を扱う型。',
-    range: '033–034',
   },
 ];
 

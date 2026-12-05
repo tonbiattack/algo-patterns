@@ -58,7 +58,6 @@ export function QuizPage() {
       <div className="shell">
         <div className="quiz">
           <header className="page-head">
-            <p className="eyebrow">Quiz · 解法選択</p>
             <h1>結果</h1>
           </header>
           <div className="quiz-result">
@@ -117,7 +116,6 @@ export function QuizPage() {
     <div className="shell">
       <div className="quiz">
         <header className="page-head">
-          <p className="eyebrow">Quiz · 解法選択</p>
           <h1>どの型を持ち出すか</h1>
           <p className="page-head__lead">
             問題文の特徴から、使う型を選ぶ。正解は 1 つとは限らない。選んだあとに、別解が成立する条件まで読んでほしい。

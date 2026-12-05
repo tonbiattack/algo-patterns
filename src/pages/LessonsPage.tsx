@@ -55,7 +55,6 @@ export function LessonsPage() {
   return (
     <div className="shell">
       <header className="page-head">
-        <p className="eyebrow">Plates · 全図版</p>
         <h1>アルゴリズム図鑑</h1>
         <p className="page-head__lead">
           頻出パターンを、入力から結果までの一手ずつを図で確かめられる形にした。カテゴリ・難易度・

@@ -96,7 +96,6 @@ export function HomePage() {
       <section className="section">
         <div className="section__head">
           <h2 className="section__title">図の読み方</h2>
-          <span className="eyebrow">How to read</span>
         </div>
         <div className="method">
           <div className="method__step">
@@ -143,7 +142,6 @@ export function HomePage() {
       <section className="section">
         <div className="section__head">
           <h2 className="section__title">図で覚える理由</h2>
-          <span className="eyebrow">Why diagrams</span>
         </div>
         <div className="why">
           <p>

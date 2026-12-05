@@ -28,7 +28,6 @@ export function RoadmapPage() {
   return (
     <div className="shell">
       <header className="page-head">
-        <p className="eyebrow">Roadmap · 学習の順路</p>
         <h1>どこから開くか</h1>
         <p className="page-head__lead">
           図鑑は辞書なので、どこからでも開ける。ただし初めてなら、走査の型から構造の型へ進む順が無理がない。
@@ -54,7 +53,7 @@ export function RoadmapPage() {
             <section className="phase" key={category.id} aria-labelledby={`phase-${category.id}`}>
               <div>
                 <p className="phase__index">
-                  PHASE {String(stageIndex + 1).padStart(2, '0')} · {category.range}
+                  PHASE {String(stageIndex + 1).padStart(2, '0')} · {lessons.length} 枚
                 </p>
                 <h2 id={`phase-${category.id}`}>{category.label}</h2>
                 <p className="phase__desc">

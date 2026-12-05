@@ -70,7 +70,7 @@
 
 .nav a {
   position: relative;
-  padding: 0.35rem 0;
+  padding: 0.85rem 0;
   font-size: 0.82rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -441,7 +441,7 @@
 
 .lesson-row {
   display: grid;
-  grid-template-columns: 3.6rem minmax(0, 1fr) 9.5rem 7.2rem 1.2rem;
+  grid-template-columns: 3.6rem minmax(0, 1fr) 12.6rem 8.6rem 1.2rem;
   align-items: center;
   gap: 1rem;
   padding: 0.9rem 0.4rem 0.9rem 0;
@@ -495,8 +495,10 @@
 }
 
 .lesson-row__pattern {
-  font-size: 0.74rem;
+  font-size: 0.7rem;
+  line-height: 1.45;
   color: var(--ink-2);
+  text-wrap: balance;
 }
 
 .lesson-row__meta {
@@ -506,6 +508,11 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   color: var(--ink-3);
+}
+
+.lesson-row__meta > span + span {
+  padding-left: 0.6rem;
+  border-left: 1px solid var(--line-strong);
 }
 
 .lesson-row__arrow {
@@ -981,10 +988,11 @@
 
 .facts dl {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.3rem 0.9rem;
+  grid-template-columns: 4.2rem 1fr;
+  gap: 0.4rem 0.9rem;
   margin: 0;
   font-size: 0.76rem;
+  line-height: 1.7;
 }
 
 .facts dt {
@@ -993,15 +1001,9 @@
 
 .facts dd {
   margin: 0;
-  font-family: var(--font-mono);
-  text-align: right;
   color: var(--ink);
-}
-
-@media (max-width: 760px) {
-  .facts dd {
-    text-align: left;
-  }
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 /* 教材本文 */
@@ -1374,9 +1376,7 @@
 }
 
 .quiz-card {
-  margin-top: 1.5rem;
-  padding-top: 1.3rem;
-  border-top: 2px solid var(--ink);
+  margin-top: 1.9rem;
 }
 
 .quiz-prompt {
@@ -1620,16 +1620,12 @@
   place-items: center;
   width: 1.05rem;
   height: 1.05rem;
-  border: 1px solid var(--line-strong);
-  border-radius: 2px;
-  font-size: 0.56rem;
+  font-size: 0.62rem;
   color: transparent;
 }
 
 .phase-item[data-done='true'] .phase-item__check {
-  border-color: var(--moss);
-  background: var(--moss);
-  color: var(--paper);
+  color: var(--moss);
 }
 
 .phase-item[data-done='true'] .phase-item__title {

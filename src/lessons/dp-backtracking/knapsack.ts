@@ -119,16 +119,15 @@ export const knapsack: Lesson = {
         arr(dp, {
           label: 'dp（容量 → 最大価値）',
           pointers: c >= 0 ? [ptr(c, 'c')] : [],
-          marks: dp.map((_, i) => ({
-            index: i,
-            tone: i <= filled ? ('done' as const) : ('muted' as const),
-          })),
+          marks: dp.slice(0, filled + 1).map((_, i) => ({ index: i, tone: 'done' as const })),
         }),
       ],
       caption:
         itemIndex >= 0
           ? `品物 ${itemIndex + 1}: 重さ ${weights[itemIndex]}、価値 ${values[itemIndex]}`
-          : 'すべての品物を検討した後',
+          : filled > 0
+            ? 'すべての品物を検討した後'
+            : '初期状態',
       ...(noteIndex >= 0 ? {} : {}),
     });
 
