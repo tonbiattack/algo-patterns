@@ -1,0 +1,77 @@
+# Algo Atlas
+
+[![CI](https://github.com/tonbiattack/algo-patterns/actions/workflows/ci.yml/badge.svg)](https://github.com/tonbiattack/algo-patterns/actions/workflows/ci.yml)
+[![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-181717?logo=github)](https://tonbiattack.github.io/algo-patterns/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+**Learn algorithm patterns by watching them, one step at a time.**
+
+Algo Atlas is a Japanese-language learning site for applied algorithm patterns. Each plate plays a deterministic execution trace — input, comparison, update, output — synchronized with the highlighted line of code. Everything runs in the browser; there is no login and no server.
+
+**[Open the live site →](https://tonbiattack.github.io/algo-patterns/)** (Japanese UI) ／ [日本語 README](README.md)
+
+![Home screen with the execution trace player and the plate index](docs/images/home-light.webp)
+
+## Features
+
+- **40 animated plates** across arrays, two pointers, sliding windows, stacks, maps, trees, graphs, DP tables, and bits.
+- **Trace playback** — step forward/back, play/pause, speed, seek, reset. Timers are always disposed on stop.
+- **Code in three languages** — TypeScript, Python, and Go, with copy and line highlighting (TypeScript).
+- **Editable inputs** — change the input, try presets and boundary cases. No arbitrary code execution.
+- **Pattern-selection quiz** — 15 questions about choosing a pattern from problem features.
+- **Learning roadmap and progress** — progress is stored only in `localStorage`.
+- **Accessible** — responsive, dark mode, keyboard controls, `prefers-reduced-motion`, and no color-only state.
+
+## Screenshots
+
+| Trace and code | Pattern quiz |
+| --- | --- |
+| ![Dijkstra plate with graph, distance table, and highlighted TypeScript line](docs/images/lesson-dijkstra.webp) | ![Quiz with four options and 01 / 15 progress](docs/images/quiz-selection.webp) |
+
+## Quick start
+
+Node.js **22 or newer** is required.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173/
+npm run check    # ESLint + type check + tests
+npm run build    # type check + production build (dist/)
+```
+
+`npm run preview` does not apply the production `base`; to inspect the sub-path build locally, run:
+
+```bash
+npx vite preview --base /algo-patterns/
+```
+
+## What is verified
+
+- 111 tests execute every plate's default input, presets, and boundary cases, and compare the exact output.
+- Traces are deterministic, step lines stay inside the TypeScript source, and frames do not mutate earlier steps.
+- CI runs lint, type check, tests, and the GitHub Pages build on every push and pull request.
+- All 120 code snippets (40 plates × TS/Python/Go) are checked for syntax during development.
+
+## Architecture
+
+A lesson is data: `run(rawInput) => Trace`, where a trace is an array of complete frames. The UI renders frames and never knows the algorithm. The player moves an index, so seeking backward is exact.
+
+```text
+input string → parse → Lesson.run → Trace → Player → Stage + CodePane
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the lesson format and review checklist.
+
+## Contributing
+
+Issues and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) first. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
+## Analytics
+
+The public site uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) to count visits only. It is cookie-less, does not collect personal information, and never receives lesson inputs or learning progress. Replace the token in `index.html` when hosting your own fork.
+
+## License
+
+[MIT](LICENSE) © 2026 tonbiattack
+
+All lesson text, diagrams, and code are original to this repository.

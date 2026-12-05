@@ -1,18 +1,24 @@
-# 教材の追加とレビュー
+# コントリビューションガイド
 
-このリポジトリは、アルゴリズムの解法パターンを「図で追える」形でまとめた図鑑です。
-教材は 1 ファイル 1 図版で、TypeScript のデータとして持ちます。
+応用アルゴリズム図鑑（Algo Atlas）への参加ありがとうございます。このリポジトリは、アルゴリズムの解法パターンを「図で追える」形でまとめた学習サイトです。教材は 1 ファイル 1 図版で、TypeScript のデータとして持ちます。
 
-## 開発
+参加前に [行動規範](CODE_OF_CONDUCT.md) を確認してください。脆弱性は公開 Issue ではなく [SECURITY.md](SECURITY.md) の手順で報告してください。
+
+## 開発の流れ
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173/algo-patterns/ ではなく /（dev は base '/'）
-npm run check      # lint + 型 + テスト
-npm run build      # 型 + 本番ビルド（base '/algo-patterns/'）
+npm run dev        # 開発サーバ（base は '/'）
+npm run check      # ESLint + 型検査 + テスト
+npm run build      # 型検査 + 本番ビルド（base '/algo-patterns/'）
 ```
 
-Node.js 22 以上を想定しています。
+Node.js 22 以上を想定しています。`npm run preview` は production の `base` を適用しないため、サブパス配下のビルドを確認するときは `npx vite preview --base /algo-patterns/` を使います。
+
+1. 作業ブランチを切る（`feat/lesson-xxx`、`fix/player-xxx` など）。
+2. 変更を小さく保つ。無関係な整形・リネームを混ぜない。
+3. `npm run check` を通す。UI を変えたら 375px 幅でも確認する。
+4. Pull Request を作る。テンプレートのチェックリストを埋める。
 
 ## 教材の構造
 
@@ -21,7 +27,7 @@ Node.js 22 以上を想定しています。
 ```ts
 import type { Lesson } from '../../engine/lesson';
 import { arr, ptr, TraceBuilder, vars } from '../../engine/kit';
-import { parseInteger, parseNumberList } from '../../engine/parse';
+import { parseNumberList } from '../../engine/parse';
 
 export const example: Lesson = {
   id: 'example',          // URL に使う。変更しない
@@ -65,6 +71,7 @@ export const example: Lesson = {
 ## 教材のルール
 
 - **トレースは決定的**にする。同じ入力からは常に同じステップ列を返す。
+- **フレームは生成時に値を固定**する。配列・表・Map の参照をそのまま渡すと、後の更新が過去のステップに漏れる（`arr` / `table` / `stack` / `queue` / `bits` / `intervals` は複製する）。
 - `Step.line` は TypeScript コードの 1 始まり行番号。図の一手とコードの一行を対応させる。
 - `code` は表示専用。実行はしない。TS / Python / Go の 3 言語を必ず用意する。
 - 入力の解析は `src/engine/parse.ts` の関数を使い、失敗は `InputError` を日本語で投げる。
@@ -79,7 +86,7 @@ export const example: Lesson = {
 - [ ] 同じ入力で 2 回実行し、ステップ列と `output` が一致する
 - [ ] `defaultInput` とすべての `presets` がエラーにならない
 - [ ] すべての `cases` の `expect` が `run` の出力と一致する
-- [ ] 境界値（空・1 要素・重複・負数・全部同じ）がケースに入っている
+- [ ] 境界値（空・1 要素・重複・負数・全部同じ・到達不能）がケースに入っている
 - [ ] ステップの `line` が 1 以上、TS コードの行数以下で、内容と合っている
 - [ ] 各ステップの `note` だけで「何をしたか」が分かる
 - [ ] 適用条件と反例が、問題文と矛盾していない
@@ -89,7 +96,22 @@ export const example: Lesson = {
 - [ ] スマートフォン幅（375px）で横スクロールが不要
 - [ ] `npm run check` が通る
 
+## コードスタイル
+
+- TypeScript は `strict`。`any` を増やさない。
+- UI コンポーネントは `src/components/`、画面は `src/pages/`、状態は `src/hooks/` に置く。
+- 表示とアルゴリズムを混ぜない。教材側は DOM もタイマーも触らない。
+- 色・余白・書体は `src/styles/tokens.css` の変数を使う。生の色値を増やさない。
+- コメントは「なぜそうしたか」を書く。コードを読めば分かることを繰り返さない。
+
+## コミットと Pull Request
+
+- コミットは 1 つの意図にまとめる（例: `図版: 括弧の対応を追加`）。
+- PR には変更の概要、関連 Issue、確認したことを書く。
+- CI（lint・型・テスト・ビルド）が通ってからレビューを依頼する。
+- レビューでの指摘には、修正または根拠を返す。
+
 ## ライセンス
 
-MIT（`LICENSE`）。教材の文章・図・コードも同じライセンスで公開します。
+MIT（[LICENSE](LICENSE)）。教材の文章・図・コードも同じライセンスで公開します。
 第三者の文章やコードを持ち込む場合は、出典とライセンスを PR に明記してください。

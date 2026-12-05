@@ -1,0 +1,67 @@
+name: Bug report
+description: 表示・再生・入力など、期待どおりに動かない箇所を報告する
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        再現手順と、期待した動作・実際の動作を書いてください。
+        セキュリティに関わる問題は、公開 Issue ではなく [SECURITY.md](https://github.com/tonbiattack/algo-patterns/blob/main/SECURITY.md) の手順で報告してください。
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 何が起きたか
+      description: 実際の動作と、表示されたエラーや出力
+      placeholder: 図版の再生位置が進んでも、コードの強調行が変わらない。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 図版の URL か番号、入力、押したボタン、再生位置を含めてください。
+      placeholder: |
+        1. /#/lessons/binary-search-bound を開く
+        2. 入力欄に「1, 3, 5 | 4」を入れる
+        3. 再生する
+        4. STEP 4 でコードの強調行が動かない
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: 期待した動作
+      placeholder: 比較のステップで、二分探索の while 行が強調される。
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 影響する範囲
+      options:
+        - 図版のトレース・再生
+        - 図版の内容（問題文・計算量・ケース）
+        - コード表示・言語切替
+        - 入力の編集・検証
+        - クイズ・ロードマップ・進捗
+        - 表示・レスポンシブ・テーマ
+        - その他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 環境
+      description: ブラウザ、OS、画面幅（例 Chrome 131 / Windows 11 / 1440px）
+      placeholder: Chrome 131 / Windows 11 / 390px
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認したこと
+      options:
+        - label: 同じ手順で再現する
+          required: true
+        - label: ブラウザを再読み込みしても再現する
+          required: true
+        - label: 公開サイト（https://tonbiattack.github.io/algo-patterns/）で確認した

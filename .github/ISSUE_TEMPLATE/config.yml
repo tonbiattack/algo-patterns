@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: セキュリティの報告
+    url: https://github.com/tonbiattack/algo-patterns/security/policy
+    about: 脆弱性は公開 Issue ではなく、SECURITY.md の手順で報告してください。
+  - name: 使い方と設計
+    url: https://github.com/tonbiattack/algo-patterns#readme
+    about: 起動方法、図版の一覧、設計の説明は README にあります。

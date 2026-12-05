@@ -1,0 +1,60 @@
+name: Lesson request
+description: 追加してほしい解法パターンや図版を提案する
+title: "[Lesson] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        図版は「入力 → 一手ずつ → 出力」を決定的に再現できる必要があります。
+        既存の図版（README の一覧）と重ならないかを先に確認してください。
+  - type: input
+    id: pattern
+    attributes:
+      label: 解法パターン
+      placeholder: 単調スタック / 最長回文部分列 / Bellman-Ford
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 扱う問題
+      description: 入力と出力、制約の例。特定サイトの問題文の転載はしないでください。
+      placeholder: |
+        括弧を含む文字列が与えられたとき、対応が取れているかを返す。
+        入力: "([{}])" → 出力: true
+        入力: "([)]" → 出力: false
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: なぜ図に向くか
+      description: 比較・更新・分岐のうち、何を図で見せられるか。
+      placeholder: スタックへの push / pop と、文字ごとの比較を同時に見せられる。
+    validations:
+      required: true
+  - type: textarea
+    id: variants
+    attributes:
+      label: 適用条件と反例
+      description: この型が使える条件と、使えない入力の例。
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: 想定する難易度
+      options:
+        - 初級
+        - 中級
+        - 応用
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 確認したこと
+      options:
+        - label: 既存の図版と重複しないことを確認した
+          required: true
+        - label: 問題文を自分で書ける（転載しない）
+          required: true

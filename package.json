@@ -5,6 +5,26 @@
   "type": "module",
   "license": "MIT",
   "description": "応用アルゴリズム図鑑 — 解法パターンを視覚的に学ぶ日本語の学習アプリ",
+  "homepage": "https://tonbiattack.github.io/algo-patterns/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tonbiattack/algo-patterns.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tonbiattack/algo-patterns/issues"
+  },
+  "author": "tonbiattack",
+  "keywords": [
+    "algorithms",
+    "visualization",
+    "education",
+    "typescript",
+    "react",
+    "japanese"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
