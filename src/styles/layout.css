@@ -998,6 +998,12 @@
   color: var(--ink);
 }
 
+@media (max-width: 760px) {
+  .facts dd {
+    text-align: left;
+  }
+}
+
 /* 教材本文 */
 .lesson-prose {
   max-width: 45rem;

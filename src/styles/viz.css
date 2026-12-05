@@ -434,8 +434,8 @@
 
 /* Map --------------------------------------------------------------- */
 .map {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.3rem;
   width: 100%;
 }
@@ -443,8 +443,8 @@
 .map__entry {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
   gap: 0.5rem;
+  min-width: 5.5rem;
   padding: 0.22rem 0.45rem;
   border: 1px solid var(--line-strong);
   background: var(--paper);
@@ -462,6 +462,10 @@
   margin-left: 0.3rem;
   font-size: 0.58em;
   opacity: 0.6;
+}
+
+.map__entry--empty .map__key::after {
+  content: none;
 }
 
 .map__entry[data-tone='active'] {

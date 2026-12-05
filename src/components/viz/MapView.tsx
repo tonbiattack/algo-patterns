@@ -5,7 +5,7 @@ export function MapView({ layer }: { layer: MapLayer }) {
   if (layer.entries.length === 0) {
     return (
       <div className="map">
-        <span className="map__entry">
+        <span className="map__entry map__entry--empty">
           <span className="map__key">空</span>
         </span>
       </div>
