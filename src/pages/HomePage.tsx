@@ -13,7 +13,7 @@ import { ArrowRight } from '../components/icons';
 const HERO_LESSON = twoSum;
 const HERO_INPUT = '2, 7, 11, 15 | 9';
 
-function HeroDemo() {
+function HeroPlate() {
   const trace = useMemo(() => HERO_LESSON.run(HERO_INPUT), []);
   const player = usePlayer(trace.steps.length, {
     baseInterval: 1500,
@@ -23,20 +23,23 @@ function HeroDemo() {
   const step = trace.steps[player.index];
 
   return (
-    <div className="demo">
+    <figure className="plate">
       <Stage
         frame={step.frame}
         title={`${HERO_LESSON.pattern} · 実況`}
         meta={`STEP ${player.index + 1} / ${trace.steps.length}`}
       />
       <Player controls={player} label="補数探索のデモ" />
-      <div className="demo__foot">
-        <span>入力: {HERO_INPUT}</span>
-        <Link to={`/lessons/${HERO_LESSON.id}`}>
+      <figcaption className="plate__caption">
+        <span className="plate__id">PLATE 001</span>
+        <span>
+          二数の和 — 補数探索。入力は {HERO_INPUT}。
+        </span>
+        <Link className="plate__link" to={`/lessons/${HERO_LESSON.id}`}>
           この図版を開く <ArrowRight size={12} style={{ verticalAlign: '-1px' }} />
         </Link>
-      </div>
-    </div>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -65,64 +68,60 @@ export function HomePage() {
               学習の順路
             </Link>
           </div>
-          <p className="hero__note">
-            {LESSONS.length} PLATES · {CATEGORIES.length} CATEGORIES · {Object.keys(LANG_LABEL).length}{' '}
-            LANGUAGES
-          </p>
         </div>
 
-        <HeroDemo />
+        <HeroPlate />
       </section>
 
-      <div className="ledger">
-        <div className="ledger__item">
-          <div className="ledger__value">{LESSONS.length}</div>
-          <div className="ledger__label">動く図版</div>
-        </div>
-        <div className="ledger__item">
-          <div className="ledger__value">{CATEGORIES.length}</div>
-          <div className="ledger__label">カテゴリ</div>
-        </div>
-        <div className="ledger__item">
-          <div className="ledger__value">{Object.keys(LANG_LABEL).length}</div>
-          <div className="ledger__label">読み方の言語</div>
-        </div>
-        <div className="ledger__item">
-          <div className="ledger__value">{caseCount}</div>
-          <div className="ledger__label">境界値テスト</div>
-        </div>
+      <div className="colophon">
+        <span>
+          全 <b>{LESSONS.length}</b> 図版
+        </span>
+        <span>
+          {CATEGORIES.length} カテゴリ
+        </span>
+        <span>{Object.keys(LANG_LABEL).length} 言語</span>
+        <span>
+          境界値ケース <b>{caseCount}</b> 件
+        </span>
       </div>
 
       <section className="section">
         <div className="section__head">
-          <h2 className="section__title">図の読み方</h2>
+          <h2 className="section__title">この図鑑の読み方</h2>
         </div>
-        <div className="method">
-          <div className="method__step">
-            <span className="method__num">01</span>
-            <h3>入力を選ぶ</h3>
-            <p>
-              各図版には短い入力例と、境界値を突く例を用意している。まずは小さい入力を選び、
-              配列の添字やポインタの位置を確認する。
-            </p>
-          </div>
-          <div className="method__step">
-            <span className="method__num">02</span>
-            <h3>一手ずつ進める</h3>
-            <p>
-              再生はゆっくりでいい。いま何を比較し、どの変数が更新されたのかを、下の説明と
-              変数の欄で確かめながら進む。
-            </p>
-          </div>
-          <div className="method__step">
-            <span className="method__num">03</span>
-            <h3>コードと照合する</h3>
-            <p>
-              右のコードでは、いま実行している行が強調される。図の一手とコードの一行が
-              同じことを言っているか、声に出して確かめる。
-            </p>
-          </div>
-        </div>
+        <ol className="steps">
+          <li className="step">
+            <span className="step__num">（一）</span>
+            <div>
+              <h3>入力を選ぶ</h3>
+              <p>
+                各図版には短い入力例と、境界値を突く例を用意している。まずは小さい入力を選び、
+                配列の添字やポインタの位置を確認する。
+              </p>
+            </div>
+          </li>
+          <li className="step">
+            <span className="step__num">（二）</span>
+            <div>
+              <h3>一手ずつ進める</h3>
+              <p>
+                再生はゆっくりでいい。いま何を比較し、どの変数が更新されたのかを、下の説明と
+                変数の欄で確かめながら進む。
+              </p>
+            </div>
+          </li>
+          <li className="step">
+            <span className="step__num">（三）</span>
+            <div>
+              <h3>コードと照合する</h3>
+              <p>
+                右のコードでは、いま実行している行が強調される。図の一手とコードの一行が
+                同じことを言っているか、声に出して確かめる。
+              </p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section className="section">
@@ -139,7 +138,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section why-section">
         <div className="section__head">
           <h2 className="section__title">図で覚える理由</h2>
         </div>
@@ -168,3 +167,4 @@ export function HomePage() {
     </div>
   );
 }
+

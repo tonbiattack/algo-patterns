@@ -247,18 +247,20 @@
   grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   gap: clamp(2rem, 5vw, 4.5rem);
   align-items: center;
-  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2.2rem, 4vw, 3.4rem);
+  padding: clamp(2.5rem, 6vw, 4.6rem) 0 clamp(1.6rem, 3vw, 2.2rem);
 }
 
 .hero__title {
   font-size: clamp(2.35rem, 4.6vw, 4rem);
-  line-height: 1.24;
+  line-height: 1.3;
   letter-spacing: 0.015em;
 }
 
 .hero__title em {
   font-style: normal;
-  color: var(--accent);
+  -webkit-text-emphasis: filled dot var(--accent);
+  text-emphasis: filled dot var(--accent);
+  text-emphasis-position: over right;
 }
 
 .hero__lead {
@@ -276,70 +278,79 @@
   margin-top: 1.9rem;
 }
 
-.hero__note {
-  margin-top: 1.3rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.05em;
-  color: var(--ink-3);
+/* 扉の図版（ホームのヒーロー） */
+.plate {
+  margin: 0;
 }
 
-.demo {
+.plate .stage {
   border: 1px solid var(--line-strong);
-  background: var(--paper-2);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-raise);
+  border-bottom: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-.demo__head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem 0.8rem;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+.plate .stage__body {
+  min-height: 12rem;
 }
 
-.demo__head b {
-  font-weight: 500;
-  color: var(--accent);
-}
-
-.demo .stage {
-  border: 0;
-  background: var(--paper-2);
-}
-
-.demo .player {
-  border: 0;
+.plate .player {
+  border: 1px solid var(--line-strong);
   border-top: 1px solid var(--line);
   border-radius: 0;
+  background: transparent;
 }
 
-.demo__foot {
+.plate__caption {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.5rem 0.8rem;
-  border-top: 1px dashed var(--line);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.2rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--line-strong);
+  font-size: 0.72rem;
+  line-height: 1.7;
   color: var(--ink-3);
 }
 
-.demo__foot a {
-  color: var(--ink-2);
-  text-decoration: none;
+.plate__id {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 
-.demo__foot a:hover {
+.plate__link {
+  margin-left: auto;
+  color: var(--ink-2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.plate__link:hover {
   color: var(--accent);
+}
+
+/* 奥付（図鑑の規模） */
+.colophon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.6rem;
+  margin-top: 1.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.72rem;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.colophon b {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 @media (max-width: 940px) {
@@ -349,56 +360,6 @@
 
   .hero__lead {
     max-width: 38rem;
-  }
-}
-
-/* 台帳（教材数などの数値） */
-.ledger {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.ledger__item {
-  padding: 0.95rem 1.1rem 0.95rem 0;
-  border-right: 1px solid var(--line);
-}
-
-.ledger__item:last-child {
-  border-right: 0;
-}
-
-.ledger__value {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.ledger__label {
-  margin-top: 0.2rem;
-  font-size: 0.71rem;
-  letter-spacing: 0.05em;
-  color: var(--ink-3);
-}
-
-@media (max-width: 720px) {
-  .ledger {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .ledger__item {
-    padding-left: 0;
-  }
-
-  .ledger__item:nth-child(2n) {
-    border-right: 0;
-  }
-
-  .ledger__item:nth-child(-n + 2) {
-    border-bottom: 1px solid var(--line);
   }
 }
 
@@ -580,40 +541,41 @@
 }
 
 /* 読み方の手順（実際の順序） */
-.method {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(1.2rem, 3vw, 2.5rem);
-}
-
-.method__step {
-  padding-top: 0.85rem;
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
   border-top: 1px solid var(--line-strong);
 }
 
-.method__num {
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+.step {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.method h3 {
-  margin: 0.35rem 0 0.45rem;
-  font-size: 1.04rem;
+.step__num {
+  padding-top: 0.12rem;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
 }
 
-.method p {
-  font-size: 0.85rem;
+.step h3 {
+  margin: 0 0 0.3rem;
+  font-size: 1.02rem;
+}
+
+.step p {
+  margin: 0;
+  max-width: 40rem;
+  font-size: 0.86rem;
   line-height: 1.85;
   color: var(--ink-2);
-}
-
-@media (max-width: 760px) {
-  .method {
-    grid-template-columns: 1fr;
-    gap: 1.2rem;
-  }
 }
 
 /* なぜ図か */
