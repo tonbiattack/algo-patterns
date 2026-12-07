@@ -1,21 +1,42 @@
 import { lazy } from 'react';
+import type { ComponentType } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { HomePage } from './pages/HomePage';
 
-const LessonsPage = lazy(() =>
+const RELOAD_KEY = 'algo-patterns:chunk-reload';
+
+/**
+ * 分割読み込みの失敗を拾う。デプロイ直後は古い index.html がブラウザに残り、
+ * 消えたチャンクを要求して 404 になることがある。一度だけ再読み込みして
+ * 新しい index.html を取り直す（15 秒以内の繰り返しは無限ループを避けるため諦める）。
+ */
+function page<T extends ComponentType>(factory: () => Promise<{ default: T }>) {
+  return lazy(() =>
+    factory().catch((error: unknown) => {
+      const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? '0');
+      if (Number.isNaN(last) || Date.now() - last > 15_000) {
+        sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+        window.location.reload();
+      }
+      throw error;
+    }),
+  );
+}
+
+const LessonsPage = page(() =>
   import('./pages/LessonsPage').then((module) => ({ default: module.LessonsPage })),
 );
-const LessonPage = lazy(() =>
+const LessonPage = page(() =>
   import('./pages/LessonPage').then((module) => ({ default: module.LessonPage })),
 );
-const QuizPage = lazy(() =>
+const QuizPage = page(() =>
   import('./pages/QuizPage').then((module) => ({ default: module.QuizPage })),
 );
-const RoadmapPage = lazy(() =>
+const RoadmapPage = page(() =>
   import('./pages/RoadmapPage').then((module) => ({ default: module.RoadmapPage })),
 );
-const NotFoundPage = lazy(() =>
+const NotFoundPage = page(() =>
   import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 );
 
@@ -26,14 +47,14 @@ const NotFoundPage = lazy(() =>
 export function App() {
   return (
     <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="lessons" element={<LessonsPage />} />
-          <Route path="lessons/:id" element={<LessonPage />} />
-          <Route path="quiz" element={<QuizPage />} />
-          <Route path="roadmap" element={<RoadmapPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="lessons" element={<LessonsPage />} />
+        <Route path="lessons/:id" element={<LessonPage />} />
+        <Route path="quiz" element={<QuizPage />} />
+        <Route path="roadmap" element={<RoadmapPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
     </Routes>
   );
 }
