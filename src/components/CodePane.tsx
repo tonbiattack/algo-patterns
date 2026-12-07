@@ -1,34 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LANG_LABEL, type Lang } from '../engine/lesson';
+import { highlightLine } from './highlight';
 import { Check, Copy } from './icons';
 
 const LANGS: Lang[] = ['ts', 'python', 'go'];
-
-/** 行末コメントを、文字列リテラルの中の記号と取り違えないように分割する。 */
-function splitComment(line: string, lang: Lang): [string, string] {
-  const marker = lang === 'python' ? '#' : '//';
-  let quote: string | null = null;
-
-  for (let i = 0; i < line.length; i += 1) {
-    const char = line[i];
-    if (quote) {
-      if (char === '\\') {
-        i += 1;
-        continue;
-      }
-      if (char === quote) quote = null;
-      continue;
-    }
-    if (char === '"' || char === "'" || char === '`') {
-      quote = char;
-      continue;
-    }
-    if (line.startsWith(marker, i)) {
-      return [line.slice(0, i), line.slice(i)];
-    }
-  }
-  return [line, ''];
-}
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -71,6 +46,10 @@ export function CodePane({
   const bodyRef = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const lines = useMemo(() => code[lang].replace(/\n$/, '').split('\n'), [code, lang]);
+  const highlighted = useMemo(
+    () => lines.map((line) => highlightLine(line, lang)),
+    [lines, lang],
+  );
 
   useEffect(() => {
     if (!copied) return;
@@ -133,9 +112,8 @@ export function CodePane({
         ref={bodyRef}
         tabIndex={0}
       >
-        {lines.map((line, index) => {
+        {highlighted.map((tokens, index) => {
           const lineNo = index + 1;
-          const [text, comment] = splitComment(line, lang);
           const active = lang === 'ts' && activeLine === lineNo;
           return (
             <div
@@ -149,8 +127,15 @@ export function CodePane({
                 {lineNo}
               </span>
               <code className="code-line__text">
-                {text}
-                {comment ? <span className="code-comment">{comment}</span> : null}
+                {tokens.map((token, tokenIndex) =>
+                  token.cls === 'plain' ? (
+                    token.text
+                  ) : (
+                    <span key={tokenIndex} className={`tok tok--${token.cls}`}>
+                      {token.text}
+                    </span>
+                  ),
+                )}
               </code>
             </div>
           );

@@ -1134,9 +1134,34 @@
   font-weight: 600;
 }
 
-.code-comment {
-  color: var(--ink-3);
+/* 色分け（キーワード・文字列・数値・型・関数・コメント） */
+.tok--kw {
+  color: var(--code-kw);
+}
+
+.tok--str {
+  color: var(--code-str);
+}
+
+.tok--num {
+  color: var(--code-num);
+}
+
+.tok--com {
+  color: var(--code-com);
   font-style: italic;
+}
+
+.tok--type {
+  color: var(--code-type);
+}
+
+.tok--fn {
+  color: var(--code-fn);
+}
+
+.tok--builtin {
+  color: var(--code-builtin);
 }
 
 @media (max-width: 1020px) {

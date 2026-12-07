@@ -43,6 +43,15 @@
   --tone-muted: var(--ink-3);
   --tone-muted-soft: var(--paper-3);
 
+  /* コードの色分け（紙の上で読める濃さに寄せる） */
+  --code-kw: #9a3019;
+  --code-str: #2c6654;
+  --code-num: #2f4f86;
+  --code-com: #5f676b;
+  --code-type: #7a4a12;
+  --code-fn: #1f5a70;
+  --code-builtin: #574684;
+
   --shell: 1240px;
   --radius: 3px;
   --shadow-raise: 0 1px 2px rgba(27, 33, 36, 0.06), 0 8px 24px -18px rgba(27, 33, 36, 0.38);
@@ -75,6 +84,14 @@
   --amber: #e2b56e;
   --amber-soft: #362a16;
   --danger: #f08d8d;
+
+  --code-kw: #f0a184;
+  --code-str: #9ad6b4;
+  --code-num: #a9c0f5;
+  --code-com: #8b9598;
+  --code-type: #e6c07b;
+  --code-fn: #8fd0ea;
+  --code-builtin: #c3a8f0;
 
   --shadow-raise: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px -20px rgba(0, 0, 0, 0.8);
 }
