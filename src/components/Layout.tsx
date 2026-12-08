@@ -91,6 +91,7 @@ export function Layout() {
             </a>
             <NavLink to="/lessons">図鑑</NavLink>
             <NavLink to="/roadmap">ロードマップ</NavLink>
+            <NavLink to="/verification">検証</NavLink>
           </div>
         </div>
       </footer>

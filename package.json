@@ -33,7 +33,9 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run lint && npm run typecheck && npm run test",
+    "check": "npm run stats:check && npm run lint && npm run typecheck && npm run test",
+    "stats": "vite-node scripts/sync-stats.mts",
+    "stats:check": "vite-node scripts/sync-stats.mts --check",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
     "test:exec": "node scripts/verify-exec.mjs"

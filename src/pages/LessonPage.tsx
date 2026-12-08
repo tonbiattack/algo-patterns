@@ -11,6 +11,7 @@ import { InputEditor } from '../components/InputEditor';
 import { Player } from '../components/Player';
 import { RichText } from '../components/RichText';
 import { Stage } from '../components/viz/Stage';
+import { VerificationBadge } from '../components/VerificationBadge';
 import { ChevronLeft, ChevronRight } from '../components/icons';
 import { NC_BY_LESSON, NC_PROBLEMS } from '../data/neetcode';
 
@@ -148,6 +149,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             <Link to="/neetcode">ロードマップで開く</Link>
           </p>
         ) : null}
+        <VerificationBadge lesson={lesson} />
       </header>
 
       <div className="lesson-grid">

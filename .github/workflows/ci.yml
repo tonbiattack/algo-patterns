@@ -26,6 +26,8 @@ jobs:
           cache: npm
 
       - run: npm ci
+      - name: 図版数・ケース数・検証範囲の同期を確認
+        run: npm run stats:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run test

@@ -7,6 +7,7 @@ const PAGES = [
   { path: './#/lessons/two-sum', name: '教材' },
   { path: './#/quiz', name: 'クイズ' },
   { path: './#/roadmap', name: 'ロードマップ' },
+  { path: './#/verification', name: '検証' },
 ];
 
 for (const target of PAGES) {

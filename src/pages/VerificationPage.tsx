@@ -1,0 +1,213 @@
+import { Link } from 'react-router-dom';
+import { CATEGORIES } from '../engine/lesson';
+import type { Lesson } from '../engine/lesson';
+import { LESSONS } from '../lessons';
+import { EXEC_EXCLUDED_REASONS, EXEC_VERIFIED } from '../data/verification';
+import { STATS } from '../data/stats';
+
+const verifiedLessons = LESSONS.filter((lesson) => EXEC_VERIFIED.has(lesson.id));
+const excludedLessons = LESSONS.filter((lesson) => !EXEC_VERIFIED.has(lesson.id));
+
+const excludedGroups = (() => {
+  const groups = new Map<string, Lesson[]>();
+  for (const lesson of excludedLessons) {
+    const reason = EXEC_EXCLUDED_REASONS[lesson.id] ?? 'アダプタ未整備。';
+    const list = groups.get(reason) ?? [];
+    list.push(lesson);
+    groups.set(reason, list);
+  }
+  return [...groups.entries()].sort((a, b) => b[1].length - a[1].length);
+})();
+
+const verifiedByCategory = CATEGORIES.map((category) => ({
+  category,
+  lessons: verifiedLessons.filter((lesson) => lesson.category === category.id),
+})).filter((group) => group.lessons.length > 0);
+
+export function VerificationPage() {
+  return (
+    <div className="shell">
+      <header className="page-head">
+        <h1>検証について</h1>
+        <p className="page-head__lead">
+          図鑑の図は、それらしい絵ではなく、各図版の参照実装を実行した結果から描いています。
+          ただし、どこまで機械で確かめているかは図版によって違います。その内訳をここに全部出します。
+        </p>
+        <p className="page-head__meta">
+          全 <b>{STATS.lessonCount}</b> 図版 · 境界値ケース <b>{STATS.caseCount}</b> 件 ·
+          3 言語の実行照合 <b>{STATS.execVerifiedCount}</b> 図版
+        </p>
+      </header>
+
+      <section className="section">
+        <div className="section__head">
+          <h2 className="section__title">4 つのゲート</h2>
+        </div>
+        <div className="verify-table" role="region" tabIndex={0} aria-label="4 つのゲートの内訳">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ゲート</th>
+                <th scope="col">確かめていること</th>
+                <th scope="col">範囲</th>
+                <th scope="col">実行場所</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">G1 ケース照合</th>
+                <td>
+                  既定入力・プリセット・境界値ケースを <code>run()</code> に通し、出力が期待値と一致すること。
+                  あわせて、同じ入力から同じステップ列が返ること、<code>Step.line</code> がコード行数に収まること、
+                  レイヤーが過去のフレームを書き換えないこと、マーカーが実在する行を指すことを検査する。
+                </td>
+                <td>
+                  全 {STATS.lessonCount} 図版 / {STATS.caseCount} ケース
+                </td>
+                <td>
+                  <code>npm run test</code>（CI）
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">G2 3 言語の実行照合</th>
+                <td>
+                  教材に載せている TS / Python / Go のコードを<strong>そのまま</strong>実行し、戻り値がトレースの出力と
+                  一致すること。言語ごとの差を吸収するアダプタがある図版だけが対象。
+                </td>
+                <td>
+                  {STATS.execVerifiedCount} 図版 / {STATS.execRunCount} 組み合わせ
+                </td>
+                <td>
+                  <code>npm run test:exec</code>（CI）
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">G3 ブラウザ</th>
+                <td>
+                  Playwright で本番ビルドを操作し、ページ遷移・キーボード操作・再生・クイズが動くこと。
+                  axe で serious / critical の違反が 0 件であること。ホームと 1 ステップの描画が予算内であること。
+                </td>
+                <td>主要 5 ページ</td>
+                <td>
+                  <code>npm run test:e2e</code>（CI）
+                </td>
+              </tr>
+              <tr>
+                <th scope="row">G4 数字の同期</th>
+                <td>
+                  README とこのページの図版数・ケース数・実行照合の範囲を、実データから生成して照合する。
+                  手書きの数字が陳腐化したら CI が落ちる。
+                </td>
+                <td>README / サイト</td>
+                <td>
+                  <code>npm run stats:check</code>（CI）
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section__head">
+          <h2 className="section__title">ステップはどこから来るか</h2>
+        </div>
+        <div className="lesson-prose">
+          <p>
+            各図版は、その解法の参照実装を <code>run(input)</code> として持っています。実行のたびに
+            「いま何行目を実行し、どの変数がどう変わったか」を記録し、その列をそのまま再生しています。
+            ステップを手で並べた台本ではありません。
+          </p>
+          <p>
+            いっぽう、図の横に載せているコードは参照実装とは別のファイルです。この 2 つが同じ結果を返すかは、
+            G2 の実行照合で確かめています。ただしアダプタを用意できた {STATS.execVerifiedCount} 図版に限られ、
+            残り {STATS.execExcludedCount} 図版は「参照実装の出力と期待値が一致する」ところまでの検証です。
+          </p>
+          <p>
+            限界も書いておきます。期待値は参照実装の出力から作っているため、参照実装と表示コードが同じ誤りを
+            共有していると、G1 では捕まりません（G2 が捕まえます）。ケースは境界値を中心に選んでおり、
+            入力空間全体を網羅するものではありません。図が正しいと保証できる範囲は、この 4 つのゲートが
+            実際に通した範囲だけです。
+          </p>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section__head">
+          <h2 className="section__title">図版ごとの状態</h2>
+          <Link className="section__link" to="/lessons">
+            図鑑で探す
+          </Link>
+        </div>
+        <div className="verify-table" role="region" tabIndex={0} aria-label="図版ごとの検証状態">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">状態</th>
+                <th scope="col">意味</th>
+                <th scope="col">図版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <span className="verify-mark" data-verified="true">
+                    実行照合済み
+                  </span>
+                </th>
+                <td>G1 + G2。境界値ケースの照合に加え、3 言語のコード実行がトレースと一致。</td>
+                <td>{STATS.execVerifiedCount} 枚</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <span className="verify-mark" data-verified="false">
+                    境界値のみ
+                  </span>
+                </th>
+                <td>G1 のみ。境界値ケースは照合済みだが、3 言語の実行一致は未確認。</td>
+                <td>{STATS.execExcludedCount} 枚</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details className="verify-details" open>
+          <summary>実行照合済みの {verifiedLessons.length} 図版</summary>
+          {verifiedByCategory.map(({ category, lessons }) => (
+            <div className="verify-group" key={category.id}>
+              <h3>{category.label}</h3>
+              <ul>
+                {lessons.map((lesson) => (
+                  <li key={lesson.id}>
+                    <Link to={`/lessons/${lesson.id}`}>
+                      {String(lesson.plate).padStart(3, '0')} {lesson.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </details>
+
+        <details className="verify-details">
+          <summary>実行照合の対象外になっている {excludedLessons.length} 図版と理由</summary>
+          {excludedGroups.map(([reason, lessons]) => (
+            <div className="verify-group" key={reason}>
+              <h3>{reason}</h3>
+              <ul>
+                {lessons.map((lesson) => (
+                  <li key={lesson.id}>
+                    <Link to={`/lessons/${lesson.id}`}>
+                      {String(lesson.plate).padStart(3, '0')} {lesson.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </details>
+      </section>
+    </div>
+  );
+}
+

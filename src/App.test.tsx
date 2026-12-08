@@ -2,11 +2,13 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { App } from './App';
+import { STATS } from './data/stats';
 import { HomePage } from './pages/HomePage';
 import { LessonPage } from './pages/LessonPage';
 import { LessonsPage } from './pages/LessonsPage';
 import { QuizPage } from './pages/QuizPage';
 import { RoadmapPage } from './pages/RoadmapPage';
+import { VerificationPage } from './pages/VerificationPage';
 
 function renderAt(path: string) {
   return render(
@@ -16,6 +18,7 @@ function renderAt(path: string) {
         <Route path="/lessons/:id" element={<LessonPage />} />
         <Route path="/quiz" element={<QuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
+        <Route path="/verification" element={<VerificationPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </MemoryRouter>,
@@ -62,6 +65,18 @@ describe('画面の組み立て', () => {
     renderAt('/roadmap');
     expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
     expect(screen.getAllByText(/読了/).length).toBeGreaterThan(0);
+  });
+
+  it('検証ページは検証方法と図版ごとの状態を出す', () => {
+    renderAt('/verification');
+    expect(screen.getByRole('heading', { name: '検証について' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '4 つのゲート' })).toBeInTheDocument();
+    // 状態表には実行照合済みと対象外の両方が並ぶ
+    expect(screen.getAllByText('実行照合済み').length).toBeGreaterThan(0);
+    expect(screen.getAllByText('境界値のみ').length).toBeGreaterThan(0);
+    expect(
+      screen.getByText(new RegExp(`実行照合の対象外になっている ${STATS.execExcludedCount} 図版`)),
+    ).toBeInTheDocument();
   });
 
   it('App は共通レイアウト付きで描画される', () => {

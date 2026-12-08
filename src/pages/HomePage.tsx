@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { CATEGORIES, LANG_LABEL } from '../engine/lesson';
+import { STATS } from '../data/stats';
 import { usePlayer } from '../hooks/usePlayer';
 import { useProgress } from '../hooks/useProgress';
 import { FEATURED, LESSONS } from '../lessons';
@@ -45,7 +45,6 @@ function HeroPlate() {
 
 export function HomePage() {
   const { seen } = useProgress();
-  const caseCount = LESSONS.reduce((total, lesson) => total + lesson.cases.length, 0);
 
   return (
     <div className="shell">
@@ -75,14 +74,15 @@ export function HomePage() {
 
       <div className="colophon">
         <span>
-          全 <b>{LESSONS.length}</b> 図版
+          全 <b>{STATS.lessonCount}</b> 図版
+        </span>
+        <span>{STATS.categoryCount} カテゴリ</span>
+        <span>{STATS.languageCount} 言語</span>
+        <span>
+          境界値ケース <b>{STATS.caseCount}</b> 件
         </span>
         <span>
-          {CATEGORIES.length} カテゴリ
-        </span>
-        <span>{Object.keys(LANG_LABEL).length} 言語</span>
-        <span>
-          境界値ケース <b>{caseCount}</b> 件
+          3 言語の実行照合 <b>{STATS.execVerifiedCount}</b> 図版
         </span>
       </div>
 

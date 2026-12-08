@@ -39,6 +39,9 @@ const NeetcodePage = page(() =>
 const RoadmapPage = page(() =>
   import('./pages/RoadmapPage').then((module) => ({ default: module.RoadmapPage })),
 );
+const VerificationPage = page(() =>
+  import('./pages/VerificationPage').then((module) => ({ default: module.VerificationPage })),
+);
 const NotFoundPage = page(() =>
   import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 );
@@ -57,6 +60,7 @@ export function App() {
         <Route path="quiz" element={<QuizPage />} />
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
+        <Route path="verification" element={<VerificationPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
