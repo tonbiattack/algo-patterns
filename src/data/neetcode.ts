@@ -275,9 +275,10 @@ export const NC_CATEGORY_MAP = new Map(NC_CATEGORIES.map((category) => [category
  * カテゴリ内は元の並びを保つ。
  */
 const CATEGORY_RANK = new Map(NC_CATEGORIES.map((category, index) => [category.id, index]));
-export const NC_PROBLEMS: NCProblem[] = NC_PROBLEMS_RAW.map((problem) =>
-  problem.lessonId ? problem : { ...problem, lessonId: NC_LESSON_IDS[problem.id] },
-).sort((a, b) => (CATEGORY_RANK.get(a.category) ?? 0) - (CATEGORY_RANK.get(b.category) ?? 0));
+export const NC_PROBLEMS: NCProblem[] = NC_PROBLEMS_RAW.map((problem) => ({
+  ...problem,
+  lessonId: NC_LESSON_IDS[problem.id] ?? problem.lessonId,
+})).sort((a, b) => (CATEGORY_RANK.get(a.category) ?? 0) - (CATEGORY_RANK.get(b.category) ?? 0));
 
 /** 問題の通し番号（1 始まり）。 */
 export function ncOrder(problemId: string): number {

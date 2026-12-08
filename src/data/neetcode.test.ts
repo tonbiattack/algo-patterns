@@ -67,11 +67,16 @@ describe('NeetCode 150 のデータ', () => {
     expect(count('Hard')).toBe(21);
   });
 
-  it('教材への参照は実在する教材を指す', () => {
+  it('全 150 問が実在する教材に紐づく', () => {
+    expect(NC_PROBLEMS.every((problem) => Boolean(problem.lessonId))).toBe(true);
     NC_PROBLEMS.forEach((problem) => {
-      if (!problem.lessonId) return;
-      expect(LESSON_BY_ID[problem.lessonId], `${problem.id} → ${problem.lessonId}`).toBeTruthy();
+      expect(LESSON_BY_ID[problem.lessonId as string], `${problem.id} → ${problem.lessonId}`).toBeTruthy();
     });
+  });
+
+  it('教材はロードマップ順に並ぶ', () => {
+    const ranks = NC_PROBLEMS.map((problem) => NC_CATEGORIES.findIndex((category) => category.id === problem.category));
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
   });
 
   it('全カテゴリに日本語名がある', () => {
