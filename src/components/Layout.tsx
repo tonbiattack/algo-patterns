@@ -53,6 +53,7 @@ export function Layout() {
 
           <nav className="nav" aria-label="主要なページ">
             <NavLink to="/lessons">図鑑</NavLink>
+            <NavLink to="/neetcode">NeetCode</NavLink>
             <NavLink to="/quiz">クイズ</NavLink>
             <NavLink to="/roadmap">ロードマップ</NavLink>
           </nav>

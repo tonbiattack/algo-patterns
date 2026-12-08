@@ -95,6 +95,12 @@ export const ChevronLeft = (props: IconProps) => (
   </svg>
 );
 
+export const ChevronRight = (props: IconProps) => (
+  <svg {...base(props)}>
+    <path d="M9 5l7 7-7 7" />
+  </svg>
+);
+
 export const ExternalLink = (props: IconProps) => (
   <svg {...base(props)}>
     <path d="M14 4h6v6" />

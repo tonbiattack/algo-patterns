@@ -11,7 +11,8 @@ import { InputEditor } from '../components/InputEditor';
 import { Player } from '../components/Player';
 import { RichText } from '../components/RichText';
 import { Stage } from '../components/viz/Stage';
-import { ChevronLeft } from '../components/icons';
+import { ChevronLeft, ChevronRight } from '../components/icons';
+import { NC_BY_LESSON, NC_PROBLEMS } from '../data/neetcode';
 
 const FALLBACK_FRAME: Frame = {
   caption: '入力を読み取れませんでした。入力欄を直して「更新」を押してください。',
@@ -94,6 +95,14 @@ function LessonView({ lesson }: { lesson: Lesson }) {
     .map((id) => LESSON_BY_ID[id])
     .filter((item): item is Lesson => Boolean(item));
 
+  const ncProblems = NC_BY_LESSON.get(lesson.id) ?? [];
+  const firstNc = ncProblems[0];
+  const ncPath = NC_PROBLEMS.filter((problem) => problem.lessonId);
+  const ncIndex = firstNc ? ncPath.findIndex((problem) => problem.id === firstNc.id) : -1;
+  const prevNc = ncIndex > 0 ? ncPath[ncIndex - 1] : undefined;
+  const nextNc = ncIndex >= 0 ? ncPath[ncIndex + 1] : undefined;
+  const ncOrderOf = (problemId: string) => NC_PROBLEMS.findIndex((problem) => problem.id === problemId) + 1;
+
   return (
     <div className="shell">
       <nav className="breadcrumbs" aria-label="パンくず">
@@ -128,6 +137,17 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             </span>
           ))}
         </div>
+        {firstNc ? (
+          <p className="nc-badge">
+            <span className="nc-badge__label">NeetCode 150</span>
+            <span className="nc-badge__no">#{String(ncOrderOf(firstNc.id)).padStart(3, '0')}</span>
+            <span>{firstNc.title}</span>
+            {ncProblems.length > 1 ? (
+              <span className="nc-badge__more">ほか {ncProblems.length - 1} 問</span>
+            ) : null}
+            <Link to="/neetcode">ロードマップで開く</Link>
+          </p>
+        ) : null}
       </header>
 
       <div className="lesson-grid">
@@ -334,6 +354,35 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             ))}
           </ul>
         </section>
+      ) : null}
+
+      {firstNc ? (
+        <nav className="nc-nav" aria-label="NeetCode の前後の問題">
+          {prevNc ? (
+            <Link className="nc-nav__item" to={`/lessons/${prevNc.lessonId}`}>
+              <span className="nc-nav__dir">
+                <ChevronLeft size={13} /> 前の問題
+              </span>
+              <strong>
+                #{String(ncOrderOf(prevNc.id)).padStart(3, '0')} {prevNc.title}
+              </strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+          {nextNc ? (
+            <Link className="nc-nav__item nc-nav__item--next" to={`/lessons/${nextNc.lessonId}`}>
+              <span className="nc-nav__dir">
+                次の問題 <ChevronRight size={13} />
+              </span>
+              <strong>
+                #{String(ncOrderOf(nextNc.id)).padStart(3, '0')} {nextNc.title}
+              </strong>
+            </Link>
+          ) : (
+            <span />
+          )}
+        </nav>
       ) : null}
 
       <nav className="breadcrumbs" aria-label="戻る" style={{ marginTop: '1.4rem' }}>

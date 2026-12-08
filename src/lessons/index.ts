@@ -100,6 +100,103 @@ import { gcdEuclid } from './math/gcd-euclid';
 import { matrixPowerFib } from './math/matrix-power-fib';
 import { ncrMod } from './math/ncr-mod';
 import { sievePrimes } from './math/sieve-primes';
+import { longestConsecutiveSequence } from './array-string/longest-consecutive-sequence';
+import { stringEncodeDecode } from './array-string/string-encode-decode';
+import { rotateImage } from './math/rotate-image';
+import { setMatrixZeroes } from './math/set-matrix-zeroes';
+import { bestTimeBuySellStock } from './array-string/best-time-buy-sell-stock';
+import { containerWithMostWater } from './array-string/container-with-most-water';
+import { containsDuplicate } from './array-string/contains-duplicate';
+import { longestRepeatingCharReplacement } from './array-string/longest-repeating-char-replacement';
+import { minimumWindowSubstring } from './array-string/minimum-window-substring';
+import { threeSum } from './array-string/three-sum';
+import { trappingRainWater } from './array-string/trapping-rain-water';
+import { validAnagram } from './array-string/valid-anagram';
+import { validSudoku } from './array-string/valid-sudoku';
+import { addTwoNumbers } from './graph-tree/add-two-numbers';
+import { balancedBinaryTree } from './graph-tree/balanced-binary-tree';
+import { copyRandomPointer } from './graph-tree/copy-random-pointer';
+import { findDuplicateNumber } from './graph-tree/find-duplicate-number';
+import { invertBinaryTree } from './graph-tree/invert-binary-tree';
+import { linkedListCycle } from './graph-tree/linked-list-cycle';
+import { lruCache } from './graph-tree/lru-cache';
+import { maxDepthBinaryTree } from './graph-tree/max-depth-binary-tree';
+import { mergeKSortedLists } from './graph-tree/merge-k-sorted-lists';
+import { mergeTwoSortedLists } from './graph-tree/merge-two-sorted-lists';
+import { removeNthFromEnd } from './graph-tree/remove-nth-from-end';
+import { reorderList } from './graph-tree/reorder-list';
+import { reverseKGroup } from './graph-tree/reverse-k-group';
+import { reverseLinkedList } from './graph-tree/reverse-linked-list';
+import { carFleet } from './search-stack/car-fleet';
+import { evaluateRpn } from './search-stack/evaluate-rpn';
+import { findMinRotated } from './search-stack/find-min-rotated';
+import { medianTwoSortedArrays } from './search-stack/median-two-sorted-arrays';
+import { minStack } from './search-stack/min-stack';
+import { search2dMatrix } from './search-stack/search-2d-matrix';
+import { timeBasedKv } from './search-stack/time-based-kv';
+import { combinationSumII } from './dp-backtracking/combination-sum-ii';
+import { generateParentheses } from './dp-backtracking/generate-parentheses';
+import { houseRobberII } from './dp-backtracking/house-robber-ii';
+import { letterCombinationsPhone } from './dp-backtracking/letter-combinations-phone';
+import { longestPalindromicSubstring } from './dp-backtracking/longest-palindromic-substring';
+import { minCostClimbingStairs } from './dp-backtracking/min-cost-climbing-stairs';
+import { palindromePartitioning } from './dp-backtracking/palindrome-partitioning';
+import { palindromicSubstrings } from './dp-backtracking/palindromic-substrings';
+import { subsetsII } from './dp-backtracking/subsets-ii';
+import { wordSearch } from './dp-backtracking/word-search';
+import { binaryTreeMaxPathSum } from './graph-tree/binary-tree-max-path-sum';
+import { binaryTreeRightSideView } from './graph-tree/binary-tree-right-side-view';
+import { cloneGraphLesson } from './graph-tree/clone-graph';
+import { constructBinaryTreePreorderInorder } from './graph-tree/construct-binary-tree-preorder-inorder';
+import { countGoodNodesInBinaryTree } from './graph-tree/count-good-nodes';
+import { designAddSearchWords } from './graph-tree/design-add-search-words';
+import { kthSmallestBst } from './graph-tree/kth-smallest-bst';
+import { maxAreaOfIsland } from './graph-tree/max-area-of-island';
+import { pacificAtlantic } from './graph-tree/pacific-atlantic';
+import { sameTree } from './graph-tree/same-tree';
+import { serializeDeserializeTree } from './graph-tree/serialize-deserialize-tree';
+import { subtreeOfAnotherTree } from './graph-tree/subtree-of-another-tree';
+import { surroundedRegions } from './graph-tree/surrounded-regions';
+import { validateBinarySearchTree } from './graph-tree/validate-bst';
+import { wordSearchII } from './graph-tree/word-search-ii';
+import { designTwitter } from './search-stack/design-twitter';
+import { kClosestPoints } from './search-stack/k-closest-points';
+import { kthLargestInStream } from './search-stack/kth-largest-in-stream';
+import { lastStoneWeightLg } from './search-stack/last-stone-weight-lg';
+import { taskScheduler } from './search-stack/task-scheduler';
+import { missingNumber } from './bit/missing-number';
+import { numberOfOneBits } from './bit/number-of-1-bits';
+import { reverseBits } from './bit/reverse-bits';
+import { reverseInteger } from './bit/reverse-integer';
+import { sumOfTwoIntegers } from './bit/sum-of-two-integers';
+import { bestTimeToBuyAndSellStockWithCooldown } from './dp-backtracking/best-time-to-buy-and-sell-stock-with-cooldown';
+import { coinChangeIi } from './dp-backtracking/coin-change-ii';
+import { decodeWays } from './dp-backtracking/decode-ways';
+import { distinctSubsequences } from './dp-backtracking/distinct-subsequences';
+import { gasStation } from './dp-backtracking/gas-station';
+import { handOfStraights } from './dp-backtracking/hand-of-straights';
+import { interleavingString } from './dp-backtracking/interleaving-string';
+import { jumpGameIi } from './dp-backtracking/jump-game-ii';
+import { longestIncreasingPathInAMatrix } from './dp-backtracking/longest-increasing-path-in-a-matrix';
+import { maximumProductSubarray } from './dp-backtracking/maximum-product-subarray';
+import { mergeTripletsToFormTargetTriplet } from './dp-backtracking/merge-triplets-to-form-target-triplet';
+import { partitionLabels } from './dp-backtracking/partition-labels';
+import { regularExpressionMatching } from './dp-backtracking/regular-expression-matching';
+import { validParenthesisString } from './dp-backtracking/valid-parenthesis-string';
+import { alienDictionary } from './graph-tree/alien-dictionary';
+import { reconstructItinerary } from './graph-tree/reconstruct-itinerary';
+import { swimInRisingWater } from './graph-tree/swim-in-rising-water';
+import { detectSquares } from './math/detect-squares';
+import { happyNumber } from './math/happy-number';
+import { multiplyStringsLesson } from './math/multiply-strings';
+import { plusOne } from './math/plus-one';
+import { spiralMatrix } from './math/spiral-matrix';
+import { insertInterval } from './search-stack/insert-interval';
+import { meetingRooms } from './search-stack/meeting-rooms';
+import { minimumIntervalToIncludeEachQuery } from './search-stack/minimum-interval-to-include-each-query';
+import { burstBalloons } from './dp-backtracking/burst-balloons';
+import { targetSum } from './dp-backtracking/target-sum';
+import { dailyTemperatures } from './search-stack/daily-temperatures';
 
 /** 図鑑に載せる教材。plate の順に並べる。 */
 export const LESSONS: Lesson[] = sortLessons([
@@ -203,6 +300,103 @@ export const LESSONS: Lesson[] = sortLessons([
   matrixPowerFib,
   ncrMod,
   sievePrimes,
+  longestConsecutiveSequence,
+  stringEncodeDecode,
+  rotateImage,
+  setMatrixZeroes,
+  bestTimeBuySellStock,
+  containerWithMostWater,
+  containsDuplicate,
+  longestRepeatingCharReplacement,
+  minimumWindowSubstring,
+  threeSum,
+  trappingRainWater,
+  validAnagram,
+  validSudoku,
+  addTwoNumbers,
+  balancedBinaryTree,
+  copyRandomPointer,
+  findDuplicateNumber,
+  invertBinaryTree,
+  linkedListCycle,
+  lruCache,
+  maxDepthBinaryTree,
+  mergeKSortedLists,
+  mergeTwoSortedLists,
+  removeNthFromEnd,
+  reorderList,
+  reverseKGroup,
+  reverseLinkedList,
+  carFleet,
+  evaluateRpn,
+  findMinRotated,
+  medianTwoSortedArrays,
+  minStack,
+  search2dMatrix,
+  timeBasedKv,
+  combinationSumII,
+  generateParentheses,
+  houseRobberII,
+  letterCombinationsPhone,
+  longestPalindromicSubstring,
+  minCostClimbingStairs,
+  palindromePartitioning,
+  palindromicSubstrings,
+  subsetsII,
+  wordSearch,
+  binaryTreeMaxPathSum,
+  binaryTreeRightSideView,
+  cloneGraphLesson,
+  constructBinaryTreePreorderInorder,
+  countGoodNodesInBinaryTree,
+  designAddSearchWords,
+  kthSmallestBst,
+  maxAreaOfIsland,
+  pacificAtlantic,
+  sameTree,
+  serializeDeserializeTree,
+  subtreeOfAnotherTree,
+  surroundedRegions,
+  validateBinarySearchTree,
+  wordSearchII,
+  designTwitter,
+  kClosestPoints,
+  kthLargestInStream,
+  lastStoneWeightLg,
+  taskScheduler,
+  missingNumber,
+  numberOfOneBits,
+  reverseBits,
+  reverseInteger,
+  sumOfTwoIntegers,
+  bestTimeToBuyAndSellStockWithCooldown,
+  coinChangeIi,
+  decodeWays,
+  distinctSubsequences,
+  gasStation,
+  handOfStraights,
+  interleavingString,
+  jumpGameIi,
+  longestIncreasingPathInAMatrix,
+  maximumProductSubarray,
+  mergeTripletsToFormTargetTriplet,
+  partitionLabels,
+  regularExpressionMatching,
+  validParenthesisString,
+  alienDictionary,
+  reconstructItinerary,
+  swimInRisingWater,
+  detectSquares,
+  happyNumber,
+  multiplyStringsLesson,
+  plusOne,
+  spiralMatrix,
+  insertInterval,
+  meetingRooms,
+  minimumIntervalToIncludeEachQuery,
+  burstBalloons,
+  targetSum,
+  dailyTemperatures,
 ]);
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(

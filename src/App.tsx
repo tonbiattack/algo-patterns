@@ -33,6 +33,9 @@ const LessonPage = page(() =>
 const QuizPage = page(() =>
   import('./pages/QuizPage').then((module) => ({ default: module.QuizPage })),
 );
+const NeetcodePage = page(() =>
+  import('./pages/NeetcodePage').then((module) => ({ default: module.NeetcodePage })),
+);
 const RoadmapPage = page(() =>
   import('./pages/RoadmapPage').then((module) => ({ default: module.RoadmapPage })),
 );
@@ -52,6 +55,7 @@ export function App() {
         <Route path="lessons" element={<LessonsPage />} />
         <Route path="lessons/:id" element={<LessonPage />} />
         <Route path="quiz" element={<QuizPage />} />
+        <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

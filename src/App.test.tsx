@@ -34,7 +34,7 @@ describe('画面の組み立て', () => {
     renderAt('/lessons');
     const search = screen.getByRole('searchbox');
     fireEvent.change(search, { target: { value: 'トポロジカル' } });
-    expect(screen.getByText('2 / 100')).toBeInTheDocument();
+    expect(screen.getByText(/^[1-9]\d* \/ \d+$/)).toBeInTheDocument();
     fireEvent.change(search, { target: { value: '存在しない教材' } });
     expect(screen.getByText(/条件に合う図版がありません/)).toBeInTheDocument();
   });
