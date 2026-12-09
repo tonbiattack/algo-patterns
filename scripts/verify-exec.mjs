@@ -44,6 +44,30 @@ function canonical(value) {
   return JSON.stringify(value);
 }
 
+/**
+ * 図鑑に載せているコードには、動作例として `console.log` / `print` / `func main` が
+ * 付いていることがある。実行照合では関数だけを取り出したいので、それらを外す。
+ */
+function stripDemo(source, lang) {
+  if (lang === 'ts') {
+    return source
+      .split('\n')
+      .filter((line) => !/^console\.log\(/.test(line))
+      .join('\n');
+  }
+  if (lang === 'python') {
+    return source
+      .split('\n')
+      .filter((line) => !/^print\(/.test(line))
+      .join('\n');
+  }
+  return source
+    .replace(/^package main\s*\n/m, '')
+    .replace(/^import \([\s\S]*?\)\s*\n/m, '')
+    .replace(/^import "[^"]+"\s*\n/m, '')
+    .replace(/\nfunc main\(\) \{[\s\S]*$/m, '\n');
+}
+
 function runTypescript(source, fn, args, workDir) {
   const file = join(workDir, 'snippet.mjs');
   const compiled = transformSync(source, { loader: 'ts', format: 'esm' }).code;
@@ -105,11 +129,26 @@ func __convert(v interface{}, t reflect.Type) reflect.Value {
 `;
 }
 
+function goImports(source) {
+  const packages = {
+    'sort.': 'sort',
+    'math.': 'math',
+    'strconv.': 'strconv',
+    'strings.': 'strings',
+    'unicode.': 'unicode',
+    'heap.': 'container/heap',
+    'rand.': 'math/rand',
+    'regexp.': 'regexp',
+    'bytes.': 'bytes',
+  };
+  return Object.entries(packages)
+    .filter(([usage]) => source.includes(usage))
+    .map(([, path]) => `"${path}"`);
+}
+
 function runGo(source, fn, args, workDir) {
   const file = join(workDir, 'main.go');
-  const extraImports = [source.includes('sort.') && !/import[^(]*\"sort\"/.test(source) ? '"sort"' : '', source.includes('math.') && !/import[^(]*\"math\"/.test(source) ? '"math"' : '']
-    .filter(Boolean)
-    .join('\n\t');
+  const extraImports = goImports(source).join('\n\t');
   const program = `package main
 
 import (
@@ -208,7 +247,7 @@ async function main() {
           ['python', runPython],
           ['go', runGo],
         ]) {
-          const source = lesson.code[lang];
+          const source = stripDemo(lesson.code[lang] ?? '', lang);
           let actual;
           try {
             const raw = runner(source, adapter.fn, args, workDir);
