@@ -71,12 +71,17 @@ describe('画面の組み立て', () => {
     renderAt('/verification');
     expect(screen.getByRole('heading', { name: '検証について' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: '4 つのゲート' })).toBeInTheDocument();
-    // 状態表には実行照合済みと対象外の両方が並ぶ
     expect(screen.getAllByText('実行照合済み').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('境界値のみ').length).toBeGreaterThan(0);
-    expect(
-      screen.getByText(new RegExp(`実行照合の対象外になっている ${STATS.execExcludedCount} 図版`)),
-    ).toBeInTheDocument();
+    if (STATS.execExcludedCount > 0) {
+      // 対象外が残っているときは、理由つきの一覧を出す
+      expect(screen.getAllByText('境界値のみ').length).toBeGreaterThan(0);
+      expect(
+        screen.getByText(new RegExp(`実行照合の対象外になっている ${STATS.execExcludedCount} 図版`)),
+      ).toBeInTheDocument();
+    } else {
+      // 全図版が実行照合の対象なら、空の対象外セクションは出さない
+      expect(screen.queryByText(/実行照合の対象外になっている/)).not.toBeInTheDocument();
+    }
   });
 
   it('App は共通レイアウト付きで描画される', () => {
