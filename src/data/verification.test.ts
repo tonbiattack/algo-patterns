@@ -1,7 +1,7 @@
 import { LESSONS } from '../lessons';
 import { NC_PROBLEMS } from './neetcode';
 import { STATS } from './stats';
-import { EXEC_EXCLUDED_REASONS, EXEC_VERIFIED_IDS } from './verification';
+import { EXEC_EXCLUDED_REASONS, EXEC_RUN_COUNT, EXEC_VERIFIED_IDS } from './verification';
 
 describe('検証データ', () => {
   it('実行照合の対象は実在する教材だけを指す', () => {
@@ -25,7 +25,10 @@ describe('検証データ', () => {
     expect(STATS.lessonCount).toBe(LESSONS.length);
     expect(STATS.caseCount).toBe(LESSONS.reduce((sum, lesson) => sum + lesson.cases.length, 0));
     expect(STATS.execVerifiedCount + STATS.execExcludedCount).toBe(STATS.lessonCount);
-    expect(STATS.execRunCount).toBe(execCases * 3);
+    // 教材ごとに対応している言語数が違うため、2〜3 言語の範囲で一致することを確かめる。
+    expect(STATS.execRunCount).toBe(EXEC_RUN_COUNT);
+    expect(STATS.execRunCount).toBeGreaterThanOrEqual(execCases * 2);
+    expect(STATS.execRunCount).toBeLessThanOrEqual(execCases * 3);
     expect(STATS.ncProblemCount).toBe(NC_PROBLEMS.length);
   });
 });

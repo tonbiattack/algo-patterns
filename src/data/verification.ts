@@ -1,6 +1,8 @@
 // 生成ファイル: `npm run stats` で更新する。手で編集しない。
 // 実行テスト（scripts/verify-exec.mjs）が対象にしている教材の一覧と、対象外の理由。
 
+export const EXEC_RUN_COUNT = 2075;
+
 export const EXEC_VERIFIED_IDS: readonly string[] = [
   "3sum",
   "add-two-numbers",
