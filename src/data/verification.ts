@@ -1,7 +1,7 @@
 // 生成ファイル: `npm run stats` で更新する。手で編集しない。
 // 実行テスト（scripts/verify-exec.mjs）が対象にしている教材の一覧と、対象外の理由。
 
-export const EXEC_RUN_COUNT = 2075;
+export const EXEC_RUN_COUNT = 2150;
 
 export const EXEC_VERIFIED_IDS: readonly string[] = [
   "3sum",
@@ -41,6 +41,9 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "dag-longest-path",
   "daily-temperatures",
   "decode-ways",
+  "design-add-and-search-words-data-structure",
+  "design-twitter",
+  "detect-squares",
   "difference-array",
   "digit-dp",
   "directed-cycle-detect",
@@ -76,6 +79,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "kmp-search",
   "knapsack",
   "kruskal",
+  "kth-largest-element-in-a-stream",
   "kth-smallest-element-in-a-bst",
   "largest-rectangle",
   "last-stone-weight",
@@ -89,6 +93,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "longest-palindromic-substring",
   "longest-repeating-character-replacement",
   "longest-unique-substring",
+  "lru-cache",
   "majority-element",
   "matrix-power-fib",
   "max-area-of-island",
@@ -96,6 +101,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "maximum-depth-of-binary-tree",
   "maximum-product-subarray",
   "median-of-two-sorted-arrays",
+  "median-stream",
   "meet-in-the-middle",
   "meeting-rooms",
   "merge-intervals",
@@ -104,6 +110,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "merge-triplets-to-form-target-triplet",
   "merge-two-sorted-lists",
   "min-cost-climbing-stairs",
+  "min-stack",
   "minimum-interval-to-include-each-query",
   "minimum-path-sum",
   "minimum-window-substring",
@@ -160,6 +167,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "tarjan-scc",
   "task-scheduler",
   "ternary-search",
+  "time-based-key-value-store",
   "top-k-frequent",
   "topological-sort",
   "trapping-rain-water",
@@ -189,23 +197,15 @@ export const EXEC_VERIFIED: ReadonlySet<string> = new Set(EXEC_VERIFIED_IDS);
 
 /** 実行テストの対象外になっている教材と、その理由。 */
 export const EXEC_EXCLUDED_REASONS: Readonly<Record<string, string>> = {
-  "median-stream": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
   "dijkstra": "入力が Map<string, Edge[]> で、JSON から Map を復元できない。代替として全ケースの run() を検証。",
   "fenwick-tree": "関数 API に書き直したため旧アダプタが動かない。代替として全ケースの run() を検証。",
   "segment-tree": "アダプタの引数・戻り値の正規化が言語間で揃っておらず未整備。代替として全ケースの run() を検証。",
   "encode-and-decode-strings": "encode→decode の往復を見る教材で、単一関数の戻り値を比べるハーネスに合わない。代替として全ケースの run() を検証。",
-  "min-stack": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
-  "time-based-key-value-store": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
   "linked-list-cycle": "循環リストを含む入力で、JSON に変換できない。代替として全ケースの run() を検証。",
   "reorder-list": "リストを in-place で並べ替える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。",
   "copy-list-with-random-pointer": "random ポインタで循環する深いコピーを JSON で比較できない。代替として全ケースの run() を検証。",
-  "lru-cache": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
   "serialize-deserialize-tree": "シリアライズと復元の往復を見る教材で、単一関数の戻り値を比べるハーネスに合わない。代替として全ケースの run() を検証。\n",
-  "design-add-and-search-words-data-structure": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
-  "kth-largest-element-in-a-stream": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
-  "design-twitter": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。",
   "clone-graph": "戻り値が循環参照を持つグラフで、JSON で受け渡す現行の実行ハーネスでは結果を比較できない。代替として全ケースの run() を検証。",
   "surrounded-regions": "盤面を in-place で書き換える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。",
-  "set-matrix-zeroes": "盤面を in-place で書き換える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。",
-  "detect-squares": "データ構造を操作するクラス API（初期化と複数メソッド）で、単一関数呼び出しのハーネスでは検証できない。代替として全ケースの run() を検証。"
+  "set-matrix-zeroes": "盤面を in-place で書き換える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。"
 };

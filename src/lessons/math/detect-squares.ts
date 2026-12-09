@@ -66,6 +66,13 @@ func (ds *DetectSquares) Add(point []int) {
 	ds.points = append(ds.points, key)
 }
 
+func abs(x int) int {
+	if x < 0 {
+		return -x
+	}
+	return x
+}
+
 func (ds *DetectSquares) Count(point []int) int {
 	x, y := point[0], point[1]
 	ans := 0

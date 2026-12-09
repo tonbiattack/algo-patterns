@@ -14,6 +14,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build, transformSync } from 'esbuild';
+import { __convertSource, __preludeSource } from './exec-ops-go.mjs';
+import { parseExpectedArray, runGoOps, runPythonOps, runTypescriptOps } from './exec-ops.mjs';
 import coreAdapters from './exec-adapters/core.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,74 +139,6 @@ function runPython(source, fn, args, workDir) {
   return JSON.parse(result);
 }
 
-function goConvert() {
-  return `
-func __fold(name string) string {
-\tbytes := []byte(name)
-\tfor i := range bytes {
-\t\tif bytes[i] >= 'A' && bytes[i] <= 'Z' {
-\t\t\tbytes[i] += 32
-\t\t}
-\t}
-\treturn string(bytes)
-}
-
-func __convert(v interface{}, t reflect.Type) reflect.Value {
-\tif t.Kind() == reflect.Ptr {
-\t\tif v == nil {
-\t\t\treturn reflect.Zero(t)
-\t\t}
-\t\tm, ok := v.(map[string]interface{})
-\t\tif !ok {
-\t\t\tpanic("unsupported pointer value")
-\t\t}
-\t\telem := reflect.New(t.Elem())
-\t\tfor key, item := range m {
-\t\t\tfield := elem.Elem().FieldByNameFunc(func(name string) bool { return __fold(name) == __fold(key) })
-\t\t\tif field.IsValid() && field.CanSet() {
-\t\t\t\tfield.Set(__convert(item, field.Type()))
-\t\t\t}
-\t\t}
-\t\treturn elem
-\t}
-\tif t.Kind() == reflect.Slice {
-\t\titems := v.([]interface{})
-\t\tout := reflect.MakeSlice(t, len(items), len(items))
-\t\tfor i, item := range items {
-\t\t\tout.Index(i).Set(__convert(item, t.Elem()))
-\t\t}
-\t\treturn out
-\t}
-\tif t.Kind() == reflect.Array {
-\t\titems := v.([]interface{})
-\t\tout := reflect.New(t).Elem()
-\t\tfor i, item := range items {
-\t\t\tout.Index(i).Set(__convert(item, t.Elem()))
-\t\t}
-\t\treturn out
-\t}
-\tif t.Kind() == reflect.Interface {
-\t\treturn reflect.ValueOf(v)
-\t}
-\tswitch t.Kind() {
-\tcase reflect.Int:
-\t\treturn reflect.ValueOf(int(v.(float64))).Convert(t)
-\tcase reflect.String:
-\t\treturn reflect.ValueOf(v.(string)).Convert(t)
-\tcase reflect.Uint8:
-\t\treturn reflect.ValueOf([]byte(v.(string))[0]).Convert(t)
-\tcase reflect.Uint32, reflect.Int64, reflect.Uint, reflect.Uint64:
-\t\treturn reflect.ValueOf(uint64(v.(float64))).Convert(t)
-\tcase reflect.Bool:
-\t\treturn reflect.ValueOf(v.(bool)).Convert(t)
-\tcase reflect.Float64:
-\t\treturn reflect.ValueOf(v.(float64))
-\t}
-\tpanic("unsupported kind: " + t.Kind().String())
-}
-`;
-}
-
 function goImports(source) {
   const packages = {
     'sort.': 'sort',
@@ -227,14 +161,7 @@ function goImports(source) {
 
 function runGo(source, fn, args, workDir) {
   const file = join(workDir, 'main.go');
-  const prelude = [];
-  if (/\bTreeNode\b/.test(source) && !/type\s+TreeNode\s+struct/.test(source)) {
-    prelude.push('type TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}');
-  }
-  if (/\bListNode\b/.test(source) && !/type\s+ListNode\s+struct/.test(source)) {
-    prelude.push('type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}');
-  }
-  const withTypes = prelude.length > 0 ? `${prelude.join('\n\n')}\n\n${source}` : source;
+  const withTypes = __preludeSource(source);
   const extraImports = goImports(source).join('\n\t');
   const program = `package main
 
@@ -247,7 +174,7 @@ ${extraImports ? `\t${extraImports}\n` : ''})
 
 ${withTypes}
 
-${goConvert()}
+${__convertSource()}
 
 func main() {
 \tvar raw []interface{}
@@ -320,8 +247,8 @@ async function main() {
           : lesson.cases.map((item) => ({
               label: item.label,
               input: item.input,
-              expected: adapter.expect(lesson.run(item.input).output),
-              args: adapter.args(item.input),
+              expected: (adapter.expect ?? parseExpectedArray)(lesson.run(item.input).output),
+              args: adapter.args ? adapter.args(item.input) : [],
             }));
       } catch (error) {
         failures.push(`${lesson.id} アダプタ: ${String(error.message).split('\n')[0]}`);
@@ -335,11 +262,21 @@ async function main() {
           ['python', runPython],
           ['go', runGo],
         ].filter(([lang]) => !adapter.languages || adapter.languages.includes(lang))) {
-          const args = adapter.cases ? testCase.args : adapter.args(testCase.input, lang);
           const source = stripDemo(lesson.code[lang] ?? '', lang);
           let actual;
           try {
-            const raw = runner(source, adapter.fn, args, workDir);
+            let raw;
+            if (adapter.kind === 'ops') {
+              const setup = adapter.setup ? adapter.setup(testCase.input) : [];
+              const ops = adapter.ops(testCase.input);
+              const names = adapter.names?.[lang] ?? {};
+              if (lang === 'ts') raw = runTypescriptOps(source, adapter.cls, setup, ops, adapter.returns, workDir, names);
+              else if (lang === 'python') raw = runPythonOps(source, adapter.cls, setup, ops, adapter.returns, workDir, names);
+              else raw = runGoOps(source, adapter.ctor, setup, ops, adapter.returns, workDir, names);
+            } else {
+              const args = adapter.cases ? testCase.args : adapter.args(testCase.input, lang);
+              raw = runner(source, adapter.fn, args, workDir);
+            }
             actual = adapter.normalize ? adapter.normalize(raw) : raw;
           } catch (error) {
             const reason = String(error.stderr ?? error.message).trim().split('\n').filter(Boolean).slice(-1)[0] ?? String(error.message);
