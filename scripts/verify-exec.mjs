@@ -70,7 +70,9 @@ function stripDemo(source, lang) {
 
 function runTypescript(source, fn, args, workDir) {
   const file = join(workDir, 'snippet.mjs');
-  const compiled = transformSync(source, { loader: 'ts', format: 'esm' }).code;
+  const compiled = transformSync(source, { loader: 'ts', format: 'esm' })
+    .code.replace(/\bexport\s+(?=(?:async\s+)?(?:function|class|const|let|var)\b)/g, '')
+    .replace(/^export\s*\{[^}]*\};?\s*$/gm, '');
   writeFileSync(file, `${compiled}\nexport { ${fn} };\n`);
   const result = execFileSync(
     process.execPath,
@@ -86,10 +88,50 @@ function runTypescript(source, fn, args, workDir) {
 
 function runPython(source, fn, args, workDir) {
   const file = join(workDir, 'snippet.py');
-  writeFileSync(
-    file,
-    `${source}\n\nimport json as __json, sys as __sys\n__args = __json.loads(__sys.argv[1])\n__out = ${snakeCase(fn)}(*__args)\nprint(__json.dumps(__out))\n`,
-  );
+  const nodeClass = (name, fields) => [
+    `class ${name}:`,
+    `    def __init__(self, ${fields.map((field) => `${field}=None`).join(', ')}):`,
+    ...fields.map((field) => `        self.${field} = ${field}`),
+  ];
+  const aliases = [];
+  if (/\bListNode\b/.test(source)) aliases.push(...nodeClass('ListNode', ['val', 'next']));
+  if (/\bTreeNode\b/.test(source)) aliases.push(...nodeClass('TreeNode', ['val', 'left', 'right']));
+  const lines = [
+    'import types as __types',
+    ...aliases,
+    ...source.split('\n'),
+    '',
+    'import json as __json, sys as __sys',
+    '',
+    'class __Obj:',
+    '    def __init__(self, **kwargs):',
+    '        self.__dict__.update(kwargs)',
+    '',
+    'def __node(value):',
+    '    if isinstance(value, list):',
+    '        return [__node(item) for item in value]',
+    '    if not isinstance(value, dict):',
+    '        return value',
+    '    return __Obj(**{key: __node(item) for key, item in value.items()})',
+    '',
+    'def __dump(value):',
+    `    if hasattr(value, '__dict__') and not isinstance(value, type):`,
+    `        return {key: __dump(item) for key, item in vars(value).items() if not key.startswith('_')}`,
+    '    if isinstance(value, (list, tuple)):',
+    '        return [__dump(item) for item in value]',
+    '    return value',
+    '',
+    '__args = __json.loads(__sys.argv[1])',
+    'def __resolve(target):',
+    '    for name, obj in list(globals().items()):',
+    '        if callable(obj) and not name.startswith("__") and name.replace("_", "") == target.replace("_", ""):',
+    '            return obj',
+    '    return globals()[target]',
+    '',
+    `__out = __dump(__resolve(${JSON.stringify(snakeCase(fn))})(*__node(__args)))`,
+    'print(__json.dumps(__out))',
+  ];
+  writeFileSync(file, lines.join('\n'));
   const python = process.env.PYTHON ?? 'python';
   const result = execFileSync(python, [file, JSON.stringify(args)], { cwd: workDir, encoding: 'utf8' });
   return JSON.parse(result);
@@ -97,7 +139,34 @@ function runPython(source, fn, args, workDir) {
 
 function goConvert() {
   return `
+func __fold(name string) string {
+\tbytes := []byte(name)
+\tfor i := range bytes {
+\t\tif bytes[i] >= 'A' && bytes[i] <= 'Z' {
+\t\t\tbytes[i] += 32
+\t\t}
+\t}
+\treturn string(bytes)
+}
+
 func __convert(v interface{}, t reflect.Type) reflect.Value {
+\tif t.Kind() == reflect.Ptr {
+\t\tif v == nil {
+\t\t\treturn reflect.Zero(t)
+\t\t}
+\t\tm, ok := v.(map[string]interface{})
+\t\tif !ok {
+\t\t\tpanic("unsupported pointer value")
+\t\t}
+\t\telem := reflect.New(t.Elem())
+\t\tfor key, item := range m {
+\t\t\tfield := elem.Elem().FieldByNameFunc(func(name string) bool { return __fold(name) == __fold(key) })
+\t\t\tif field.IsValid() && field.CanSet() {
+\t\t\t\tfield.Set(__convert(item, field.Type()))
+\t\t\t}
+\t\t}
+\t\treturn elem
+\t}
 \tif t.Kind() == reflect.Slice {
 \t\titems := v.([]interface{})
 \t\tout := reflect.MakeSlice(t, len(items), len(items))
@@ -114,11 +183,18 @@ func __convert(v interface{}, t reflect.Type) reflect.Value {
 \t\t}
 \t\treturn out
 \t}
+\tif t.Kind() == reflect.Interface {
+\t\treturn reflect.ValueOf(v)
+\t}
 \tswitch t.Kind() {
 \tcase reflect.Int:
 \t\treturn reflect.ValueOf(int(v.(float64))).Convert(t)
 \tcase reflect.String:
 \t\treturn reflect.ValueOf(v.(string)).Convert(t)
+\tcase reflect.Uint8:
+\t\treturn reflect.ValueOf([]byte(v.(string))[0]).Convert(t)
+\tcase reflect.Uint32, reflect.Int64, reflect.Uint, reflect.Uint64:
+\t\treturn reflect.ValueOf(uint64(v.(float64))).Convert(t)
 \tcase reflect.Bool:
 \t\treturn reflect.ValueOf(v.(bool)).Convert(t)
 \tcase reflect.Float64:
@@ -133,10 +209,13 @@ function goImports(source) {
   const packages = {
     'sort.': 'sort',
     'math.': 'math',
+    'math/bits.': 'math/bits',
+    'bits.': 'math/bits',
     'strconv.': 'strconv',
     'strings.': 'strings',
     'unicode.': 'unicode',
     'heap.': 'container/heap',
+    'list.': 'container/list',
     'rand.': 'math/rand',
     'regexp.': 'regexp',
     'bytes.': 'bytes',
@@ -148,6 +227,14 @@ function goImports(source) {
 
 function runGo(source, fn, args, workDir) {
   const file = join(workDir, 'main.go');
+  const prelude = [];
+  if (/\bTreeNode\b/.test(source) && !/type\s+TreeNode\s+struct/.test(source)) {
+    prelude.push('type TreeNode struct {\n\tVal   int\n\tLeft  *TreeNode\n\tRight *TreeNode\n}');
+  }
+  if (/\bListNode\b/.test(source) && !/type\s+ListNode\s+struct/.test(source)) {
+    prelude.push('type ListNode struct {\n\tVal  int\n\tNext *ListNode\n}');
+  }
+  const withTypes = prelude.length > 0 ? `${prelude.join('\n\n')}\n\n${source}` : source;
   const extraImports = goImports(source).join('\n\t');
   const program = `package main
 
@@ -158,7 +245,7 @@ import (
 \t"reflect"
 ${extraImports ? `\t${extraImports}\n` : ''})
 
-${source}
+${withTypes}
 
 ${goConvert()}
 
@@ -209,6 +296,8 @@ async function main() {
   const selfCheck = process.argv.includes('--self-check');
   const only = process.argv.find((arg) => arg.startsWith('--only='))?.slice('--only='.length);
   const workDir = mkdtempSync(join(tmpdir(), 'algo-exec-'));
+  const keepWorkDir = process.env.KEEP_EXEC_TMP === '1';
+  if (keepWorkDir) console.log(`作業ディレクトリ: ${workDir}`);
 
   try {
     const lessons = await loadLessons(workDir);
@@ -240,20 +329,21 @@ async function main() {
       }
 
       for (const testCase of cases) {
-        const args = testCase.args;
         const expected = testCase.expected;
         for (const [lang, runner] of [
           ['ts', runTypescript],
           ['python', runPython],
           ['go', runGo],
-        ]) {
+        ].filter(([lang]) => !adapter.languages || adapter.languages.includes(lang))) {
+          const args = adapter.cases ? testCase.args : adapter.args(testCase.input, lang);
           const source = stripDemo(lesson.code[lang] ?? '', lang);
           let actual;
           try {
             const raw = runner(source, adapter.fn, args, workDir);
             actual = adapter.normalize ? adapter.normalize(raw) : raw;
           } catch (error) {
-            failures.push(`${lesson.id} [${lang}] 実行エラー: ${String(error.message).split('\n')[0]}`);
+            const reason = String(error.stderr ?? error.message).trim().split('\n').filter(Boolean).slice(-1)[0] ?? String(error.message);
+            failures.push(`${lesson.id} [${lang}] 実行エラー: ${reason}`);
             continue;
           }
           runs += 1;
@@ -296,7 +386,7 @@ async function main() {
       console.log('すべての実行結果がトレースと一致した。');
     }
   } finally {
-    rmSync(workDir, { recursive: true, force: true });
+    if (!keepWorkDir) rmSync(workDir, { recursive: true, force: true });
   }
 }
 

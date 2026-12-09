@@ -246,7 +246,13 @@ const CODE_GO = `func longestPathDAG(nodes []string, edges [][3]interface{}, src
 	for _, e := range edges {
 		u := index[e[0].(string)]
 		v := index[e[1].(string)]
-		w := e[2].(int)
+		w := 0
+		switch value := e[2].(type) {
+		case int:
+			w = value
+		case float64:
+			w = int(value)
+		}
 		adj[u] = append(adj[u], edge{to: v, w: w})
 		indeg[v]++
 	}

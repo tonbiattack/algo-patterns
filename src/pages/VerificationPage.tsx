@@ -35,7 +35,7 @@ export function VerificationPage() {
         </p>
         <p className="page-head__meta">
           全 <b>{STATS.lessonCount}</b> 図版 · 境界値ケース <b>{STATS.caseCount}</b> 件 ·
-          3 言語の実行照合 <b>{STATS.execVerifiedCount}</b> 図版
+          実行照合している <b>{STATS.execVerifiedCount}</b> 図版
         </p>
       </header>
 
@@ -69,7 +69,7 @@ export function VerificationPage() {
                 </td>
               </tr>
               <tr>
-                <th scope="row">G2 3 言語の実行照合</th>
+                <th scope="row">G2 言語ごとの実行照合</th>
                 <td>
                   教材に載せている TS / Python / Go のコードを<strong>そのまま</strong>実行し、戻り値がトレースの出力と
                   一致すること。言語ごとの差を吸収するアダプタがある図版だけが対象。
@@ -155,7 +155,7 @@ export function VerificationPage() {
                     実行照合済み
                   </span>
                 </th>
-                <td>G1 + G2。境界値ケースの照合に加え、3 言語のコード実行がトレースと一致。</td>
+                <td>G1 + G2。境界値ケースの照合に加え、言語ごとのコード実行がトレースと一致。</td>
                 <td>{STATS.execVerifiedCount} 枚</td>
               </tr>
               <tr>
@@ -164,7 +164,7 @@ export function VerificationPage() {
                     境界値のみ
                   </span>
                 </th>
-                <td>G1 のみ。境界値ケースは照合済みだが、3 言語の実行一致は未確認。</td>
+                <td>G1 のみ。境界値ケースは照合済みだが、実行一致は未確認。</td>
                 <td>{STATS.execExcludedCount} 枚</td>
               </tr>
             </tbody>

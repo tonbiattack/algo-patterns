@@ -43,12 +43,12 @@ const CODE_GO = `type TreeNode struct {
     Right *TreeNode
 }
 
-func lowestCommonAncestor(root, p, q *TreeNode) *TreeNode {
+func lowestCommonAncestor(root *TreeNode, p, q int) *TreeNode {
     node := root
     for node != nil {
-        if p.Val < node.Val && q.Val < node.Val {
+        if p < node.Val && q < node.Val {
             node = node.Left // 両方とも小さい → 左へ
-        } else if p.Val > node.Val && q.Val > node.Val {
+        } else if p > node.Val && q > node.Val {
             node = node.Right // 両方とも大きい → 右へ
         } else {
             return node // 分岐点 = 最小共通祖先

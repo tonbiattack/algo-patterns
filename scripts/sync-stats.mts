@@ -15,15 +15,22 @@ const adapterDir = join(root, 'scripts', 'exec-adapters');
 const checkOnly = process.argv.includes('--check');
 
 const adapterIds = new Set<string>();
+const adapterLanguages = new Map<string, number>();
 const coreAdapters = (await import(pathToFileURL(join(adapterDir, 'core.mjs')).href)) as {
-  default: Record<string, unknown>;
+  default: Record<string, { languages?: string[] }>;
 };
-for (const id of Object.keys(coreAdapters.default)) adapterIds.add(id);
+for (const [id, adapter] of Object.entries(coreAdapters.default)) {
+  adapterIds.add(id);
+  adapterLanguages.set(id, adapter.languages?.length ?? 3);
+}
 for (const file of readdirSync(adapterDir).filter(
   (name) => name.endsWith('.mjs') && name !== 'skipped.mjs' && name !== 'core.mjs',
 )) {
   const module = await import(pathToFileURL(join(adapterDir, file)).href);
-  for (const id of Object.keys(module.default)) adapterIds.add(id);
+  for (const [id, adapter] of Object.entries(module.default as Record<string, { languages?: string[] }>)) {
+    adapterIds.add(id);
+    adapterLanguages.set(id, adapter.languages?.length ?? 3);
+  }
 }
 const { SKIPPED } = (await import(pathToFileURL(join(adapterDir, 'skipped.mjs')).href)) as {
   SKIPPED: Record<string, string>;
@@ -44,7 +51,7 @@ const stats = {
   presetCount,
   execVerifiedCount: verified.length,
   execCaseCount,
-  execRunCount: execCaseCount * 3,
+  execRunCount: verified.reduce((sum, lesson) => sum + lesson.cases.length * (adapterLanguages.get(lesson.id) ?? 3), 0),
   execExcludedCount: excluded.length,
   ncProblemCount: NC_PROBLEMS.length,
 };
@@ -80,7 +87,7 @@ const block = `<!-- stats:start -->
 | カテゴリ | ${stats.categoryCount} |
 | 境界値・既定入力を含む自動照合ケース | ${stats.caseCount} 件 |
 | プリセット入力 | ${stats.presetCount} 件 |
-| 3 言語（TS / Python / Go）で実行照合している図版 | ${stats.execVerifiedCount} 枚 |
+| 実行照合している図版（TS / Python / Go） | ${stats.execVerifiedCount} 枚 |
 | 実行照合の組み合わせ | ${stats.execRunCount} 件 |
 | 実行照合の対象外（アダプタ未整備） | ${stats.execExcludedCount} 枚 |
 | NeetCode 150 との対応 | ${stats.ncProblemCount} 問 |

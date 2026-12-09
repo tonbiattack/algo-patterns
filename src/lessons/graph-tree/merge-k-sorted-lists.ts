@@ -221,26 +221,40 @@ def merge_k_lists(lists):
     return dummy.next`,
     go: `import "container/heap"
 
-func mergeKLists(lists []*ListNode) *ListNode {
-    h := &MinHeap{}
-    heap.Init(h)
-    for _, node := range lists {
-        if node != nil {
-            heap.Push(h, node) // 先頭を入れる
-        }
-    }
+type MinHeap []*ListNode
 
-    dummy := &ListNode{}
-    tail := dummy
-    for h.Len() > 0 {
-        min := heap.Pop(h).(*ListNode) // 最小を取り出す
-        tail.Next = min
-        tail = tail.Next
-        if min.Next != nil {
-            heap.Push(h, min.Next) // 次を補充
-        }
-    }
-    return dummy.Next
+func (h MinHeap) Len() int            { return len(h) }
+func (h MinHeap) Less(i, j int) bool  { return h[i].Val < h[j].Val }
+func (h MinHeap) Swap(i, j int)       { h[i], h[j] = h[j], h[i] }
+func (h *MinHeap) Push(x interface{}) { *h = append(*h, x.(*ListNode)) }
+func (h *MinHeap) Pop() interface{} {
+	old := *h
+	n := len(old)
+	item := old[n-1]
+	*h = old[:n-1]
+	return item
+}
+
+func mergeKLists(lists []*ListNode) *ListNode {
+	h := &MinHeap{}
+	heap.Init(h)
+	for _, node := range lists {
+		if node != nil {
+			heap.Push(h, node) // 先頭を入れる
+		}
+	}
+
+	dummy := &ListNode{}
+	tail := dummy
+	for h.Len() > 0 {
+		min := heap.Pop(h).(*ListNode) // 最小を取り出す
+		tail.Next = min
+		tail = tail.Next
+		if min.Next != nil {
+			heap.Push(h, min.Next) // 次を補充
+		}
+	}
+	return dummy.Next
 }`,
   },
   run,

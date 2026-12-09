@@ -223,25 +223,35 @@ def min_interval(intervals, queries):
     go: `func minInterval(intervals [][]int, queries []int) []int {
 	sort.Slice(intervals, func(i, j int) bool { return intervals[i][0] < intervals[j][0] })
 	type pair struct{ q, idx int }
-	sqs := make([]pair, len(queries))
-	for i, q := range queries { sqs[i] = pair{q, i} }
-	sort.Slice(sqs, func(i, j int) bool { return sqs[i].q < sqs[j].q })
+	sortedQueries := make([]pair, len(queries))
+	for i, q := range queries {
+		sortedQueries[i] = pair{q, i}
+	}
+	sort.Slice(sortedQueries, func(i, j int) bool { return sortedQueries[i].q < sortedQueries[j].q })
 	ans := make([]int, len(queries))
-	for i := range ans { ans[i] = -1 }
-	// 候補はサイズ最小のヒープで管理する
-	h := &MinHeap{}
-	heap.Init(h)
-	i := 0
-	for _, p := range sqs {
-		for i < len(intervals) && intervals[i][0] <= p.q {
-			l, r := intervals[i][0], intervals[i][1]
-			heap.Push(h, [2]int{r - l + 1, r})
-			i++
+	for i := range ans {
+		ans[i] = -1
+	}
+	active := []pair{} // q = 区間の長さ, idx = 右端
+	next := 0
+	for _, item := range sortedQueries {
+		for next < len(intervals) && intervals[next][0] <= item.q {
+			left, right := intervals[next][0], intervals[next][1]
+			active = append(active, pair{right - left + 1, right})
+			next++
 		}
-		for h.Len() > 0 && (*h)[0][1] < p.q {
-			heap.Pop(h)
+		best := -1
+		kept := active[:0]
+		for _, a := range active {
+			if a.idx >= item.q {
+				kept = append(kept, a)
+				if best == -1 || a.q < best {
+					best = a.q
+				}
+			}
 		}
-		if h.Len() > 0 { ans[p.idx] = (*h)[0][0] }
+		active = kept
+		ans[item.idx] = best
 	}
 	return ans
 }`,

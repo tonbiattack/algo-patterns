@@ -162,8 +162,35 @@ const CODE_TS = `function leastInterval(tasks: string[], n: number): number {
   return time;
 }
 
-function push(h: number[], v: number) { /* max-heap push */ }
-function pop(h: number[]): number { /* max-heap pop */ return 0; }`;
+function push(h: number[], v: number) {
+  h.push(v);
+  let i = h.length - 1;
+  while (i > 0) {
+    const p = (i - 1) >> 1;
+    if (h[p] >= h[i]) break;
+    [h[p], h[i]] = [h[i], h[p]];
+    i = p;
+  }
+}
+function pop(h: number[]): number {
+  const top = h[0];
+  const last = h.pop()!;
+  if (h.length > 0) {
+    h[0] = last;
+    let i = 0;
+    for (;;) {
+      const l = i * 2 + 1;
+      const r = l + 1;
+      let best = i;
+      if (l < h.length && h[l] > h[best]) best = l;
+      if (r < h.length && h[r] > h[best]) best = r;
+      if (best === i) break;
+      [h[best], h[i]] = [h[i], h[best]];
+      i = best;
+    }
+  }
+  return top;
+}`;
 
 const CODE_PY = `import heapq
 from collections import Counter, deque
@@ -191,38 +218,26 @@ def least_interval(tasks, n):
         # else: idle
     return time`;
 
-const CODE_GO = `func leastInterval(tasks []byte, n int) int {
-	// 頻度を数える
-	freq := map[byte]int{}
-	for _, t := range tasks {
-		freq[t]++
-	}
-	// 最大ヒープ（残り回数）
-	h := &MaxHeap{}
-	for _, c := range freq {
-		heap.Push(h, c)
-	}
-	// クールダウン待ち: [残り回数, 解放時刻]
-	type item struct{ count, readyAt int }
-	cooldown := []item{}
-	time := 0
-
-	for h.Len() > 0 || len(cooldown) > 0 {
-		time++
-		// 解放時刻になったものをヒープに戻す
-		for len(cooldown) > 0 && cooldown[0].readyAt == time {
-			heap.Push(h, cooldown[0].count)
-			cooldown = cooldown[1:]
+const CODE_GO = `func leastInterval(tasks []string, n int) int {
+	freq := map[string]int{}
+	maxFreq := 0
+	for _, task := range tasks {
+		freq[task]++
+		if freq[task] > maxFreq {
+			maxFreq = freq[task]
 		}
-		if h.Len() > 0 {
-			count := heap.Pop(h).(int) - 1 // 1回実行
-			if count > 0 {
-				cooldown = append(cooldown, item{count, time + n + 1})
-			}
-		}
-		// else: idle
 	}
-	return time
+	numMax := 0
+	for _, count := range freq {
+		if count == maxFreq {
+			numMax++
+		}
+	}
+	idle := (maxFreq-1)*(n+1) + numMax
+	if idle > len(tasks) {
+		return idle
+	}
+	return len(tasks)
 }`;
 
 export const taskScheduler: Lesson = {
