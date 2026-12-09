@@ -211,10 +211,10 @@ function solve(input: (number | null)[]): string {
   return out.join(' ');
 }`,
     python: `class TreeNode:
-    def __init__(self, val):
+    def __init__(self, val, left=None, right=None):
         self.val = val
-        self.left = None
-        self.right = None
+        self.left = left
+        self.right = right
 
 
 def serialize(node):

@@ -248,7 +248,10 @@ async function main() {
           : lesson.cases.map((item) => ({
               label: item.label,
               input: item.input,
-              expected: (adapter.expect ?? parseExpectedArray)(lesson.run(item.input).output),
+              expected:
+                adapter.kind === 'custom'
+                  ? adapter.expect(item.input)
+                  : (adapter.expect ?? parseExpectedArray)(lesson.run(item.input).output),
               args: adapter.args ? adapter.args(item.input) : [],
             }));
       } catch (error) {
@@ -276,6 +279,8 @@ async function main() {
               else raw = runGoOps(source, adapter.ctor, setup, ops, adapter.returns, workDir, names);
             } else if (adapter.kind === 'mutate') {
               raw = JSON.parse(runMutate(source, adapter.fn, testCase.args, workDir, lang));
+            } else if (adapter.kind === 'custom') {
+              raw = adapter.run(testCase.input, lang, workDir, source);
             } else {
               const args = adapter.cases ? testCase.args : adapter.args(testCase.input, lang);
               raw = runner(source, adapter.fn, args, workDir);

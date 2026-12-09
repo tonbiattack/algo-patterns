@@ -1,7 +1,7 @@
 // 生成ファイル: `npm run stats` で更新する。手で編集しない。
 // 実行テスト（scripts/verify-exec.mjs）が対象にしている教材の一覧と、対象外の理由。
 
-export const EXEC_RUN_COUNT = 2183;
+export const EXEC_RUN_COUNT = 2245;
 
 export const EXEC_VERIFIED_IDS: readonly string[] = [
   "3sum",
@@ -26,6 +26,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "car-fleet",
   "catalan",
   "climb-stairs",
+  "clone-graph",
   "coin-change",
   "coin-change-ii",
   "combination-sum",
@@ -36,6 +37,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "container-with-most-water",
   "contains-duplicate",
   "coordinate-compression",
+  "copy-list-with-random-pointer",
   "count-good-nodes-in-binary-tree",
   "counting-bits",
   "dag-longest-path",
@@ -46,13 +48,16 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "detect-squares",
   "difference-array",
   "digit-dp",
+  "dijkstra",
   "directed-cycle-detect",
   "distinct-subsequences",
   "edit-distance",
+  "encode-and-decode-strings",
   "euler-tour",
   "evaluate-reverse-polish-notation",
   "extended-gcd",
   "fast-power",
+  "fenwick-tree",
   "find-minimum-in-rotated-sorted-array",
   "find-the-duplicate-number",
   "floyd-warshall",
@@ -86,6 +91,7 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "lca",
   "lcs",
   "letter-combinations-of-a-phone-number",
+  "linked-list-cycle",
   "lis",
   "longest-consecutive-sequence",
   "longest-increasing-path-in-a-matrix",
@@ -151,6 +157,8 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
   "same-tree",
   "search-a-2d-matrix",
   "search-rotated",
+  "segment-tree",
+  "serialize-deserialize-tree",
   "set-matrix-zeroes",
   "shortest-path-bfs",
   "sieve-primes",
@@ -199,13 +207,4 @@ export const EXEC_VERIFIED_IDS: readonly string[] = [
 export const EXEC_VERIFIED: ReadonlySet<string> = new Set(EXEC_VERIFIED_IDS);
 
 /** 実行テストの対象外になっている教材と、その理由。 */
-export const EXEC_EXCLUDED_REASONS: Readonly<Record<string, string>> = {
-  "dijkstra": "入力が Map<string, Edge[]> で、JSON から Map を復元できない。代替として全ケースの run() を検証。",
-  "fenwick-tree": "関数 API に書き直したため旧アダプタが動かない。代替として全ケースの run() を検証。",
-  "segment-tree": "アダプタの引数・戻り値の正規化が言語間で揃っておらず未整備。代替として全ケースの run() を検証。",
-  "encode-and-decode-strings": "encode→decode の往復を見る教材で、単一関数の戻り値を比べるハーネスに合わない。代替として全ケースの run() を検証。",
-  "linked-list-cycle": "循環リストを含む入力で、JSON に変換できない。代替として全ケースの run() を検証。",
-  "copy-list-with-random-pointer": "random ポインタで循環する深いコピーを JSON で比較できない。代替として全ケースの run() を検証。",
-  "serialize-deserialize-tree": "シリアライズと復元の往復を見る教材で、単一関数の戻り値を比べるハーネスに合わない。代替として全ケースの run() を検証。\n",
-  "clone-graph": "戻り値が循環参照を持つグラフで、JSON で受け渡す現行の実行ハーネスでは結果を比較できない。代替として全ケースの run() を検証。"
-};
+export const EXEC_EXCLUDED_REASONS: Readonly<Record<string, string>> = {};

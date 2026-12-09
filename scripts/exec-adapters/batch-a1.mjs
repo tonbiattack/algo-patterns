@@ -62,36 +62,5 @@ export default {
     },
     expect: (output) => Number(output),
   },
-  'fenwick-tree': {
-    fn: 'fenwickDemo',
-    args: (raw) => {
-      const [arrPart, opsPart] = raw.split('|').map((part) => part.trim());
-      const nums = arrPart.split(',').map((value) => value.trim()).filter(Boolean).map(Number);
-      const ops = opsPart.split(',').map((token) => {
-        const part = token.trim();
-        const add = part.match(/^add\((\d+);(-?\d+)\)$/i);
-        if (add) return [0, Number(add[1]), Number(add[2])];
-        const sum = part.match(/^sum\((\d+);(\d+)\)$/i);
-        return [1, Number(sum[1]), Number(sum[2])];
-      });
-      return [nums, ops];
-    },
-    expect: (output) => output.replace(/[[\]\s]/g, '').split(',').filter(Boolean).map(Number),
-  },
-  'segment-tree': {
-    fn: 'segmentTreeDemo',
-    args: (raw) => {
-      const [arrPart, opsPart] = raw.split('|').map((part) => part.trim());
-      const nums = arrPart.split(',').map((value) => value.trim()).filter(Boolean).map(Number);
-      const ops = opsPart.split(',').map((token) => {
-        const part = token.trim();
-        const set = part.match(/^set\((\d+);(-?\d+)\)$/i);
-        if (set) return [0, Number(set[1]), Number(set[2])];
-        const sum = part.match(/^sum\((\d+);(\d+)\)$/i);
-        return [1, Number(sum[1]), Number(sum[2])];
-      });
-      return [nums, ops];
-    },
-    expect: (output) => output.replace(/[[\]\s]/g, '').split(',').filter(Boolean).map(Number),
-  },
+
 };
