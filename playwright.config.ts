@@ -11,7 +11,9 @@ export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
-  retries: process.env.CI ? 2 : 0,
+  // ローカルでも 1 回だけ再試行する。UI の負荷で a11y の計測が
+  // タイムアウトすることがあり、実際の違反は再試行後も落ちるため。
+  retries: process.env.CI ? 2 : 1,
   // プレビューサーバは 1 プロセスなので、並列数を絞って負荷による不安定さを避ける。
   workers: 2,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',

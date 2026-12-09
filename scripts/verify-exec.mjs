@@ -15,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build, transformSync } from 'esbuild';
 import { __convertSource, __preludeSource } from './exec-ops-go.mjs';
+import { runMutate } from './exec-mutate.mjs';
 import { parseExpectedArray, runGoOps, runPythonOps, runTypescriptOps } from './exec-ops.mjs';
 import coreAdapters from './exec-adapters/core.mjs';
 
@@ -273,6 +274,8 @@ async function main() {
               if (lang === 'ts') raw = runTypescriptOps(source, adapter.cls, setup, ops, adapter.returns, workDir, names);
               else if (lang === 'python') raw = runPythonOps(source, adapter.cls, setup, ops, adapter.returns, workDir, names);
               else raw = runGoOps(source, adapter.ctor, setup, ops, adapter.returns, workDir, names);
+            } else if (adapter.kind === 'mutate') {
+              raw = JSON.parse(runMutate(source, adapter.fn, testCase.args, workDir, lang));
             } else {
               const args = adapter.cases ? testCase.args : adapter.args(testCase.input, lang);
               raw = runner(source, adapter.fn, args, workDir);

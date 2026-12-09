@@ -14,14 +14,8 @@ export const SKIPPED = {
     'アダプタの引数・戻り値の正規化が言語間で揃っておらず未整備。代替として全ケースの run() を検証。',
   'linked-list-cycle':
     '循環リストを含む入力で、JSON に変換できない。代替として全ケースの run() を検証。',
-  'reorder-list':
-    'リストを in-place で並べ替える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。',
   'copy-list-with-random-pointer':
     'random ポインタで循環する深いコピーを JSON で比較できない。代替として全ケースの run() を検証。',
-  'surrounded-regions':
-    '盤面を in-place で書き換える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。',
-  'set-matrix-zeroes':
-    '盤面を in-place で書き換える void 関数で、戻り値の比較ができない。代替として全ケースの run() を検証。',
   'dijkstra':
     '入力が Map<string, Edge[]> で、JSON から Map を復元できない。代替として全ケースの run() を検証。',
 };

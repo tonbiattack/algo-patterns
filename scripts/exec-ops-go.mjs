@@ -29,6 +29,9 @@ func __convert(v interface{}, t reflect.Type) reflect.Value {
 \t\treturn elem
 \t}
 \tif t.Kind() == reflect.Slice {
+\t\tif text, ok := v.(string); ok && t.Elem().Kind() == reflect.Uint8 {
+\t\t\treturn reflect.ValueOf([]byte(text))
+\t\t}
 \t\titems := v.([]interface{})
 \t\tout := reflect.MakeSlice(t, len(items), len(items))
 \t\tfor i, item := range items {
