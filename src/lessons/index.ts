@@ -197,6 +197,7 @@ import { minimumIntervalToIncludeEachQuery } from './search-stack/minimum-interv
 import { burstBalloons } from './dp-backtracking/burst-balloons';
 import { targetSum } from './dp-backtracking/target-sum';
 import { dailyTemperatures } from './search-stack/daily-temperatures';
+import { bstLca } from './graph-tree/bst-lca';
 
 /** 図鑑に載せる教材。plate の順に並べる。 */
 export const LESSONS: Lesson[] = sortLessons([
@@ -397,6 +398,7 @@ export const LESSONS: Lesson[] = sortLessons([
   burstBalloons,
   targetSum,
   dailyTemperatures,
+  bstLca,
 ]);
 
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(

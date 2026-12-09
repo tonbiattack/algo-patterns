@@ -25,7 +25,7 @@ export const NC_LESSON_IDS: Record<string, string> = {
   'longest-consecutive-sequence': 'longest-consecutive-sequence',
   'longest-increasing-subsequence': 'lis',
   'longest-substring-without-repeating-characters': 'longest-unique-substring',
-  'lowest-common-ancestor-of-a-binary-search-tree': 'lca',
+  'lowest-common-ancestor-of-a-binary-search-tree': 'bst-lca',
   'maximum-subarray': 'kadane',
   'meeting-rooms-ii': 'interval-cover',
   'min-cost-to-connect-all-points': 'kruskal',

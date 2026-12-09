@@ -144,7 +144,7 @@ const NC_PROBLEMS_RAW: NCProblem[] = [
   p('balanced-binary-tree', 'Balanced Binary Tree', '平衡二分木の判定', 'Easy', 'trees'),
   p('same-tree', 'Same Tree', '同じ木の判定', 'Easy', 'trees'),
   p('subtree-of-another-tree', 'Subtree of Another Tree', '部分木の判定', 'Easy', 'trees'),
-  p('lowest-common-ancestor-of-a-binary-search-tree', 'Lowest Common Ancestor of a Binary Search Tree', '二分探索木の共通祖先', 'Medium', 'trees', 'lca'),
+  p('lowest-common-ancestor-of-a-binary-search-tree', 'Lowest Common Ancestor of a Binary Search Tree', '二分探索木の共通祖先', 'Medium', 'trees', 'bst-lca'),
   p('binary-tree-level-order-traversal', 'Binary Tree Level Order Traversal', 'レベル順走査', 'Medium', 'trees', 'tree-level-order'),
   p('binary-tree-right-side-view', 'Binary Tree Right Side View', '木の右側面', 'Medium', 'trees'),
   p('count-good-nodes-in-binary-tree', 'Count Good Nodes In Binary Tree', '良いノードの数', 'Medium', 'trees'),
