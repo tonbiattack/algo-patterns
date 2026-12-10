@@ -16,6 +16,7 @@ const PAGES = [
   { path: "./#/compare", name: "比較" },
   { path: "./#/compare/two-pointers-vs-hash", name: "比較の詳細" },
   { path: "./#/complexity", name: "計算量" },
+  { path: "./#/cases", name: "実務事例" },
   { path: "./#/diagnose", name: "診断" },
   { path: "./#/map", name: "つながり" },
 ];

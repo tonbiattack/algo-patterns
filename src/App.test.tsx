@@ -18,6 +18,7 @@ import { ComplexityPage } from "./pages/ComplexityPage";
 import { DiagnosePage } from "./pages/DiagnosePage";
 import { MapPage } from "./pages/MapPage";
 import { CompareIndexPage, ComparisonPage } from "./pages/ComparisonPage";
+import { CasesPage } from "./pages/CasesPage";
 
 function renderAt(path: string) {
   return render(
@@ -30,7 +31,6 @@ function renderAt(path: string) {
         <Route path="/quiz/complexity" element={<ComplexityQuizPage />} />
         <Route path="/quiz/steps" element={<StepQuizPage />} />
         <Route path="/quiz/fill" element={<FillQuizPage />} />
-        `n{" "}
         <Route path="/quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
@@ -39,6 +39,7 @@ function renderAt(path: string) {
         <Route path="/map" element={<MapPage />} />
         <Route path="/compare" element={<CompareIndexPage />} />
         <Route path="/compare/:id" element={<ComparisonPage />} />
+        <Route path="/cases" element={<CasesPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </MemoryRouter>,
@@ -285,5 +286,27 @@ describe("画面の組み立て", () => {
     expect(options.length).toBe(4);
     fireEvent.click(options[0]);
     expect(screen.getByText(/正解は/)).toBeInTheDocument();
+  });
+
+  test("実務事例のページで実在例と架空例を絞り込める", async () => {
+    renderAt("/cases");
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: /実務での使いどころ/,
+      }),
+    ).toBeInTheDocument();
+    await screen.findByRole("heading", {
+      name: /2 つのテーブルを ID で突き合わせる/,
+    });
+    const cards = () => screen.getAllByRole("article");
+    expect(cards().length).toBe(15);
+    fireEvent.click(screen.getByRole("button", { name: "架空の設計演習" }));
+    expect(cards().length).toBeGreaterThan(0);
+    expect(cards().length).toBeLessThan(15);
+    fireEvent.change(screen.getByRole("searchbox"), {
+      target: { value: "レート制限" },
+    });
+    expect(screen.getByText(/件$/)).toBeInTheDocument();
   });
 });

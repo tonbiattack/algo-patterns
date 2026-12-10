@@ -1,14 +1,14 @@
-import { Suspense, useEffect } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { useTheme } from '../hooks/useTheme';
-import { Moon, Sun } from './icons';
-import { ShortcutHelp } from './ShortcutHelp';
+import { Suspense, useEffect } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useTheme } from "../hooks/useTheme";
+import { Moon, Sun } from "./icons";
+import { ShortcutHelp } from "./ShortcutHelp";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
   }, [pathname]);
 
   return null;
@@ -16,7 +16,7 @@ function ScrollToTop() {
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme();
-  const next = theme === 'dark' ? 'ライト' : 'ダーク';
+  const next = theme === "dark" ? "ライト" : "ダーク";
 
   return (
     <button
@@ -26,7 +26,7 @@ function ThemeToggle() {
       aria-label={`${next}テーマに切り替える`}
       title={`${next}テーマに切り替える`}
     >
-      {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+      {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
     </button>
   );
 }
@@ -41,7 +41,11 @@ export function Layout() {
 
       <header className="masthead">
         <div className="shell masthead__inner">
-          <NavLink to="/" className="brand" aria-label="アルゴリズム図鑑 ホーム">
+          <NavLink
+            to="/"
+            className="brand"
+            aria-label="アルゴリズム図鑑 ホーム"
+          >
             <span className="brand__seal" aria-hidden="true">
               図
             </span>
@@ -66,7 +70,11 @@ export function Layout() {
       <main id="main">
         <Suspense
           fallback={
-            <div className="shell page-loading" role="status" aria-live="polite">
+            <div
+              className="shell page-loading"
+              role="status"
+              aria-live="polite"
+            >
               <p>図版を開いています…</p>
             </div>
           }
@@ -86,7 +94,11 @@ export function Layout() {
             <p>MIT License · 学習の進捗はこのブラウザにだけ保存されます。</p>
           </div>
           <div className="footer__links">
-            <a href="https://github.com/tonbiattack/algo-patterns" target="_blank" rel="noreferrer">
+            <a
+              href="https://github.com/tonbiattack/algo-patterns"
+              target="_blank"
+              rel="noreferrer"
+            >
               GitHub
             </a>
             <NavLink to="/lessons">図鑑</NavLink>
@@ -95,6 +107,7 @@ export function Layout() {
             <NavLink to="/diagnose">診断</NavLink>
             <NavLink to="/map">つながり</NavLink>
             <NavLink to="/compare">比較</NavLink>
+            <NavLink to="/cases">事例</NavLink>
             <NavLink to="/verification">検証</NavLink>
           </div>
         </div>

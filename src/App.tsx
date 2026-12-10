@@ -101,6 +101,11 @@ const ComparisonPage = page(() =>
     default: module.ComparisonPage,
   })),
 );
+const CasesPage = page(() =>
+  import("./pages/CasesPage").then((module) => ({
+    default: module.CasesPage,
+  })),
+);
 const NotFoundPage = page(() =>
   import("./pages/NotFoundPage").then((module) => ({
     default: module.NotFoundPage,
@@ -130,6 +135,7 @@ export function App() {
         <Route path="complexity" element={<ComplexityPage />} />
         <Route path="diagnose" element={<DiagnosePage />} />
         <Route path="map" element={<MapPage />} />
+        <Route path="cases" element={<CasesPage />} />
         <Route path="compare" element={<CompareIndexPage />} />
         <Route path="compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<NotFoundPage />} />

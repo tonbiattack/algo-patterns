@@ -1,17 +1,17 @@
-import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { STATS } from '../data/stats';
-import { usePlayer } from '../hooks/usePlayer';
-import { useProgress } from '../hooks/useProgress';
-import { FEATURED, LESSONS } from '../lessons';
-import { twoSum } from '../lessons/array-string/two-sum';
-import { LessonRow } from '../components/LessonRow';
-import { Player } from '../components/Player';
-import { Stage } from '../components/viz/Stage';
-import { ArrowRight } from '../components/icons';
+import { useMemo } from "react";
+import { Link } from "react-router-dom";
+import { STATS } from "../data/stats";
+import { usePlayer } from "../hooks/usePlayer";
+import { useProgress } from "../hooks/useProgress";
+import { FEATURED, LESSONS } from "../lessons";
+import { twoSum } from "../lessons/array-string/two-sum";
+import { LessonRow } from "../components/LessonRow";
+import { Player } from "../components/Player";
+import { Stage } from "../components/viz/Stage";
+import { ArrowRight } from "../components/icons";
 
 const HERO_LESSON = twoSum;
-const HERO_INPUT = '2, 7, 11, 15 | 9';
+const HERO_INPUT = "2, 7, 11, 15 | 9";
 
 function HeroPlate() {
   const trace = useMemo(() => HERO_LESSON.run(HERO_INPUT), []);
@@ -32,11 +32,10 @@ function HeroPlate() {
       <Player controls={player} label="補数探索のデモ" />
       <figcaption className="plate__caption">
         <span className="plate__id">PLATE 001</span>
-        <span>
-          二数の和 — 補数探索。入力は {HERO_INPUT}。
-        </span>
+        <span>二数の和 — 補数探索。入力は {HERO_INPUT}。</span>
         <Link className="plate__link" to={`/lessons/${HERO_LESSON.id}`}>
-          この図版を開く <ArrowRight size={12} style={{ verticalAlign: '-1px' }} />
+          この図版を開く{" "}
+          <ArrowRight size={12} style={{ verticalAlign: "-1px" }} />
         </Link>
       </figcaption>
     </figure>
@@ -131,19 +130,34 @@ export function HomePage() {
         <div className="tool-grid">
           <Link className="tool-card" to="/diagnose">
             <h3>解法を絞り込む</h3>
-            <p>データの形・大きさ・条件から、候補と反例を出す。判定は目安で、唯一の正解は出さない。</p>
+            <p>
+              データの形・大きさ・条件から、候補と反例を出す。判定は目安で、唯一の正解は出さない。
+            </p>
           </Link>
           <Link className="tool-card" to="/complexity">
             <h3>計算量を見比べる</h3>
-            <p>O(log n) から O(2ⁿ) までを重ね、教材のコードで数えた操作回数と並べる。</p>
+            <p>
+              O(log n) から O(2ⁿ)
+              までを重ね、教材のコードで数えた操作回数と並べる。
+            </p>
           </Link>
           <Link className="tool-card" to="/map">
             <h3>教材のつながり</h3>
-            <p>前提・応用・代替・類似の関係をたどる。次に読む 1 枚を決めやすい。</p>
+            <p>
+              前提・応用・代替・類似の関係をたどる。次に読む 1 枚を決めやすい。
+            </p>
+          </Link>
+          <Link className="tool-card" to="/cases">
+            <h3>実務での使いどころ</h3>
+            <p>
+              パターンが現場でどう使われるかを、制約・代替案・動くコードとあわせて並べる。
+            </p>
           </Link>
           <Link className="tool-card" to="/verification">
             <h3>何を確かめたか</h3>
-            <p>図とコードと期待値の照合方法を、図版ごとの状態つきで公開している。</p>
+            <p>
+              図とコードと期待値の照合方法を、図版ごとの状態つきで公開している。
+            </p>
           </Link>
         </div>
       </section>
@@ -152,13 +166,20 @@ export function HomePage() {
         <div className="section__head">
           <h2 className="section__title">最初の数枚</h2>
           <Link className="section__link" to="/lessons">
-            すべて見る <ArrowRight size={12} style={{ verticalAlign: '-1px' }} />
+            すべて見る{" "}
+            <ArrowRight size={12} style={{ verticalAlign: "-1px" }} />
           </Link>
         </div>
         <div className="lesson-list">
-          {(FEATURED.length > 0 ? FEATURED : LESSONS.slice(0, 4)).map((lesson) => (
-            <LessonRow key={lesson.id} lesson={lesson} done={seen.includes(lesson.id)} />
-          ))}
+          {(FEATURED.length > 0 ? FEATURED : LESSONS.slice(0, 4)).map(
+            (lesson) => (
+              <LessonRow
+                key={lesson.id}
+                lesson={lesson}
+                done={seen.includes(lesson.id)}
+              />
+            ),
+          )}
         </div>
       </section>
 
@@ -169,20 +190,24 @@ export function HomePage() {
         <div className="why">
           <p>
             「この問題は二分探索」と覚えても、制約が少し変わると手が止まる。必要なのは解法の名前ではなく、
-            <strong>どの状態を保ちながら、どこを捨てるか</strong>という判断の連鎖だ。図はその連鎖を、
+            <strong>どの状態を保ちながら、どこを捨てるか</strong>
+            という判断の連鎖だ。図はその連鎖を、
             一度に全部ではなく一手ずつ見せる。
           </p>
           <ul>
             <li>
-              <strong>境界が体に入る。</strong> lo と hi がどこを指すか、閉区間か半開区間かを見間違えると、
+              <strong>境界が体に入る。</strong> lo と hi
+              がどこを指すか、閉区間か半開区間かを見間違えると、
               オフバイワンは必ず起きる。図はその 1 を目で数えさせる。
             </li>
             <li>
-              <strong>計算量の理由が言える。</strong> 各ステップで候補がどう減るかを見れば、
-              O(log n) が「半分ずつ捨てている」ことの言い換えだと分かる。
+              <strong>計算量の理由が言える。</strong>{" "}
+              各ステップで候補がどう減るかを見れば、 O(log n)
+              が「半分ずつ捨てている」ことの言い換えだと分かる。
             </li>
             <li>
-              <strong>反例に強くなる。</strong> 空配列・重複・負数・単一要素を、動かしながら試せる。
+              <strong>反例に強くなる。</strong>{" "}
+              空配列・重複・負数・単一要素を、動かしながら試せる。
               適用条件を暗記するのではなく、破れる瞬間を見る。
             </li>
           </ul>
@@ -191,4 +216,3 @@ export function HomePage() {
     </div>
   );
 }
-
