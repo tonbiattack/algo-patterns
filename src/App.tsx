@@ -119,6 +119,10 @@ const ComparisonPage = page(() =>
     default: module.ComparisonPage,
   })),
 );
+const ExportPage = page(() =>
+  import("./pages/ExportPage").then((module) => ({ default: module.ExportPage })),
+);
+
 const CasesPage = page(() =>
   import("./pages/CasesPage").then((module) => ({
     default: module.CasesPage,
@@ -158,6 +162,7 @@ export function App() {
         <Route path="diagnose" element={<DiagnosePage />} />
         <Route path="map" element={<MapPage />} />
         <Route path="cases" element={<CasesPage />} />
+        <Route path="export" element={<ExportPage />} />
         <Route path="compare" element={<CompareIndexPage />} />
         <Route path="compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<NotFoundPage />} />
@@ -165,4 +170,5 @@ export function App() {
     </Routes>
   );
 }
+
 

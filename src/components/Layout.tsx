@@ -110,6 +110,7 @@ export function Layout() {
             <NavLink to="/compare">比較</NavLink>
             <NavLink to="/cases">事例</NavLink>
             <NavLink to="/verification">検証</NavLink>
+            <NavLink to="/export">書き出し</NavLink>
           </div>
         </div>
       </footer>
@@ -117,4 +118,5 @@ export function Layout() {
     </>
   );
 }
+
 

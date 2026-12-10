@@ -43,6 +43,7 @@
 - **解く前に使う道具** — 条件から解法を絞る「診断」、同じ問題を 2 通りで並べて再生する「比較」、O 記法の増え方を曲線で見る「計算量」、教材どうしの関係をたどる「つながり」。
 - **読みやすさ** — レスポンシブ、ダークモード、キーボード操作、`prefers-reduced-motion` 対応。色だけで状態を区別しません。
 - **オフライン学習（PWA）** — 一度開いた図版とクイズは、通信が切れても読めます。ホーム画面に追加でき、更新は画面の通知から選んで反映します。
+- **機械可読な教材データ** — 全教材を JSON / Markdown で公開（スキーマ版 1.0）。AI・外部ツールから取り込めます。学習者のデータは含みません。
 
 ## スクリーンショット
 
@@ -261,6 +262,8 @@ npx vite preview --base /algo-patterns/
 | `npm run test` | Vitest でテストを実行する |
 | `npm run check` | lint・型・テストをまとめて実行する |
 | `npm run build` | 型検査のあと、GitHub Pages 用の `dist/` を作る |
+| `npm run export` | 全教材を `dist/export/` へ JSON / Markdown で書き出す |
+| `npm run export:check` | 書き出しが最新か・スキーマ・リンク切れを検査（CI） |
 | `npm run preview` | ビルド結果をローカルで確認する |
 | `npm run stats` | 図版数・ケース数・実行照合の範囲を数え直し、README と `src/data/verification.ts` を更新する |
 | `npm run stats:check` | 上記の生成物が実データと一致するか検査する（CI） |
@@ -384,6 +387,7 @@ Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIB
 [MIT](LICENSE) © 2026 tonbiattack
 
 教材の問題文・図・コードはこのリポジトリで自作したものです。第三者の文章やコードは転載していません。
+
 
 
 

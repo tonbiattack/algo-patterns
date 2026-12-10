@@ -36,6 +36,8 @@ jobs:
       - run: npm run build
       - name: 教材ごとの静的 HTML・OGP・sitemap を確認
         run: npm run seo:check
+      - name: 教材データの書き出しが最新か確認
+        run: npm run export:check
 
       - name: TS / Python / Go のコードを実行して照合
         run: npm run test:exec
@@ -89,3 +91,4 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+

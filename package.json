@@ -27,7 +27,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite-node scripts/seo.mts && vite-node scripts/pwa.mts",
+    "build": "tsc --noEmit && vite build && vite-node scripts/seo.mts && vite-node scripts/pwa.mts && vite-node scripts/export.mts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -41,7 +41,9 @@
     "seo:check": "vite-node scripts/seo-check.mts",
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
-    "test:exec": "node scripts/verify-exec.mjs"
+    "test:exec": "node scripts/verify-exec.mjs",
+    "export": "vite-node scripts/export.mts",
+    "export:check": "vite-node scripts/export.mts --check"
   },
   "dependencies": {
     "react": "^19.2.0",
