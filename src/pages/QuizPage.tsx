@@ -1,20 +1,25 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { QUIZ } from '../data/quiz';
-import { getLesson } from '../lessons';
-import { useProgress } from '../hooks/useProgress';
-import { ArrowRight, ChevronLeft } from '../components/icons';
-import { RichText } from '../components/RichText';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { QUIZ } from "../data/quiz";
+import { getLesson } from "../lessons";
+import { useProgress } from "../hooks/useProgress";
+import { ArrowRight, ChevronLeft } from "../components/icons";
+import { RichText } from "../components/RichText";
 
-const KEYS = ['A', 'B', 'C', 'D'];
+const KEYS = ["A", "B", "C", "D"];
 
 function scoreOf(answers: (number | null)[]) {
-  return QUIZ.reduce((total, quiz, i) => total + (answers[i] === quiz.answer ? 1 : 0), 0);
+  return QUIZ.reduce(
+    (total, quiz, i) => total + (answers[i] === quiz.answer ? 1 : 0),
+    0,
+  );
 }
 
 export function QuizPage() {
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => QUIZ.map(() => null));
+  const [answers, setAnswers] = useState<(number | null)[]>(() =>
+    QUIZ.map(() => null),
+  );
   const [finished, setFinished] = useState(false);
   const { recordQuiz } = useProgress();
 
@@ -25,7 +30,9 @@ export function QuizPage() {
 
   const choose = (choice: number) => {
     if (answered) return;
-    setAnswers((current) => current.map((value, i) => (i === index ? choice : value)));
+    setAnswers((current) =>
+      current.map((value, i) => (i === index ? choice : value)),
+    );
   };
 
   const advance = () => {
@@ -33,7 +40,7 @@ export function QuizPage() {
       setIndex(index + 1);
       return;
     }
-    recordQuiz('pattern-selection', scoreOf(answers), QUIZ.length);
+    recordQuiz("pattern-selection", scoreOf(answers), QUIZ.length);
     setFinished(true);
   };
 
@@ -42,7 +49,7 @@ export function QuizPage() {
       setIndex(index + 1);
       return;
     }
-    recordQuiz('pattern-selection', scoreOf(answers), QUIZ.length);
+    recordQuiz("pattern-selection", scoreOf(answers), QUIZ.length);
     setFinished(true);
   };
 
@@ -66,8 +73,8 @@ export function QuizPage() {
             </p>
             <p className="quiz-context">
               {score === QUIZ.length
-                ? '全問正解。次は、それぞれの型が「どんな制約で破れるか」を図版で確かめると、判断が安定する。'
-                : '間違えた問題は、正解の理由だけでなく「なぜ他の型ではだめか」まで説明できると、初見の問題でも選べるようになる。'}
+                ? "全問正解。次は、それぞれの型が「どんな制約で破れるか」を図版で確かめると、判断が安定する。"
+                : "間違えた問題は、正解の理由だけでなく「なぜ他の型ではだめか」まで説明できると、初見の問題でも選べるようになる。"}
             </p>
             <ul className="quiz-review">
               {QUIZ.map((quiz, i) => {
@@ -76,15 +83,15 @@ export function QuizPage() {
                 return (
                   <li key={quiz.id}>
                     <span className="quiz-review__mark" data-ok={ok}>
-                      {ok ? '○' : '×'}
+                      {ok ? "○" : "×"}
                     </span>
                     <span>
                       {lesson ? (
                         <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
                       ) : (
-                        quiz.prompt.slice(0, 40) + '…'
+                        quiz.prompt.slice(0, 40) + "…"
                       )}
-                      {' — '}
+                      {" — "}
                       正解は「{quiz.options[quiz.answer]}」
                     </span>
                   </li>
@@ -110,11 +117,15 @@ export function QuizPage() {
               <Link className="btn btn--ghost" to="/quiz/fill">
                 コードの要所を埋める <ArrowRight size={14} />
               </Link>
+              <Link className="btn btn--ghost" to="/quiz/counterexample">
+                前提が崩れる入力を探す <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
-          <nav className="breadcrumbs" style={{ marginTop: '2rem' }}>
+          <nav className="breadcrumbs" style={{ marginTop: "2rem" }}>
             <Link to="/lessons">
-              <ChevronLeft size={13} style={{ verticalAlign: '-2px' }} /> 図鑑の一覧へ
+              <ChevronLeft size={13} style={{ verticalAlign: "-2px" }} />{" "}
+              図鑑の一覧へ
             </Link>
           </nav>
         </div>
@@ -130,14 +141,20 @@ export function QuizPage() {
         <header className="page-head">
           <h1>どの型を持ち出すか</h1>
           <p className="page-head__lead">
-            問題文の特徴から、使う型を選ぶ。正解は 1 つとは限らない。選んだあとに、別解が成立する条件まで読んでほしい。
+            問題文の特徴から、使う型を選ぶ。正解は 1
+            つとは限らない。選んだあとに、別解が成立する条件まで読んでほしい。
           </p>
           <div className="quiz-progress">
             <span>
-              {String(index + 1).padStart(2, '0')} / {String(QUIZ.length).padStart(2, '0')}
+              {String(index + 1).padStart(2, "0")} /{" "}
+              {String(QUIZ.length).padStart(2, "0")}
             </span>
             <span className="quiz-bar" aria-hidden="true">
-              <span style={{ width: `${((index + (answered ? 1 : 0)) / QUIZ.length) * 100}%` }} />
+              <span
+                style={{
+                  width: `${((index + (answered ? 1 : 0)) / QUIZ.length) * 100}%`,
+                }}
+              />
             </span>
           </div>
         </header>
@@ -145,10 +162,10 @@ export function QuizPage() {
         <div className="quiz-card">
           <h2 className="quiz-prompt">{item.prompt}</h2>
           <div className="quiz-context">
-            手がかり:{' '}
+            手がかり:{" "}
             {item.clues.map((clue, i) => (
               <span key={clue}>
-                {i > 0 ? ' / ' : ''}
+                {i > 0 ? " / " : ""}
                 <span className="mono">{clue}</span>
               </span>
             ))}
@@ -156,11 +173,11 @@ export function QuizPage() {
 
           <ul className="quiz-options">
             {item.options.map((option, i) => {
-              let state: 'correct' | 'wrong' | 'muted' | undefined;
+              let state: "correct" | "wrong" | "muted" | undefined;
               if (answered) {
-                if (i === item.answer) state = 'correct';
-                else if (i === picked) state = 'wrong';
-                else state = 'muted';
+                if (i === item.answer) state = "correct";
+                else if (i === picked) state = "wrong";
+                else state = "muted";
               }
               return (
                 <li key={option}>
@@ -183,14 +200,15 @@ export function QuizPage() {
           {answered ? (
             <div className="quiz-feedback" data-correct={correct}>
               <span className="quiz-feedback__verdict">
-                {correct ? '正解' : '不正解'} — 正解は {KEYS[item.answer]}
+                {correct ? "正解" : "不正解"} — 正解は {KEYS[item.answer]}
               </span>
               <p>
                 <RichText text={item.explanation} />
               </p>
               {item.alternative ? (
                 <p>
-                  <strong>別解の条件:</strong> <RichText text={item.alternative} />
+                  <strong>別解の条件:</strong>{" "}
+                  <RichText text={item.alternative} />
                 </p>
               ) : null}
               {lesson ? (
@@ -204,7 +222,8 @@ export function QuizPage() {
           <div className="quiz-actions">
             {answered ? (
               <button type="button" className="btn" onClick={advance}>
-                {index < QUIZ.length - 1 ? '次の問題' : '結果を見る'} <ArrowRight size={14} />
+                {index < QUIZ.length - 1 ? "次の問題" : "結果を見る"}{" "}
+                <ArrowRight size={14} />
               </button>
             ) : (
               <button type="button" className="btn btn--ghost" onClick={skip}>
@@ -214,15 +233,13 @@ export function QuizPage() {
           </div>
         </div>
 
-        <nav className="breadcrumbs" style={{ marginTop: '2rem' }}>
+        <nav className="breadcrumbs" style={{ marginTop: "2rem" }}>
           <Link to="/lessons">
-            <ChevronLeft size={13} style={{ verticalAlign: '-2px' }} /> 図鑑の一覧へ
+            <ChevronLeft size={13} style={{ verticalAlign: "-2px" }} />{" "}
+            図鑑の一覧へ
           </Link>
         </nav>
       </div>
     </div>
   );
 }
-
-
-

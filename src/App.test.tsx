@@ -1,22 +1,23 @@
-import { fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
-import { App } from './App';
-import { STATS } from './data/stats';
-import { HomePage } from './pages/HomePage';
-import { LessonPage } from './pages/LessonPage';
-import { LessonsPage } from './pages/LessonsPage';
-import { QuizPage } from './pages/QuizPage';
-import { RandomQuizPage } from './pages/RandomQuizPage';
-import { ComplexityQuizPage } from './pages/ComplexityQuizPage';
-import { StepQuizPage } from './pages/StepQuizPage';
-import { FillQuizPage } from './pages/FillQuizPage';
-import { RoadmapPage } from './pages/RoadmapPage';
-import { VerificationPage } from './pages/VerificationPage';
-import { ComplexityPage } from './pages/ComplexityPage';
-import { DiagnosePage } from './pages/DiagnosePage';
-import { MapPage } from './pages/MapPage';
-import { CompareIndexPage, ComparisonPage } from './pages/ComparisonPage';
+import { fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+import { App } from "./App";
+import { STATS } from "./data/stats";
+import { HomePage } from "./pages/HomePage";
+import { LessonPage } from "./pages/LessonPage";
+import { LessonsPage } from "./pages/LessonsPage";
+import { QuizPage } from "./pages/QuizPage";
+import { RandomQuizPage } from "./pages/RandomQuizPage";
+import { ComplexityQuizPage } from "./pages/ComplexityQuizPage";
+import { StepQuizPage } from "./pages/StepQuizPage";
+import { FillQuizPage } from "./pages/FillQuizPage";
+import { CounterexamplePage } from "./pages/CounterexamplePage";
+import { RoadmapPage } from "./pages/RoadmapPage";
+import { VerificationPage } from "./pages/VerificationPage";
+import { ComplexityPage } from "./pages/ComplexityPage";
+import { DiagnosePage } from "./pages/DiagnosePage";
+import { MapPage } from "./pages/MapPage";
+import { CompareIndexPage, ComparisonPage } from "./pages/ComparisonPage";
 
 function renderAt(path: string) {
   return render(
@@ -29,6 +30,8 @@ function renderAt(path: string) {
         <Route path="/quiz/complexity" element={<ComplexityQuizPage />} />
         <Route path="/quiz/steps" element={<StepQuizPage />} />
         <Route path="/quiz/fill" element={<FillQuizPage />} />
+        `n{" "}
+        <Route path="/quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -42,164 +45,245 @@ function renderAt(path: string) {
   );
 }
 
-describe('画面の組み立て', () => {
-  it('ホームに図版への導線が出る', () => {
-    renderAt('/');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('解き方を');
-    expect(screen.getAllByRole('link', { name: /この図版を開く/ }).length).toBeGreaterThan(0);
-    expect(screen.getByRole('heading', { name: /最初の数枚/ })).toBeInTheDocument();
+describe("画面の組み立て", () => {
+  it("ホームに図版への導線が出る", () => {
+    renderAt("/");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "解き方を",
+    );
+    expect(
+      screen.getAllByRole("link", { name: /この図版を開く/ }).length,
+    ).toBeGreaterThan(0);
+    expect(
+      screen.getByRole("heading", { name: /最初の数枚/ }),
+    ).toBeInTheDocument();
   });
 
-  it('図鑑を検索で絞り込める', () => {
-    renderAt('/lessons');
-    const search = screen.getByRole('searchbox');
-    fireEvent.change(search, { target: { value: 'トポロジカル' } });
+  it("図鑑を検索で絞り込める", () => {
+    renderAt("/lessons");
+    const search = screen.getByRole("searchbox");
+    fireEvent.change(search, { target: { value: "トポロジカル" } });
     expect(screen.getByText(/^[1-9]\d* \/ \d+$/)).toBeInTheDocument();
-    fireEvent.change(search, { target: { value: '存在しない教材' } });
+    fireEvent.change(search, { target: { value: "存在しない教材" } });
     expect(screen.getByText(/条件に合う図版がありません/)).toBeInTheDocument();
   });
 
-  it('教材ページで入力とコードと本文が出る', () => {
-    renderAt('/lessons/two-sum');
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('2 数の和');
-    expect(screen.getByRole('textbox', { name: /入力/ })).toHaveValue('2, 7, 11, 15 | 9');
-    expect(screen.getByRole('tab', { name: 'Python' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /問題/ })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: /境界値テスト/ })).toBeInTheDocument();
+  it("教材ページで入力とコードと本文が出る", () => {
+    renderAt("/lessons/two-sum");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "2 数の和",
+    );
+    expect(screen.getByRole("textbox", { name: /入力/ })).toHaveValue(
+      "2, 7, 11, 15 | 9",
+    );
+    expect(screen.getByRole("tab", { name: "Python" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /問題/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /境界値テスト/ }),
+    ).toBeInTheDocument();
   });
 
-  it('クイズは選択すると判定と次へが出る', () => {
-    renderAt('/quiz');
+  it("クイズは選択すると判定と次へが出る", () => {
+    renderAt("/quiz");
     const options = screen
-      .getAllByRole('button')
-      .filter((button) => button.className.includes('quiz-option'));
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
     expect(options.length).toBeGreaterThan(1);
     fireEvent.click(options[0]);
-    expect(screen.getByRole('button', { name: /次の問題/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /次の問題/ }),
+    ).toBeInTheDocument();
   });
 
-  it('ランダム出題は seed で同じ問題を出し、判定と次の問題へ進める', () => {
-    renderAt('/quiz/random?seed=42');
-    const prompt = screen.getByRole('heading', { level: 2 }).textContent;
+  it("ランダム出題は seed で同じ問題を出し、判定と次の問題へ進める", () => {
+    renderAt("/quiz/random?seed=42");
+    const prompt = screen.getByRole("heading", { level: 2 }).textContent;
     const options = screen
-      .getAllByRole('button')
-      .filter((button) => button.className.includes('quiz-option'));
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
     expect(options.length).toBeGreaterThan(1);
     fireEvent.click(options[0]);
-    expect(screen.getByRole('button', { name: /次の問題|結果を見る/ })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /次の問題|結果を見る/ }));
-    const nextPrompt = screen.getByRole('heading', { level: 2 }).textContent;
+    expect(
+      screen.getByRole("button", { name: /次の問題|結果を見る/ }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole("button", { name: /次の問題|結果を見る/ }),
+    );
+    const nextPrompt = screen.getByRole("heading", { level: 2 }).textContent;
     expect(nextPrompt).not.toBe(prompt);
   });
 
-  it('計算量クイズはコードと選択肢を出し、判定後に操作回数の例を出す', () => {
-    renderAt('/quiz/complexity');
-    expect(screen.getByRole('heading', { name: 'コードから計算量を読む' })).toBeInTheDocument();
+  it("計算量クイズはコードと選択肢を出し、判定後に操作回数の例を出す", () => {
+    renderAt("/quiz/complexity");
+    expect(
+      screen.getByRole("heading", { name: "コードから計算量を読む" }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/前提:/)).toBeInTheDocument();
     const options = screen
-      .getAllByRole('button')
-      .filter((button) => button.className.includes('quiz-option'));
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
     expect(options.length).toBe(4);
     fireEvent.click(options[0]);
     expect(screen.getByText(/操作回数の例/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /次の問題/ })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /次の問題/ }),
+    ).toBeInTheDocument();
   });
 
-  it('ランダム出題は seed 未指定なら条件選択を出す', () => {
-    renderAt('/quiz/random');
-    expect(screen.getByRole('heading', { name: '条件から解き方を選ぶ' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /出題する/ })).toBeInTheDocument();
+  it("ランダム出題は seed 未指定なら条件選択を出す", () => {
+    renderAt("/quiz/random");
+    expect(
+      screen.getByRole("heading", { name: "条件から解き方を選ぶ" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /出題する/ }),
+    ).toBeInTheDocument();
   });
 
-  it('ロードマップは 6 段階を出す', () => {
-    renderAt('/roadmap');
-    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
+  it("ロードマップは 6 段階を出す", () => {
+    renderAt("/roadmap");
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(6);
     expect(screen.getAllByText(/読了/).length).toBeGreaterThan(0);
   });
 
-  it('検証ページは検証方法と図版ごとの状態を出す', () => {
-    renderAt('/verification');
-    expect(screen.getByRole('heading', { name: '検証について' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: '4 つのゲート' })).toBeInTheDocument();
-    expect(screen.getAllByText('実行照合済み').length).toBeGreaterThan(0);
+  it("検証ページは検証方法と図版ごとの状態を出す", () => {
+    renderAt("/verification");
+    expect(
+      screen.getByRole("heading", { name: "検証について" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "4 つのゲート" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByText("実行照合済み").length).toBeGreaterThan(0);
     if (STATS.execExcludedCount > 0) {
       // 対象外が残っているときは、理由つきの一覧を出す
-      expect(screen.getAllByText('境界値のみ').length).toBeGreaterThan(0);
+      expect(screen.getAllByText("境界値のみ").length).toBeGreaterThan(0);
       expect(
-        screen.getByText(new RegExp(`実行照合の対象外になっている ${STATS.execExcludedCount} 図版`)),
+        screen.getByText(
+          new RegExp(
+            `実行照合の対象外になっている ${STATS.execExcludedCount} 図版`,
+          ),
+        ),
       ).toBeInTheDocument();
     } else {
       // 全図版が実行照合の対象なら、空の対象外セクションは出さない
-      expect(screen.queryByText(/実行照合の対象外になっている/)).not.toBeInTheDocument();
+      expect(
+        screen.queryByText(/実行照合の対象外になっている/),
+      ).not.toBeInTheDocument();
     }
   });
 
-  it('計算量ページはスライダーと表を出す', () => {
-    renderAt('/complexity');
-    expect(screen.getByRole('heading', { name: '計算量を見比べる' })).toBeInTheDocument();
-    expect(screen.getByRole('slider', { name: /入力サイズ/ })).toBeInTheDocument();
+  it("計算量ページはスライダーと表を出す", () => {
+    renderAt("/complexity");
+    expect(
+      screen.getByRole("heading", { name: "計算量を見比べる" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("slider", { name: /入力サイズ/ }),
+    ).toBeInTheDocument();
     expect(screen.getAllByText(/O\(n log n\)/).length).toBeGreaterThan(0);
   });
 
-  it('診断ページは条件を選ぶと候補を出す', () => {
-    renderAt('/diagnose');
-    expect(screen.getByRole('heading', { name: '解法を絞り込む' })).toBeInTheDocument();
-    fireEvent.change(screen.getByRole('combobox', { name: '扱うデータの形' }), { target: { value: 'array' } });
+  it("診断ページは条件を選ぶと候補を出す", () => {
+    renderAt("/diagnose");
+    expect(
+      screen.getByRole("heading", { name: "解法を絞り込む" }),
+    ).toBeInTheDocument();
+    fireEvent.change(screen.getByRole("combobox", { name: "扱うデータの形" }), {
+      target: { value: "array" },
+    });
     expect(screen.getByText(/ハッシュマップで補数/)).toBeInTheDocument();
   });
 
-  it('/compare は比較一覧を表示する', { timeout: 20000 }, async () => {
-    renderAt('/compare');
-    expect(await screen.findByRole('heading', { level: 1, name: '解き方を並べる' }, { timeout: 5000 })).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: /vs/ }).length).toBeGreaterThanOrEqual(5);
+  it("/compare は比較一覧を表示する", { timeout: 20000 }, async () => {
+    renderAt("/compare");
+    expect(
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "解き方を並べる" },
+        { timeout: 5000 },
+      ),
+    ).toBeTruthy();
+    expect(
+      screen.getAllByRole("link", { name: /vs/ }).length,
+    ).toBeGreaterThanOrEqual(5);
   });
 
-  it('/compare/:id は 2 つの再生を並べる', { timeout: 20000 }, async () => {
-    renderAt('/compare/two-pointers-vs-hash');
-    expect(await screen.findByRole('heading', { name: '同じ入力で並べる' }, { timeout: 5000 })).toBeTruthy();
-    expect(screen.getByRole('button', { name: '両方を再生する' })).toBeTruthy();
-    expect(screen.getAllByRole('button', { name: /の 1 つ次のステップ/ })).toHaveLength(2);
+  it("/compare/:id は 2 つの再生を並べる", { timeout: 20000 }, async () => {
+    renderAt("/compare/two-pointers-vs-hash");
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "同じ入力で並べる" },
+        { timeout: 5000 },
+      ),
+    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "両方を再生する" })).toBeTruthy();
+    expect(
+      screen.getAllByRole("button", { name: /の 1 つ次のステップ/ }),
+    ).toHaveLength(2);
   });
 
-  it('つながりページは点を選ぶと関係を出す', () => {
-    renderAt('/map');
-    expect(screen.getByRole('heading', { name: '教材のつながり' })).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('button', { name: /001 2 数の和/ })[0]);
-    expect(screen.getByRole('heading', { name: '選んだ教材の関係' })).toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: /3Sum/ }).length).toBeGreaterThan(0);
+  it("つながりページは点を選ぶと関係を出す", () => {
+    renderAt("/map");
+    expect(
+      screen.getByRole("heading", { name: "教材のつながり" }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("button", { name: /001 2 数の和/ })[0]);
+    expect(
+      screen.getByRole("heading", { name: "選んだ教材の関係" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("link", { name: /3Sum/ }).length,
+    ).toBeGreaterThan(0);
   });
 
-  it('App は共通レイアウト付きで描画される', () => {
+  it("App は共通レイアウト付きで描画される", () => {
     render(
-      <MemoryRouter initialEntries={['/']}>
+      <MemoryRouter initialEntries={["/"]}>
         <App />
       </MemoryRouter>,
     );
-    expect(screen.getByRole('link', { name: 'アルゴリズム図鑑 ホーム' })).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "アルゴリズム図鑑 ホーム" }),
+    ).toBeInTheDocument();
   });
 
-  it('ステップ予測クイズはコードと4択を出し、判定後に正解行を示す', () => {
-    renderAt('/quiz/steps?seed=42');
-    expect(screen.getByRole('heading', { name: '次の一手を読む' })).toBeInTheDocument();
+  it("ステップ予測クイズはコードと4択を出し、判定後に正解行を示す", () => {
+    renderAt("/quiz/steps?seed=42");
+    expect(
+      screen.getByRole("heading", { name: "次の一手を読む" }),
+    ).toBeInTheDocument();
     const options = screen
-      .getAllByRole('button')
-      .filter((button) => button.className.includes('quiz-option'));
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
     expect(options.length).toBe(4);
     fireEvent.click(options[0]);
     expect(screen.getByText(/答えは/)).toBeInTheDocument();
     expect(screen.getByText(/このステップから教材で見る/)).toBeInTheDocument();
   });
 
-  it('穴埋めクイズは空欄入りのコードと4択を出し、正解を示す', () => {
-    renderAt('/quiz/fill?seed=5');
-    expect(screen.getByRole('heading', { name: 'コードの要所を埋める' })).toBeInTheDocument();
+  it("反例探索は前提を破る入力で差を示す", async () => {
+    renderAt("/quiz/counterexample");
+    expect(
+      await screen.findByRole("heading", { name: /前提が崩れる入力を探す/ }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "例: 1,3,4|6" }));
+    fireEvent.click(screen.getByRole("button", { name: "実行して比べる" }));
+    expect(await screen.findByText("前提が崩れました")).toBeInTheDocument();
+    expect(screen.getByText("破れる不変条件")).toBeInTheDocument();
+  });
+  it("穴埋めクイズは空欄入りのコードと4択を出し、正解を示す", () => {
+    renderAt("/quiz/fill?seed=5");
+    expect(
+      screen.getByRole("heading", { name: "コードの要所を埋める" }),
+    ).toBeInTheDocument();
     expect(screen.getByText(/▁▁▁/)).toBeInTheDocument();
     const options = screen
-      .getAllByRole('button')
-      .filter((button) => button.className.includes('quiz-option'));
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
     expect(options.length).toBe(4);
     fireEvent.click(options[0]);
     expect(screen.getByText(/正解は/)).toBeInTheDocument();
   });
 });
-

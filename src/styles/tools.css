@@ -23,7 +23,7 @@
   border-left: 1px solid var(--line);
 }
 
-.segmented__btn[aria-pressed='true'] {
+.segmented__btn[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper);
 }
@@ -81,7 +81,7 @@
   color: var(--ink-2);
 }
 
-.chart-slider input[type='range'] {
+.chart-slider input[type="range"] {
   flex: 1;
   min-width: 180px;
   max-width: 420px;
@@ -455,7 +455,7 @@
   cursor: pointer;
 }
 
-.map-mobile-item[aria-pressed='true'] {
+.map-mobile-item[aria-pressed="true"] {
   color: var(--accent);
 }
 
@@ -550,7 +550,7 @@
   margin-bottom: 0.4rem;
 }
 
-.compare-presets .btn[aria-pressed='true'] {
+.compare-presets .btn[aria-pressed="true"] {
   border-color: var(--accent);
   color: var(--accent);
 }
@@ -738,4 +738,77 @@
 
 .compare-lesson-link {
   margin-right: 0.6rem;
+}
+
+/* ---- 反例探索 ---- */
+.page-lead {
+  max-width: 68ch;
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  line-height: 1.8;
+}
+
+.counterexample-input {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  resize: vertical;
+}
+
+.counterexample-input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.compare-pair,
+.compare-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.compare-pair p,
+.compare-results p {
+  margin: 2px 0 0;
+}
+
+.compare-results {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+.quiz-result__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.quiz-result__links .btn {
+  font-size: 13px;
+  padding: 6px 10px;
+}
+
+.quiz-result__links .btn[data-state="done"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.quiz-result__links .btn[aria-current="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }

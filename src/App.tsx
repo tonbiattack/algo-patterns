@@ -1,10 +1,10 @@
-import { lazy } from 'react';
-import type { ComponentType } from 'react';
-import { Route, Routes } from 'react-router-dom';
-import { Layout } from './components/Layout';
-import { HomePage } from './pages/HomePage';
+import { lazy } from "react";
+import type { ComponentType } from "react";
+import { Route, Routes } from "react-router-dom";
+import { Layout } from "./components/Layout";
+import { HomePage } from "./pages/HomePage";
 
-const RELOAD_KEY = 'algo-patterns:chunk-reload';
+const RELOAD_KEY = "algo-patterns:chunk-reload";
 
 /**
  * 分割読み込みの失敗を拾う。デプロイ直後は古い index.html がブラウザに残り、
@@ -14,7 +14,7 @@ const RELOAD_KEY = 'algo-patterns:chunk-reload';
 function page<T extends ComponentType>(factory: () => Promise<{ default: T }>) {
   return lazy(() =>
     factory().catch((error: unknown) => {
-      const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? '0');
+      const last = Number(sessionStorage.getItem(RELOAD_KEY) ?? "0");
       if (Number.isNaN(last) || Date.now() - last > 15_000) {
         sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
         window.location.reload();
@@ -25,52 +25,86 @@ function page<T extends ComponentType>(factory: () => Promise<{ default: T }>) {
 }
 
 const LessonsPage = page(() =>
-  import('./pages/LessonsPage').then((module) => ({ default: module.LessonsPage })),
+  import("./pages/LessonsPage").then((module) => ({
+    default: module.LessonsPage,
+  })),
 );
 const LessonPage = page(() =>
-  import('./pages/LessonPage').then((module) => ({ default: module.LessonPage })),
+  import("./pages/LessonPage").then((module) => ({
+    default: module.LessonPage,
+  })),
 );
 const QuizPage = page(() =>
-  import('./pages/QuizPage').then((module) => ({ default: module.QuizPage })),
+  import("./pages/QuizPage").then((module) => ({ default: module.QuizPage })),
 );
 const ComplexityQuizPage = page(() =>
-  import('./pages/ComplexityQuizPage').then((module) => ({ default: module.ComplexityQuizPage })),
+  import("./pages/ComplexityQuizPage").then((module) => ({
+    default: module.ComplexityQuizPage,
+  })),
 );
 const StepQuizPage = page(() =>
-  import('./pages/StepQuizPage').then((module) => ({ default: module.StepQuizPage })),
+  import("./pages/StepQuizPage").then((module) => ({
+    default: module.StepQuizPage,
+  })),
 );
 const FillQuizPage = page(() =>
-  import('./pages/FillQuizPage').then((module) => ({ default: module.FillQuizPage })),
+  import("./pages/FillQuizPage").then((module) => ({
+    default: module.FillQuizPage,
+  })),
 );
 const RandomQuizPage = page(() =>
-  import('./pages/RandomQuizPage').then((module) => ({ default: module.RandomQuizPage })),
+  import("./pages/RandomQuizPage").then((module) => ({
+    default: module.RandomQuizPage,
+  })),
+);
+
+const CounterexamplePage = page(() =>
+  import("./pages/CounterexamplePage").then((module) => ({
+    default: module.CounterexamplePage,
+  })),
 );
 const NeetcodePage = page(() =>
-  import('./pages/NeetcodePage').then((module) => ({ default: module.NeetcodePage })),
+  import("./pages/NeetcodePage").then((module) => ({
+    default: module.NeetcodePage,
+  })),
 );
 const RoadmapPage = page(() =>
-  import('./pages/RoadmapPage').then((module) => ({ default: module.RoadmapPage })),
+  import("./pages/RoadmapPage").then((module) => ({
+    default: module.RoadmapPage,
+  })),
 );
 const VerificationPage = page(() =>
-  import('./pages/VerificationPage').then((module) => ({ default: module.VerificationPage })),
+  import("./pages/VerificationPage").then((module) => ({
+    default: module.VerificationPage,
+  })),
 );
 const ComplexityPage = page(() =>
-  import('./pages/ComplexityPage').then((module) => ({ default: module.ComplexityPage })),
+  import("./pages/ComplexityPage").then((module) => ({
+    default: module.ComplexityPage,
+  })),
 );
 const DiagnosePage = page(() =>
-  import('./pages/DiagnosePage').then((module) => ({ default: module.DiagnosePage })),
+  import("./pages/DiagnosePage").then((module) => ({
+    default: module.DiagnosePage,
+  })),
 );
 const MapPage = page(() =>
-  import('./pages/MapPage').then((module) => ({ default: module.MapPage })),
+  import("./pages/MapPage").then((module) => ({ default: module.MapPage })),
 );
 const CompareIndexPage = page(() =>
-  import('./pages/ComparisonPage').then((module) => ({ default: module.CompareIndexPage })),
+  import("./pages/ComparisonPage").then((module) => ({
+    default: module.CompareIndexPage,
+  })),
 );
 const ComparisonPage = page(() =>
-  import('./pages/ComparisonPage').then((module) => ({ default: module.ComparisonPage })),
+  import("./pages/ComparisonPage").then((module) => ({
+    default: module.ComparisonPage,
+  })),
 );
 const NotFoundPage = page(() =>
-  import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
+  import("./pages/NotFoundPage").then((module) => ({
+    default: module.NotFoundPage,
+  })),
 );
 
 /**
@@ -89,6 +123,7 @@ export function App() {
         <Route path="quiz/steps" element={<StepQuizPage />} />
         <Route path="quiz/fill" element={<FillQuizPage />} />
         <Route path="quiz/random" element={<RandomQuizPage />} />
+        <Route path="quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
         <Route path="verification" element={<VerificationPage />} />
@@ -102,8 +137,3 @@ export function App() {
     </Routes>
   );
 }
-
-
-
-
-
