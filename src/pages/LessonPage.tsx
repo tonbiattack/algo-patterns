@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { CATEGORY_MAP, type Lesson } from '../engine/lesson';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { CATEGORY_MAP, type Lang, type Lesson } from '../engine/lesson';
 import type { Frame, Trace } from '../engine/types';
 import { usePlayer } from '../hooks/usePlayer';
 import { useProgress } from '../hooks/useProgress';
@@ -14,6 +14,7 @@ import { Stage } from '../components/viz/Stage';
 import { VerificationBadge } from '../components/VerificationBadge';
 import { ChevronLeft, ChevronRight } from '../components/icons';
 import { NC_BY_LESSON, NC_PROBLEMS } from '../data/neetcode';
+import { buildShareUrl, encodeInput, parseShare, shareContents, SHARE_MAX_INPUT } from '../lib/share';
 
 const FALLBACK_FRAME: Frame = {
   caption: '入力を読み取れませんでした。入力欄を直して「更新」を押してください。',
@@ -28,10 +29,17 @@ function safeRun(lesson: Lesson, raw: string): { trace?: Trace; error?: string }
 }
 
 function LessonView({ lesson }: { lesson: Lesson }) {
-  const initial = useMemo(() => safeRun(lesson, lesson.defaultInput), [lesson]);
-  const [input, setInput] = useState(lesson.defaultInput);
+  const [searchParams] = useSearchParams();
+  // 共有 URL の復元は最初の 1 回だけ（再生中に URL が変わっても追従しない）。
+  const [shared] = useState(() => parseShare(searchParams.toString(), Number.MAX_SAFE_INTEGER));
+  const restored = useRef(false);
+  const startInput = shared.state?.input || lesson.defaultInput;
+  const initial = useMemo(() => safeRun(lesson, startInput), [lesson, startInput]);
+  const [input, setInput] = useState(startInput);
   const [trace, setTrace] = useState<Trace | null>(initial.trace ?? null);
   const [error, setError] = useState<string | undefined>(initial.error);
+  const [lang, setLang] = useState<Lang>(shared.state?.lang ?? "ts");
+  const [shareOpen, setShareOpen] = useState(false);
   const { markSeen, seen } = useProgress();
 
   const player = usePlayer(trace?.steps.length ?? 1, {
@@ -49,6 +57,12 @@ function LessonView({ lesson }: { lesson: Lesson }) {
       setError(result.error);
     }
   };
+
+  useEffect(() => {
+    if (restored.current || !shared.state) return;
+    restored.current = true;
+    player.seek(shared.state.step);
+  }, [player, shared.state]);
 
   const step = trace?.steps[player.index];
   const atEnd = Boolean(trace) && player.index === trace!.steps.length - 1;
@@ -196,6 +210,29 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               </>
             ) : null}
             <Player controls={player} label={`${lesson.title}の再生`} />
+            <div className="lesson-share">
+              <button type="button" className="btn btn--ghost" onClick={() => setShareOpen(true)}>
+                この状態を共有
+              </button>
+              <span className="lesson-share__hint">
+                入力・再生位置・言語を URL に載せます（学習履歴は含みません）
+              </span>
+            </div>
+            {shared.ignored.length > 0 ? (
+              <p className="share-notice" role="status">
+                {shared.ignored.join(' ')}
+              </p>
+            ) : null}
+            {shareOpen ? (
+              <ShareDialog
+                lesson={lesson}
+                input={input}
+                step={player.index}
+                lang={lang}
+                traceLength={trace?.steps.length ?? 1}
+                onClose={() => setShareOpen(false)}
+              />
+            ) : null}
             <InputEditor
               spec={lesson.inputSpec}
               value={input}
@@ -211,7 +248,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
 
         <aside className="lesson-side">
-          <CodePane code={lesson.code} activeLine={step?.line} />
+          <CodePane code={lesson.code} activeLine={step?.line} lang={lang} onLangChange={setLang} />
           <div className="facts">
             <h3>この型の輪郭</h3>
             <dl>
@@ -421,4 +458,93 @@ export function LessonPage() {
   }
 
   return <LessonView lesson={lesson} key={lesson.id} />;
+}
+
+function ShareDialog({
+  lesson,
+  input,
+  step,
+  lang,
+  traceLength,
+  onClose,
+}: {
+  lesson: Lesson;
+  input: string;
+  step: number;
+  lang: Lang;
+  traceLength: number;
+  onClose: () => void;
+}) {
+  const [status, setStatus] = useState('');
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const encodedLength = encodeInput(input).length;
+  const tooLong = input.length > SHARE_MAX_INPUT || encodedLength > 1600;
+  const url = buildShareUrl(`${window.location.origin}${window.location.pathname}`, lesson.id, {
+    input,
+    step,
+    lang,
+  });
+
+  useEffect(() => {
+    dialogRef.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      setStatus('URL をコピーしました。');
+    } catch {
+      setStatus('コピーできませんでした。表示された URL を選択してコピーしてください。');
+    }
+  };
+
+  return (
+    <div className="share-modal" role="presentation" onClick={onClose}>
+      <div
+        className="share-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="share-title"
+        aria-describedby="share-desc"
+        ref={dialogRef}
+        tabIndex={-1}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <h2 id="share-title">この状態を共有</h2>
+        <p id="share-desc" className="share-dialog__lead">
+          次のデータだけを URL に含めます。
+        </p>
+        <ul className="share-dialog__list">
+          {shareContents({ input, step, lang }, traceLength).map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+        {tooLong ? (
+          <p className="share-dialog__warn">
+            入力が長すぎるため共有できません。入力を短くしてからやり直してください。
+          </p>
+        ) : (
+          <p className="share-dialog__url">
+            <code>{url}</code>
+          </p>
+        )}
+        <div className="share-dialog__actions">
+          <button type="button" className="btn" onClick={copy} disabled={tooLong}>
+            URL をコピー
+          </button>
+          <button type="button" className="btn btn--ghost" onClick={onClose}>
+            閉じる
+          </button>
+        </div>
+        <p className="share-dialog__status" aria-live="polite">
+          {status}
+        </p>
+      </div>
+    </div>
+  );
 }

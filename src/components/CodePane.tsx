@@ -36,12 +36,22 @@ export function CodePane({
   code,
   activeLine,
   defaultLang = 'ts',
+  lang: controlledLang,
+  onLangChange,
 }: {
   code: Record<Lang, string>;
   activeLine?: number;
   defaultLang?: Lang;
+  /** 外から言語を指定する場合（共有 URL の復元など）。未指定なら内部状態で切り替える。 */
+  lang?: Lang;
+  onLangChange?: (lang: Lang) => void;
 }) {
-  const [lang, setLang] = useState<Lang>(defaultLang);
+  const [internalLang, setLang] = useState<Lang>(defaultLang);
+  const lang = controlledLang ?? internalLang;
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    onLangChange?.(next);
+  };
   const [copied, setCopied] = useState(false);
   const bodyRef = useRef<HTMLDivElement>(null);
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -84,7 +94,7 @@ export function CodePane({
             aria-selected={lang === value}
             aria-controls={`${uid}-panel`}
             className="code__tab"
-            onClick={() => setLang(value)}
+            onClick={() => changeLang(value)}
           >
             {LANG_LABEL[value]}
           </button>

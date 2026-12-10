@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { describe, expect, it } from "vitest";
+import { encodeInput } from "./lib/share";
 import { App } from "./App";
 import { STATS } from "./data/stats";
 import { HomePage } from "./pages/HomePage";
@@ -90,6 +91,26 @@ describe("画面の組み立て", () => {
     expect(
       screen.getByRole("heading", { name: /境界値テスト/ }),
     ).toBeInTheDocument();
+  });
+
+  it("共有 URL から入力・再生位置・言語を復元し、共有内容を表示する", () => {
+    const input = "3, 3 | 6";
+    const search = `?i=${encodeInput(input)}&s=1&l=python&v=1`;
+    renderAt(`/lessons/two-sum${search}`);
+    expect(screen.getByRole("textbox", { name: /入力/ })).toHaveValue(input);
+    expect(screen.getByText(/STEP 02/)).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Python" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    fireEvent.click(screen.getByRole("button", { name: /この状態を共有/ }));
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveAccessibleName("この状態を共有");
+    expect(dialog).toHaveTextContent("STEP 2 /");
+    expect(dialog).toHaveTextContent("学習履歴・個人情報は含みません");
+    expect(dialog.querySelector("code")?.textContent).toContain(
+      "#/lessons/two-sum?",
+    );
   });
 
   it("クイズは選択すると判定と次へが出る", () => {

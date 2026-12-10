@@ -1376,3 +1376,90 @@
     padding: 14px;
   }
 }
+
+/* 共有（#39） */
+.lesson-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.7rem 0 0;
+}
+.lesson-share__hint {
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+.share-notice {
+  margin: 0.5rem 0 0;
+  padding: 0.55rem 0.8rem;
+  border-left: 3px solid var(--tone-amber, #b5793a);
+  background: var(--paper-2, #f3efe4);
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+.share-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: rgba(24, 22, 18, 0.42);
+}
+.share-dialog {
+  width: min(560px, 100%);
+  max-height: 80vh;
+  overflow: auto;
+  padding: 1.3rem 1.4rem;
+  background: var(--paper, #faf7ef);
+  border: 1px solid var(--hair, #ddd5c4);
+  border-radius: 4px;
+  box-shadow: 0 18px 50px rgba(24, 22, 18, 0.25);
+}
+.share-dialog:focus-visible {
+  outline: 2px solid var(--accent, #9c3a2a);
+  outline-offset: 2px;
+}
+.share-dialog h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.share-dialog__lead {
+  margin: 0.4rem 0 0.6rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+}
+.share-dialog__list {
+  margin: 0 0 0.8rem;
+  padding-left: 1.1rem;
+  font-size: 0.82rem;
+  line-height: 1.8;
+}
+.share-dialog__url {
+  margin: 0 0 0.8rem;
+  padding: 0.6rem 0.7rem;
+  background: var(--paper-2, #f3efe4);
+  border-radius: 3px;
+  overflow-x: auto;
+}
+.share-dialog__url code {
+  font-size: 0.72rem;
+  word-break: break-all;
+}
+.share-dialog__warn {
+  margin: 0 0 0.8rem;
+  padding: 0.6rem 0.7rem;
+  border-left: 3px solid var(--tone-amber, #b5793a);
+  background: var(--paper-2, #f3efe4);
+  font-size: 0.8rem;
+}
+.share-dialog__actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.share-dialog__status {
+  margin: 0.6rem 0 0;
+  min-height: 1.2em;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
