@@ -63,7 +63,7 @@ export function BugsQuizPage() {
   };
 
   return (
-    <main className="shell bugs">
+    <div className="shell bugs">
       <header className="page-head">
         <p className="page-head__eyebrow">QUIZ</p>
         <h1>バグ修正チャレンジ</h1>
@@ -176,6 +176,6 @@ export function BugsQuizPage() {
           </div>
         </>
       )}
-    </main>
+    </div>
   );
 }
