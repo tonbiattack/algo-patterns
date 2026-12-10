@@ -36,6 +36,9 @@ const QuizPage = page(() =>
 const ComplexityQuizPage = page(() =>
   import('./pages/ComplexityQuizPage').then((module) => ({ default: module.ComplexityQuizPage })),
 );
+const StepQuizPage = page(() =>
+  import('./pages/StepQuizPage').then((module) => ({ default: module.StepQuizPage })),
+);
 const RandomQuizPage = page(() =>
   import('./pages/RandomQuizPage').then((module) => ({ default: module.RandomQuizPage })),
 );
@@ -80,6 +83,7 @@ export function App() {
         <Route path="lessons/:id" element={<LessonPage />} />
         <Route path="quiz" element={<QuizPage />} />
         <Route path="quiz/complexity" element={<ComplexityQuizPage />} />
+        <Route path="quiz/steps" element={<StepQuizPage />} />
         <Route path="quiz/random" element={<RandomQuizPage />} />
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
@@ -94,6 +98,7 @@ export function App() {
     </Routes>
   );
 }
+
 
 
 

@@ -104,6 +104,9 @@ export function QuizPage() {
               <Link className="btn btn--ghost" to="/quiz/complexity">
                 コードから計算量を読む <ArrowRight size={14} />
               </Link>
+              <Link className="btn btn--ghost" to="/quiz/steps">
+                ステップを予測する <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
           <nav className="breadcrumbs" style={{ marginTop: '2rem' }}>
@@ -217,4 +220,5 @@ export function QuizPage() {
     </div>
   );
 }
+
 

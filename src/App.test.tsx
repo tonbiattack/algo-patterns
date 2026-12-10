@@ -9,6 +9,7 @@ import { LessonsPage } from './pages/LessonsPage';
 import { QuizPage } from './pages/QuizPage';
 import { RandomQuizPage } from './pages/RandomQuizPage';
 import { ComplexityQuizPage } from './pages/ComplexityQuizPage';
+import { StepQuizPage } from './pages/StepQuizPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { VerificationPage } from './pages/VerificationPage';
 import { ComplexityPage } from './pages/ComplexityPage';
@@ -25,6 +26,7 @@ function renderAt(path: string) {
         <Route path="/quiz" element={<QuizPage />} />
         <Route path="/quiz/random" element={<RandomQuizPage />} />
         <Route path="/quiz/complexity" element={<ComplexityQuizPage />} />
+        <Route path="/quiz/steps" element={<StepQuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -173,8 +175,16 @@ describe('画面の組み立て', () => {
     );
     expect(screen.getByRole('link', { name: 'アルゴリズム図鑑 ホーム' })).toBeInTheDocument();
   });
+
+  it('ステップ予測クイズはコードと4択を出し、判定後に正解行を示す', () => {
+    renderAt('/quiz/steps?seed=42');
+    expect(screen.getByRole('heading', { name: '次の一手を読む' })).toBeInTheDocument();
+    const options = screen
+      .getAllByRole('button')
+      .filter((button) => button.className.includes('quiz-option'));
+    expect(options.length).toBe(4);
+    fireEvent.click(options[0]);
+    expect(screen.getByText(/正解は/)).toBeInTheDocument();
+    expect(screen.getByText(/このステップから教材で見る/)).toBeInTheDocument();
+  });
 });
-
-
-
-

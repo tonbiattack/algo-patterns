@@ -93,3 +93,17 @@ test.describe('計算量クイズ', () => {
     await expect(page.locator('.quiz-progress')).toContainText('02 /');
   });
 });
+
+test('step prediction quiz scores a fixed seed', async ({ page }) => {
+  await page.goto('/#/quiz/steps?seed=42');
+  await expect(page.getByRole('heading', { name: '次の一手を読む' })).toBeVisible();
+  await expect(page.locator('.quiz-option')).toHaveCount(4);
+  const prompt = await page.locator('.quiz-prompt').innerText();
+  await page.locator('.quiz-option').first().click();
+  await expect(page.locator('.quiz-feedback')).toBeVisible();
+  await page.getByRole('button', { name: /次の問題/ }).click();
+  await expect(page.locator('.quiz-progress')).toContainText('02 / 12');
+
+  await page.goto('/#/quiz/steps?seed=42');
+  await expect(page.locator('.quiz-prompt')).toHaveText(prompt);
+});
