@@ -42,6 +42,21 @@ const RoadmapPage = page(() =>
 const VerificationPage = page(() =>
   import('./pages/VerificationPage').then((module) => ({ default: module.VerificationPage })),
 );
+const ComplexityPage = page(() =>
+  import('./pages/ComplexityPage').then((module) => ({ default: module.ComplexityPage })),
+);
+const DiagnosePage = page(() =>
+  import('./pages/DiagnosePage').then((module) => ({ default: module.DiagnosePage })),
+);
+const MapPage = page(() =>
+  import('./pages/MapPage').then((module) => ({ default: module.MapPage })),
+);
+const CompareIndexPage = page(() =>
+  import('./pages/ComparisonPage').then((module) => ({ default: module.CompareIndexPage })),
+);
+const ComparisonPage = page(() =>
+  import('./pages/ComparisonPage').then((module) => ({ default: module.ComparisonPage })),
+);
 const NotFoundPage = page(() =>
   import('./pages/NotFoundPage').then((module) => ({ default: module.NotFoundPage })),
 );
@@ -61,6 +76,11 @@ export function App() {
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
         <Route path="verification" element={<VerificationPage />} />
+        <Route path="complexity" element={<ComplexityPage />} />
+        <Route path="diagnose" element={<DiagnosePage />} />
+        <Route path="map" element={<MapPage />} />
+        <Route path="compare" element={<CompareIndexPage />} />
+        <Route path="compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

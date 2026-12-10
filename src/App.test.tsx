@@ -9,6 +9,10 @@ import { LessonsPage } from './pages/LessonsPage';
 import { QuizPage } from './pages/QuizPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { VerificationPage } from './pages/VerificationPage';
+import { ComplexityPage } from './pages/ComplexityPage';
+import { DiagnosePage } from './pages/DiagnosePage';
+import { MapPage } from './pages/MapPage';
+import { CompareIndexPage, ComparisonPage } from './pages/ComparisonPage';
 
 function renderAt(path: string) {
   return render(
@@ -19,6 +23,11 @@ function renderAt(path: string) {
         <Route path="/quiz" element={<QuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
+        <Route path="/complexity" element={<ComplexityPage />} />
+        <Route path="/diagnose" element={<DiagnosePage />} />
+        <Route path="/map" element={<MapPage />} />
+        <Route path="/compare" element={<CompareIndexPage />} />
+        <Route path="/compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </MemoryRouter>,
@@ -82,6 +91,41 @@ describe('画面の組み立て', () => {
       // 全図版が実行照合の対象なら、空の対象外セクションは出さない
       expect(screen.queryByText(/実行照合の対象外になっている/)).not.toBeInTheDocument();
     }
+  });
+
+  it('計算量ページはスライダーと表を出す', () => {
+    renderAt('/complexity');
+    expect(screen.getByRole('heading', { name: '計算量を見比べる' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: /入力サイズ/ })).toBeInTheDocument();
+    expect(screen.getAllByText(/O\(n log n\)/).length).toBeGreaterThan(0);
+  });
+
+  it('診断ページは条件を選ぶと候補を出す', () => {
+    renderAt('/diagnose');
+    expect(screen.getByRole('heading', { name: '解法を絞り込む' })).toBeInTheDocument();
+    fireEvent.change(screen.getByRole('combobox', { name: '扱うデータの形' }), { target: { value: 'array' } });
+    expect(screen.getByText(/ハッシュマップで補数/)).toBeInTheDocument();
+  });
+
+  it('/compare は比較一覧を表示する', { timeout: 20000 }, async () => {
+    renderAt('/compare');
+    expect(await screen.findByRole('heading', { level: 1, name: '解き方を並べる' }, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: /vs/ }).length).toBeGreaterThanOrEqual(5);
+  });
+
+  it('/compare/:id は 2 つの再生を並べる', { timeout: 20000 }, async () => {
+    renderAt('/compare/two-pointers-vs-hash');
+    expect(await screen.findByRole('heading', { name: '同じ入力で並べる' }, { timeout: 5000 })).toBeTruthy();
+    expect(screen.getByRole('button', { name: '両方を再生する' })).toBeTruthy();
+    expect(screen.getAllByRole('button', { name: /の 1 つ次のステップ/ })).toHaveLength(2);
+  });
+
+  it('つながりページは点を選ぶと関係を出す', () => {
+    renderAt('/map');
+    expect(screen.getByRole('heading', { name: '教材のつながり' })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: /001 2 数の和/ })[0]);
+    expect(screen.getByRole('heading', { name: '選んだ教材の関係' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /3Sum/ }).length).toBeGreaterThan(0);
   });
 
   it('App は共通レイアウト付きで描画される', () => {

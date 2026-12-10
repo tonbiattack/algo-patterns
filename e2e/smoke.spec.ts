@@ -24,6 +24,28 @@ test.describe('ホームと直接リンク', () => {
     await expect(page.locator('.code-line')).toHaveCount(15);
   });
 
+  test('比較ページで 2 つの再生を 1 ステップずつ進められる', async ({ page }) => {
+    await page.goto('./#/compare');
+    await expect(page.getByRole('heading', { level: 1, name: '解き方を並べる' })).toBeVisible();
+    await expect(page.locator('.compare-card')).toHaveCount(6);
+
+    await page.goto('./#/compare/two-pointers-vs-hash');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('2 ポインタ');
+    const nexts = page.getByRole('button', { name: /の 1 つ次のステップ/ });
+    await expect(nexts).toHaveCount(2);
+    await nexts.first().click();
+    await expect(page.locator('.compare-side').first().locator('.player__stepno')).toContainText('ステップ 2');
+    await page.getByRole('button', { name: '両方を再生する' }).click();
+    await expect(page.getByRole('button', { name: '両方の再生を止める' })).toBeVisible();
+    await page.getByRole('button', { name: '両方の再生を止める' }).click();
+
+    await page.goto('./#/compare/greedy-vs-dp');
+    await page.getByRole('button', { name: /^反例（/ }).click();
+    await page.keyboard.press('End');
+    await expect(page.locator('.compare-side').first().locator('.compare-side__output')).toContainText('3 枚');
+    await expect(page.locator('.compare-side').nth(1).locator('.compare-side__output')).toContainText('2 枚');
+  });
+
   test('存在しない教材 ID は 404 表示になる', async ({ page }) => {
     await page.goto('./#/lessons/no-such-lesson');
     await expect(page.getByRole('heading', { level: 1, name: /見つかりません/ })).toBeVisible();
@@ -38,7 +60,7 @@ for (const viewport of [
 ]) {
   test(`${viewport.label} 幅で横スクロールが出ない`, async ({ page }) => {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
-    for (const path of ['./', './#/lessons', './#/lessons/dijkstra', './#/quiz', './#/roadmap']) {
+    for (const path of ['./', './#/lessons', './#/lessons/dijkstra', './#/quiz', './#/roadmap', './#/compare', './#/compare/two-pointers-vs-hash', './#/complexity', './#/diagnose', './#/map']) {
       await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, `${path} が横に ${overflow}px はみ出している`).toBeLessThanOrEqual(1);

@@ -8,6 +8,11 @@ const PAGES = [
   { path: './#/quiz', name: 'クイズ' },
   { path: './#/roadmap', name: 'ロードマップ' },
   { path: './#/verification', name: '検証' },
+  { path: './#/compare', name: '比較' },
+  { path: './#/compare/two-pointers-vs-hash', name: '比較の詳細' },
+  { path: './#/complexity', name: '計算量' },
+  { path: './#/diagnose', name: '診断' },
+  { path: './#/map', name: 'つながり' },
 ];
 
 for (const target of PAGES) {

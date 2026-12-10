@@ -126,6 +126,30 @@ export function HomePage() {
 
       <section className="section">
         <div className="section__head">
+          <h2 className="section__title">解く前に使う道具</h2>
+        </div>
+        <div className="tool-grid">
+          <Link className="tool-card" to="/diagnose">
+            <h3>解法を絞り込む</h3>
+            <p>データの形・大きさ・条件から、候補と反例を出す。判定は目安で、唯一の正解は出さない。</p>
+          </Link>
+          <Link className="tool-card" to="/complexity">
+            <h3>計算量を見比べる</h3>
+            <p>O(log n) から O(2ⁿ) までを重ね、教材のコードで数えた操作回数と並べる。</p>
+          </Link>
+          <Link className="tool-card" to="/map">
+            <h3>教材のつながり</h3>
+            <p>前提・応用・代替・類似の関係をたどる。次に読む 1 枚を決めやすい。</p>
+          </Link>
+          <Link className="tool-card" to="/verification">
+            <h3>何を確かめたか</h3>
+            <p>図とコードと期待値の照合方法を、図版ごとの状態つきで公開している。</p>
+          </Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="section__head">
           <h2 className="section__title">最初の数枚</h2>
           <Link className="section__link" to="/lessons">
             すべて見る <ArrowRight size={12} style={{ verticalAlign: '-1px' }} />
