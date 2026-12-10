@@ -12,6 +12,7 @@ import { ComplexityQuizPage } from "./pages/ComplexityQuizPage";
 import { StepQuizPage } from "./pages/StepQuizPage";
 import { FillQuizPage } from "./pages/FillQuizPage";
 import { CounterexamplePage } from "./pages/CounterexamplePage";
+import { BugsQuizPage } from "./pages/BugsQuizPage";
 import { RoadmapPage } from "./pages/RoadmapPage";
 import { VerificationPage } from "./pages/VerificationPage";
 import { ComplexityPage } from "./pages/ComplexityPage";
@@ -32,6 +33,7 @@ function renderAt(path: string) {
         <Route path="/quiz/steps" element={<StepQuizPage />} />
         <Route path="/quiz/fill" element={<FillQuizPage />} />
         <Route path="/quiz/counterexample" element={<CounterexamplePage />} />
+        <Route path="/quiz/bugs" element={<BugsQuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -274,6 +276,21 @@ describe("画面の組み立て", () => {
     expect(await screen.findByText("前提が崩れました")).toBeInTheDocument();
     expect(screen.getByText("破れる不変条件")).toBeInTheDocument();
   });
+  it("バグ修正チャレンジは行と修正候補を選ぶとトレースと理由を出す", () => {
+    renderAt("/quiz/bugs");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("バグ修正チャレンジ");
+    const buttons = screen.getAllByRole("button");
+    const line = buttons.find((button) => button.textContent?.includes("lo = mid;") && button.textContent.includes("7"));
+    expect(line).toBeDefined();
+    fireEvent.click(line as HTMLElement);
+    const fix = screen.getAllByRole("radio").find((button) => button.textContent?.trim() === "lo = mid + 1;");
+    expect(fix).toBeDefined();
+    fireEvent.click(fix as HTMLElement);
+    fireEvent.click(screen.getByRole("button", { name: "この修正で実行する" }));
+    expect(screen.getAllByText(/正解理由/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/ステップ上限/).length).toBeGreaterThan(0);
+  });
+
   it("穴埋めクイズは空欄入りのコードと4択を出し、正解を示す", () => {
     renderAt("/quiz/fill?seed=5");
     expect(

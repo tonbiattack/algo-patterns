@@ -52,6 +52,12 @@ const FillQuizPage = page(() =>
     default: module.FillQuizPage,
   })),
 );
+const BugsQuizPage = page(() =>
+  import("./pages/BugsQuizPage").then((module) => ({
+    default: module.BugsQuizPage,
+  }))
+);
+
 const RandomQuizPage = page(() =>
   import("./pages/RandomQuizPage").then((module) => ({
     default: module.RandomQuizPage,
@@ -128,6 +134,7 @@ export function App() {
         <Route path="quiz/steps" element={<StepQuizPage />} />
         <Route path="quiz/fill" element={<FillQuizPage />} />
         <Route path="quiz/random" element={<RandomQuizPage />} />
+        <Route path="quiz/bugs" element={<BugsQuizPage />} />
         <Route path="quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />

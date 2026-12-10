@@ -997,3 +997,163 @@
 .muted {
   color: var(--ink-3);
 }
+
+/* バグ修正チャレンジ ------------------------------------------------------ */
+
+.bugs__task h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.35rem;
+}
+
+.bugs__task p {
+  color: var(--ink-soft);
+  line-height: 1.7;
+}
+
+.bugs__code {
+  display: flex;
+  flex-direction: column;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.bugs__line {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-bottom: 1px solid var(--line-soft);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bugs__line:last-child {
+  border-bottom: none;
+}
+
+.bugs__line:hover:not(:disabled) {
+  background: var(--panel-soft);
+}
+
+.bugs__line--selected {
+  background: var(--door);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.bugs__line:disabled {
+  cursor: default;
+}
+
+.bugs__lineno {
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.bugs__line code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+}
+
+.bugs__fixes h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.6rem;
+}
+
+.bugs__options {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.bugs__option {
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.bugs__option code {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.bugs__option:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.bugs__option--selected {
+  border-color: var(--accent);
+  background: var(--door);
+}
+
+.bugs__hint {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.bugs__hint--warn {
+  color: #b4492f;
+}
+
+.bugs__result {
+  margin: 1.5rem 0;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.bugs__compare {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin: 0.9rem 0;
+}
+
+.bugs__compare h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+
+.bugs__compare ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.bugs__ok {
+  color: #2f7a4c;
+  font-weight: 600;
+}
+
+.bugs__ng {
+  color: #b4492f;
+  font-weight: 600;
+}
+
+.bugs__why {
+  line-height: 1.7;
+  margin-top: 0.5rem;
+}
+
+.bugs__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}

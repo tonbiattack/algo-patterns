@@ -42,7 +42,6 @@ describe("実務事例", () => {
       expect(item.examples.length).toBeGreaterThan(0);
       const name = /function (\w+)/.exec(item.code)?.[1];
       expect(name, item.id).toBeTruthy();
-      // eslint-disable-next-line no-new-func
       const displayed = new Function(
         `${item.code}\nreturn ${name};`,
       )() as (input: string) => string;
