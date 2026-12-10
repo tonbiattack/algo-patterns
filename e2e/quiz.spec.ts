@@ -34,3 +34,46 @@ test.describe('クイズ', () => {
     await expect(page.getByText('01 / 15')).toBeVisible();
   });
 });
+
+test.describe('ランダム出題', () => {
+  test('seed を固定すると同じ問題が出て、結果が記録される', async ({ page }) => {
+    await page.goto('./#/quiz/random?seed=42');
+    const first = await page.locator('.quiz-prompt').innerText();
+    const total = await page.locator('.quiz-progress').innerText();
+    expect(total).toMatch(/01 \/ \d+/);
+
+    await page.reload();
+    await expect(page.locator('.quiz-prompt')).toHaveText(first);
+
+    const count = Number(total.match(/\/ (\d+)/)?.[1] ?? 1);
+    for (let i = 0; i < count; i += 1) {
+      await page.locator('.quiz-option').first().click();
+      await page.getByRole('button', { name: i === count - 1 ? /結果を見る/ : /次の問題/ }).click();
+    }
+    await expect(page.getByRole('heading', { level: 1, name: '結果' })).toBeVisible();
+    await expect(page.locator('.quiz-result__score')).toContainText(`/ ${count}`);
+
+    const saved = await page.evaluate(() => localStorage.getItem('algo-patterns:progress:v1'));
+    expect(saved).toContain('random-selection');
+    const history = await page.evaluate(() =>
+      localStorage.getItem('algo-patterns:quiz:random:v1'),
+    );
+    expect(history).toContain('"seed":42');
+
+    await page.getByRole('button', { name: /同じ seed でもう一度/ }).click();
+    await expect(page.locator('.quiz-prompt')).toHaveText(first);
+  });
+
+  test('条件で絞ると該当数が変わる', async ({ page }) => {
+    await page.goto('./#/quiz/random');
+    await page.getByLabel('カテゴリ').selectOption('array-string');
+    await page.getByRole('button', { name: /出題する/ }).click();
+    await expect(page.locator('.quiz-progress')).toContainText('/');
+
+    await page.goto('./#/quiz/random');
+    await page.reload();
+    await page.getByLabel('難易度').selectOption('basic');
+    await page.getByRole('button', { name: /出題する/ }).click();
+    await expect(page.locator('.quiz-prompt')).toBeVisible();
+  });
+});

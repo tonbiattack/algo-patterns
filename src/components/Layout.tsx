@@ -96,8 +96,6 @@ export function Layout() {
             <NavLink to="/map">つながり</NavLink>
             <NavLink to="/compare">比較</NavLink>
             <NavLink to="/verification">検証</NavLink>
-            <NavLink to="/complexity">計算量</NavLink>
-            <NavLink to="/diagnose">診断</NavLink>
           </div>
         </div>
       </footer>

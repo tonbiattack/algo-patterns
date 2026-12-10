@@ -7,6 +7,7 @@ import { HomePage } from './pages/HomePage';
 import { LessonPage } from './pages/LessonPage';
 import { LessonsPage } from './pages/LessonsPage';
 import { QuizPage } from './pages/QuizPage';
+import { RandomQuizPage } from './pages/RandomQuizPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { VerificationPage } from './pages/VerificationPage';
 import { ComplexityPage } from './pages/ComplexityPage';
@@ -21,6 +22,7 @@ function renderAt(path: string) {
         <Route path="/lessons" element={<LessonsPage />} />
         <Route path="/lessons/:id" element={<LessonPage />} />
         <Route path="/quiz" element={<QuizPage />} />
+        <Route path="/quiz/random" element={<RandomQuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -68,6 +70,26 @@ describe('画面の組み立て', () => {
     expect(options.length).toBeGreaterThan(1);
     fireEvent.click(options[0]);
     expect(screen.getByRole('button', { name: /次の問題/ })).toBeInTheDocument();
+  });
+
+  it('ランダム出題は seed で同じ問題を出し、判定と次の問題へ進める', () => {
+    renderAt('/quiz/random?seed=42');
+    const prompt = screen.getByRole('heading', { level: 2 }).textContent;
+    const options = screen
+      .getAllByRole('button')
+      .filter((button) => button.className.includes('quiz-option'));
+    expect(options.length).toBeGreaterThan(1);
+    fireEvent.click(options[0]);
+    expect(screen.getByRole('button', { name: /次の問題|結果を見る/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /次の問題|結果を見る/ }));
+    const nextPrompt = screen.getByRole('heading', { level: 2 }).textContent;
+    expect(nextPrompt).not.toBe(prompt);
+  });
+
+  it('ランダム出題は seed 未指定なら条件選択を出す', () => {
+    renderAt('/quiz/random');
+    expect(screen.getByRole('heading', { name: '条件から解き方を選ぶ' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /出題する/ })).toBeInTheDocument();
   });
 
   it('ロードマップは 6 段階を出す', () => {
@@ -137,4 +159,5 @@ describe('画面の組み立て', () => {
     expect(screen.getByRole('link', { name: 'アルゴリズム図鑑 ホーム' })).toBeInTheDocument();
   });
 });
+
 

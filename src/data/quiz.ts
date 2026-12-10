@@ -10,6 +10,10 @@ export interface QuizItem {
   explanation: string;
   /** 別解が成立する条件。単一解を押し付けないための補足。 */
   alternative?: string;
+  /** 文脈上は成立するが「最適」ではない選択肢の index。選んでも正解として扱う。 */
+  alsoValid?: number[];
+  /** alsoValid を選んだときに表示する補足。 */
+  alsoValidNote?: string;
   lessonId: string;
 }
 
@@ -21,6 +25,8 @@ export const QUIZ: QuizItem[] = [
     clues: ['配列はソート済み', '和が目標値', 'n ≤ 200,000'],
     options: ['全探索（二重ループ）', '両端から詰める Two Pointers', 'すべての要素を Map に入れる', '各要素について二分探索'],
     answer: 1,
+    alsoValid: [2],
+    alsoValidNote: 'Map に値を入れて補数を探す方法も O(n) で正しい。時間は同じだが、追加メモリが O(n) になる。',
     explanation:
       'ソート済みなら、最小と最大の和を見るだけで「大きすぎるから右を下げる／小さすぎるから左を上げる」と候補を一方向に捨てられる。O(n) で済み、追加メモリもほぼ要らない。',
     alternative:

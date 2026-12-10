@@ -98,6 +98,9 @@ export function QuizPage() {
               <Link className="btn btn--ghost" to="/lessons">
                 図鑑で確認する <ArrowRight size={14} />
               </Link>
+              <Link className="btn btn--ghost" to="/quiz/random">
+                条件から選ぶランダム出題 <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
           <nav className="breadcrumbs" style={{ marginTop: '2rem' }}>
