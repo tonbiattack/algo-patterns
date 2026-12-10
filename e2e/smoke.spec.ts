@@ -27,7 +27,7 @@ test.describe('ホームと直接リンク', () => {
   test('比較ページで 2 つの再生を 1 ステップずつ進められる', async ({ page }) => {
     await page.goto('./#/compare');
     await expect(page.getByRole('heading', { level: 1, name: '解き方を並べる' })).toBeVisible();
-    await expect(page.locator('.compare-card')).toHaveCount(6);
+    await expect(page.locator('.compare-card')).toHaveCount(7);
 
     await page.goto('./#/compare/two-pointers-vs-hash');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('2 ポインタ');
@@ -67,5 +67,6 @@ for (const viewport of [
     }
   });
 }
+
 
 
