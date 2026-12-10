@@ -77,3 +77,19 @@ test.describe('ランダム出題', () => {
     await expect(page.locator('.quiz-prompt')).toBeVisible();
   });
 });
+
+test.describe('計算量クイズ', () => {
+  test('コードと前提を見て答え、操作回数の例が出る', async ({ page }) => {
+    await page.goto('./#/quiz/complexity');
+    await expect(page.getByRole('heading', { name: 'コードから計算量を読む' })).toBeVisible();
+    await expect(page.locator('.qcode')).toContainText('for');
+    await expect(page.getByText(/前提:/)).toBeVisible();
+    await expect(page.locator('.quiz-option')).toHaveCount(4);
+
+    await page.locator('.quiz-option').nth(2).click();
+    await expect(page.locator('.quiz-feedback')).toBeVisible();
+    await expect(page.getByText(/操作回数の例/)).toBeVisible();
+    await page.getByRole('button', { name: /次の問題/ }).click();
+    await expect(page.locator('.quiz-progress')).toContainText('02 /');
+  });
+});

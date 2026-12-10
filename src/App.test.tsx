@@ -8,6 +8,7 @@ import { LessonPage } from './pages/LessonPage';
 import { LessonsPage } from './pages/LessonsPage';
 import { QuizPage } from './pages/QuizPage';
 import { RandomQuizPage } from './pages/RandomQuizPage';
+import { ComplexityQuizPage } from './pages/ComplexityQuizPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { VerificationPage } from './pages/VerificationPage';
 import { ComplexityPage } from './pages/ComplexityPage';
@@ -23,6 +24,7 @@ function renderAt(path: string) {
         <Route path="/lessons/:id" element={<LessonPage />} />
         <Route path="/quiz" element={<QuizPage />} />
         <Route path="/quiz/random" element={<RandomQuizPage />} />
+        <Route path="/quiz/complexity" element={<ComplexityQuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -84,6 +86,19 @@ describe('画面の組み立て', () => {
     fireEvent.click(screen.getByRole('button', { name: /次の問題|結果を見る/ }));
     const nextPrompt = screen.getByRole('heading', { level: 2 }).textContent;
     expect(nextPrompt).not.toBe(prompt);
+  });
+
+  it('計算量クイズはコードと選択肢を出し、判定後に操作回数の例を出す', () => {
+    renderAt('/quiz/complexity');
+    expect(screen.getByRole('heading', { name: 'コードから計算量を読む' })).toBeInTheDocument();
+    expect(screen.getByText(/前提:/)).toBeInTheDocument();
+    const options = screen
+      .getAllByRole('button')
+      .filter((button) => button.className.includes('quiz-option'));
+    expect(options.length).toBe(4);
+    fireEvent.click(options[0]);
+    expect(screen.getByText(/操作回数の例/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /次の問題/ })).toBeInTheDocument();
   });
 
   it('ランダム出題は seed 未指定なら条件選択を出す', () => {
@@ -159,5 +174,7 @@ describe('画面の組み立て', () => {
     expect(screen.getByRole('link', { name: 'アルゴリズム図鑑 ホーム' })).toBeInTheDocument();
   });
 });
+
+
 
 

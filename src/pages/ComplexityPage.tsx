@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from '../components/icons';
 import { LESSON_BY_ID } from '../lessons';
 import {
   CHART_HEIGHT,
@@ -97,6 +98,11 @@ export function ComplexityPage() {
         </p>
         <p className="page-head__meta">
           操作回数で比較（実行時間ではない） · 入力サイズは最大 {MAX_N}
+        </p>
+        <p className="page-head__meta">
+          <Link className="btn btn--ghost btn--sm" to="/quiz/complexity">
+            コードから計算量を読むクイズへ <ArrowRight size={13} />
+          </Link>
         </p>
       </header>
 
@@ -344,3 +350,5 @@ export function ComplexityPage() {
     </div>
   );
 }
+
+
