@@ -3,6 +3,7 @@ import type { ComponentType } from "react";
 import { Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
 import { HomePage } from "./pages/HomePage";
+import { TourOverlay } from "./components/TourOverlay";
 
 const RELOAD_KEY = "algo-patterns:chunk-reload";
 
@@ -146,7 +147,8 @@ const NotFoundPage = page(() =>
  */
 export function App() {
   return (
-    <Routes>
+    <>
+      <Routes>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="lessons" element={<LessonsPage />} />
@@ -175,9 +177,13 @@ export function App() {
         <Route path="compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-    </Routes>
+      </Routes>
+      <TourOverlay />
+    </>
   );
 }
+
+
 
 
 

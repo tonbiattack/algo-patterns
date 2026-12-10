@@ -65,7 +65,13 @@ export function HomePage() {
             <Link className="btn btn--ghost" to="/roadmap">
               学習の順路
             </Link>
-          </div>
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => window.dispatchEvent(new CustomEvent('algo-tour:start'))}
+            >
+              3 分ツアー
+            </button>          </div>
         </div>
 
         <HeroPlate />
@@ -240,4 +246,5 @@ export function HomePage() {
     </div>
   );
 }
+
 
