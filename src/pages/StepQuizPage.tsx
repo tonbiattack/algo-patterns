@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CodePane } from '../components/CodePane';
 import { getLesson } from '../lessons';
 import { buildStepQuestions, STEP_KIND_LABEL, type StepQuestion } from '../data/step-quiz';
+import { useReview } from '../hooks/useReview';
 
 const KEYS = ['A', 'B', 'C', 'D'];
 
@@ -21,6 +22,7 @@ function StepQuizSession({ seed }: { seed: number }) {
   const [questions] = useState<StepQuestion[]>(() => buildStepQuestions(seed));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const { record } = useReview();
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [finished, setFinished] = useState(false);
 
@@ -37,6 +39,13 @@ function StepQuizSession({ seed }: { seed: number }) {
 
   function choose(value: number) {
     if (answered) return;
+    record({
+      questionId: `steps:${question.id}`,
+      lessonId: question.lessonId,
+      category: "ステップ予測",
+      correct: value === question.answer,
+      variant: String(seed),
+    });
     setPicked(value);
     setAnswers((prev) => [...prev, value === question.answer]);
   }

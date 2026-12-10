@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { getLesson } from '../lessons';
 import { CATEGORIES, type CategoryId, type Difficulty } from '../engine/lesson';
 import { useProgress } from '../hooks/useProgress';
+import { useReview } from '../hooks/useReview';
 import { ArrowRight, ChevronLeft, Rewind } from '../components/icons';
 import { RichText } from '../components/RichText';
 import {
@@ -29,6 +30,7 @@ function randomSeed() {
 export function RandomQuizPage() {
   const [params, setParams] = useSearchParams();
   const seed = parseSeed(params.get('seed'));
+  const { record } = useReview();
   const category = (params.get('category') as CategoryId | null) ?? 'all';
   const difficulty = (params.get('difficulty') as Difficulty | null) ?? 'all';
   const onlyUnread = params.get('unread') === '1';
@@ -79,6 +81,13 @@ export function RandomQuizPage() {
 
   const choose = (choice: number) => {
     if (answered || !question) return;
+    record({
+      questionId: `random:${question.id}`,
+      lessonId: question.item.lessonId,
+      category: "ランダム出題",
+      correct: isCorrect(question, choice),
+      variant: String(seed),
+    });
     setPicked(choice);
     setAnswers((current) => [...current, isCorrect(question, choice)]);
   };

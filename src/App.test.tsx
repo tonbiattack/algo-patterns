@@ -13,6 +13,8 @@ import { StepQuizPage } from "./pages/StepQuizPage";
 import { FillQuizPage } from "./pages/FillQuizPage";
 import { CounterexamplePage } from "./pages/CounterexamplePage";
 import { BugsQuizPage } from "./pages/BugsQuizPage";
+import { ReviewPage } from "./pages/ReviewPage";
+import { REVIEW_STORAGE_KEY } from "./data/review";
 import { RoadmapPage } from "./pages/RoadmapPage";
 import { VerificationPage } from "./pages/VerificationPage";
 import { ComplexityPage } from "./pages/ComplexityPage";
@@ -34,6 +36,7 @@ function renderAt(path: string) {
         <Route path="/quiz/fill" element={<FillQuizPage />} />
         <Route path="/quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="/quiz/bugs" element={<BugsQuizPage />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -276,6 +279,60 @@ describe("画面の組み立て", () => {
     expect(await screen.findByText("前提が崩れました")).toBeInTheDocument();
     expect(screen.getByText("破れる不変条件")).toBeInTheDocument();
   });
+  it("復習ダッシュボードは予定が無ければその旨を出す", () => {
+    renderAt("/review");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("復習ダッシュボード");
+    expect(screen.getByText(/今日の復習はありません/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        (_, element) =>
+          element?.tagName === "P" &&
+          element.textContent?.replace(/\s+/g, " ").trim() === "0 / 0 問を習得（連続 3 回正解）"
+      )
+    ).toBeInTheDocument();
+  });
+
+  it("復習ダッシュボードは保存された復習カードを表示し、リロード後も残る", () => {
+    const now = new Date();
+    const due = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12).toISOString();
+    const payload = {
+      version: 1,
+      cards: {
+        "selection:two-sum": {
+          questionId: "selection:two-sum",
+          lessonId: "two-sum",
+          category: "解法選択",
+          variant: "two-sum",
+          attempts: 2,
+          correct: 0,
+          streak: 0,
+          lastAt: now.toISOString(),
+          due,
+        },
+      },
+    };
+    window.localStorage.setItem(REVIEW_STORAGE_KEY, JSON.stringify(payload));
+    const first = renderAt("/review");
+    expect(screen.getByText("今日の復習（1 件）")).toBeInTheDocument();
+    expect(screen.getByText("未習得")).toBeInTheDocument();
+    first.unmount();
+    renderAt("/review");
+    expect(screen.getByText("今日の復習（1 件）")).toBeInTheDocument();
+    expect(screen.getByRole("table").textContent).toContain("解法選択");
+  });
+
+  it("クイズの回答は復習の記録として保存される", () => {
+    renderAt("/quiz");
+    const options = screen
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
+    fireEvent.click(options[0]);
+    const raw = window.localStorage.getItem(REVIEW_STORAGE_KEY);
+    expect(raw).toBeTruthy();
+    expect(raw).toContain("selection:");
+    expect(raw).toContain("解法選択");
+  });
+
   it("バグ修正チャレンジは行と修正候補を選ぶとトレースと理由を出す", () => {
     renderAt("/quiz/bugs");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("バグ修正チャレンジ");

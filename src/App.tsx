@@ -79,6 +79,10 @@ const RoadmapPage = page(() =>
     default: module.RoadmapPage,
   })),
 );
+const ReviewPage = page(() =>
+  import("./pages/ReviewPage").then((module) => ({ default: module.ReviewPage }))
+);
+
 const VerificationPage = page(() =>
   import("./pages/VerificationPage").then((module) => ({
     default: module.VerificationPage,
@@ -138,6 +142,7 @@ export function App() {
         <Route path="quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
+        <Route path="review" element={<ReviewPage />} />
         <Route path="verification" element={<VerificationPage />} />
         <Route path="complexity" element={<ComplexityPage />} />
         <Route path="diagnose" element={<DiagnosePage />} />

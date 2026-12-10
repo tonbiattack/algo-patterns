@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, Rewind } from '../components/icons';
 import { getLesson } from '../lessons';
 import { useProgress } from '../hooks/useProgress';
+import { useReview } from '../hooks/useReview';
 import {
   COMPLEXITY_KIND_LABEL,
   COMPLEXITY_LABEL,
@@ -27,6 +28,7 @@ export function ComplexityQuizPage() {
   const [order, setOrder] = useState<ComplexityQuestion[]>(() => COMPLEXITY_QUIZ);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const { record } = useReview();
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [finished, setFinished] = useState(false);
 
@@ -38,6 +40,15 @@ export function ComplexityQuizPage() {
 
   const choose = (choice: number) => {
     if (answered) return;
+    if (question) {
+      record({
+        questionId: `complexity:${question.id}`,
+        lessonId: question.lessonId ?? "",
+        category: "計算量",
+        correct: choice === question.answer,
+        variant: question.id,
+      });
+    }
     setPicked(choice);
     setAnswers((current) => [...current, choice === question.answer]);
   };

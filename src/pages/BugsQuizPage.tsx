@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { BUG_CHALLENGES, STEP_LIMIT, runGuarded, type BugChallenge } from "../data/bugs";
+import { useReview } from "../hooks/useReview";
 import "../styles/tools.css";
 
 function resultText(result: ReturnType<typeof runGuarded>): string {
@@ -17,6 +18,7 @@ export function BugsQuizPage() {
   const [attempts, setAttempts] = useState(0);
   const [hint, setHint] = useState("");
   const [revealed, setRevealed] = useState(false);
+  const { record } = useReview();
 
   const lines = useMemo(() => challenge.code.split("\n"), [challenge]);
   const broken = useMemo(
@@ -51,6 +53,13 @@ export function BugsQuizPage() {
     }
     setRevealed(true);
     setHint("");
+    record({
+      questionId: `bugs:${challenge.id}`,
+      lessonId: challenge.lessonIds[0] ?? "",
+      category: "バグ修正",
+      correct: true,
+      variant: challenge.id,
+    });
   };
 
   const next = () => {

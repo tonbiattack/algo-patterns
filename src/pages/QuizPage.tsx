@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { QUIZ } from "../data/quiz";
 import { getLesson } from "../lessons";
 import { useProgress } from "../hooks/useProgress";
+import { useReview } from "../hooks/useReview";
 import { ArrowRight, ChevronLeft } from "../components/icons";
 import { RichText } from "../components/RichText";
 
@@ -22,6 +23,7 @@ export function QuizPage() {
   );
   const [finished, setFinished] = useState(false);
   const { recordQuiz } = useProgress();
+  const { record } = useReview();
 
   const item = QUIZ[index];
   const picked = answers[index];
@@ -30,6 +32,13 @@ export function QuizPage() {
 
   const choose = (choice: number) => {
     if (answered) return;
+    record({
+      questionId: `selection:${item.id}`,
+      lessonId: item.lessonId,
+      category: "解法選択",
+      correct: choice === item.answer,
+      variant: item.id,
+    });
     setAnswers((current) =>
       current.map((value, i) => (i === index ? choice : value)),
     );

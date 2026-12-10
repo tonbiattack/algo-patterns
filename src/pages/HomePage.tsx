@@ -153,6 +153,12 @@ export function HomePage() {
               パターンが現場でどう使われるかを、制約・代替案・動くコードとあわせて並べる。
             </p>
           </Link>
+          <Link className="tool-card" to="/review">
+            <h3>今日の復習</h3>
+            <p>
+              間違えた問題と、しばらく解いていない問題を、連続正解の回数から出し直す。
+            </p>
+          </Link>
           <Link className="tool-card" to="/verification">
             <h3>何を確かめたか</h3>
             <p>

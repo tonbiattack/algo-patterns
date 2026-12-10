@@ -1157,3 +1157,113 @@
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+
+/* 復習ダッシュボード ----------------------------------------------------- */
+
+.review__today,
+.review__stats {
+  margin: 1.5rem 0;
+}
+
+.review__today h2,
+.review__stats h2 {
+  font-size: 1.15rem;
+  margin-bottom: 0.75rem;
+}
+
+.review__empty {
+  padding: 1.2rem;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--ink-soft);
+}
+
+.review__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.review__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.review__category {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+.review__lesson {
+  font-weight: 600;
+  margin: 0.15rem 0;
+}
+
+.review__meta {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.review__badges {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.review__badge {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.review__badge--weak {
+  background: #fbe9e4;
+  color: #8a341c;
+}
+
+.review__badge--changed {
+  background: #e8f1fb;
+  color: #1f4f86;
+}
+
+.review__mastery {
+  margin-bottom: 1rem;
+}
+
+.review__bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line-soft);
+  overflow: hidden;
+  max-width: 320px;
+}
+
+.review__bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: inherit;
+}
+
+.review__table {
+  max-width: 520px;
+}
+
+.review__links {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}

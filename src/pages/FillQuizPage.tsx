@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { buildFillQuestions, LANGUAGE_LABEL, type FillQuestion } from '../data/fill-quiz';
+import { useReview } from '../hooks/useReview';
 
 const KEYS = ['A', 'B', 'C', 'D'];
 
@@ -19,6 +20,7 @@ function FillQuizSession({ seed }: { seed: number }) {
   const [questions] = useState<FillQuestion[]>(() => buildFillQuestions(seed));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
+  const { record } = useReview();
   const [answers, setAnswers] = useState<boolean[]>([]);
   const [finished, setFinished] = useState(false);
 
@@ -35,6 +37,13 @@ function FillQuizSession({ seed }: { seed: number }) {
 
   function choose(value: number) {
     if (answered) return;
+    record({
+      questionId: `fill:${question.id}`,
+      lessonId: question.lessonId,
+      category: "穴埋め",
+      correct: question.correct.includes(value),
+      variant: String(seed),
+    });
     setPicked(value);
     setAnswers((prev) => [...prev, question.correct.includes(value)]);
   }
