@@ -28,6 +28,7 @@ import { BenchmarkPage } from "./pages/BenchmarkPage";
 import { EdgeCasesPage } from "./pages/EdgeCasesPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HistoryPage } from "./pages/HistoryPage";
+import { CoursePage } from "./pages/CoursePage";
 
 function renderAt(path: string) {
   return render(
@@ -52,6 +53,7 @@ function renderAt(path: string) {
         <Route path="/compare" element={<CompareIndexPage />} />
         <Route path="/compare/:id" element={<ComparisonPage />} />
         <Route path="/compare/speed" element={<BenchmarkPage />} />
+        <Route path="/course" element={<CoursePage />} />
         <Route path="/edge-cases" element={<EdgeCasesPage />} />
         <Route path="/cases" element={<CasesPage />} />
         <Route path="/history" element={<HistoryPage />} />
@@ -88,6 +90,35 @@ describe("画面の組み立て", () => {
       expect(link).toHaveAttribute("target", "_blank");
     }
   });
+
+  it("コースは章・確認クイズ・次の 1 枚を表示する", async () => {
+    renderAt("/course");
+    expect(
+      await screen.findByText("学習コース", {}, { timeout: 10_000 }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("tab").length).toBe(3);
+    expect(
+      screen.getByRole("heading", { name: "配列とハッシュで数える" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("次に読む")).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("button", { name: "章を完了にする" }).length,
+    ).toBe(5);
+
+    const choice = screen.getByRole("radio", { name: /Map（ハッシュ）/ });
+    fireEvent.click(choice);
+    expect(screen.getByText(/正解。/)).toBeInTheDocument();
+
+    fireEvent.click(
+      screen.getAllByRole("button", { name: "章を完了にする" })[0],
+    );
+    expect(
+      screen.getByRole("button", { name: "完了済み" }),
+    ).toBeInTheDocument();
+    expect(window.localStorage.getItem("algo-atlas:course-done")).toContain(
+      "b-arrays",
+    );
+  }, 20_000);
 
   it("図鑑を検索で絞り込める", () => {
     renderAt("/lessons");
@@ -518,6 +549,11 @@ describe("画面の組み立て", () => {
     expect(weakNode?.getAttribute("aria-label")).toContain("2 数の和");
   });
 });
+
+
+
+
+
 
 
 

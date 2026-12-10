@@ -184,6 +184,12 @@ export function HomePage() {
               空・1 件・答えなし・重複・上限・前提の崩れ。通る例では見えない落とし穴を集める。
             </p>
           </Link>
+          <Link className="tool-card" to="/course">
+            <h3>目的から選ぶコース</h3>
+            <p>
+              初心者・実務・競プロの 3 コース。章ごとに目標と確認クイズがあり、次の 1 枚が分かる。
+            </p>
+          </Link>
           <Link className="tool-card" to="/verification">
             <h3>何を確かめたか</h3>
             <p>
@@ -273,6 +279,7 @@ export function HomePage() {
     </div>
   );
 }
+
 
 
 
