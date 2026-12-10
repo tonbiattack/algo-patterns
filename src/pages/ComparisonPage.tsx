@@ -409,6 +409,12 @@ export function CompareIndexPage() {
         ))}
       </div>
 
+      <Link className="compare-card compare-card--speed" to="/compare/speed">
+        <h2>操作回数と実測時間</h2>
+        <p>同じ入力で 2 つの解を実際に走らせ、操作回数と実測時間を分けて比べる。</p>
+        <p className="compare-card__meta">6 組 · ウォームアップ + 中央値</p>
+      </Link>
+
       <section className="section section--prose" aria-labelledby="compare-caveat">
         <h2 className="section__title" id="compare-caveat">
           操作回数の数え方
@@ -422,3 +428,4 @@ export function CompareIndexPage() {
     </div>
   );
 }
+

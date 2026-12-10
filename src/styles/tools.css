@@ -1691,3 +1691,81 @@
     gap: 1rem;
   }
 }
+
+/* --- 操作回数と実測時間（#/compare/speed） --- */
+.compare-card--speed {
+  margin-top: 12px;
+  border-style: dashed;
+  background: var(--surface-2, transparent);
+}
+.bench-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-end;
+  margin: 12px 0 4px;
+}
+.bench-controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.bench-controls select {
+  min-width: 14rem;
+  padding: 6px 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.bench-note {
+  margin: 8px 0 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.bench-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+.bench-table caption {
+  text-align: left;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  margin-bottom: 8px;
+}
+.bench-table th,
+.bench-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.bench-table thead th {
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.bench-ops {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.bench-value {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.bench-verdict {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface-2, transparent);
+  font-size: 13.5px;
+  line-height: 1.75;
+}

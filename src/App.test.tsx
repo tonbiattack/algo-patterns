@@ -24,6 +24,7 @@ import { ComplexityPage } from "./pages/ComplexityPage";
 import { DiagnosePage } from "./pages/DiagnosePage";
 import { MapPage } from "./pages/MapPage";
 import { CompareIndexPage, ComparisonPage } from "./pages/ComparisonPage";
+import { BenchmarkPage } from "./pages/BenchmarkPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HistoryPage } from "./pages/HistoryPage";
 
@@ -49,6 +50,7 @@ function renderAt(path: string) {
         <Route path="/map" element={<MapPage />} />
         <Route path="/compare" element={<CompareIndexPage />} />
         <Route path="/compare/:id" element={<ComparisonPage />} />
+        <Route path="/compare/speed" element={<BenchmarkPage />} />
         <Route path="/cases" element={<CasesPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="*" element={<HomePage />} />
@@ -239,6 +241,21 @@ describe("画面の組み立て", () => {
     expect(
       screen.getAllByRole("link", { name: /vs/ }).length,
     ).toBeGreaterThanOrEqual(5);
+
+  });
+
+  it("操作回数と実測時間のページで計測できる", async () => {
+    renderAt("/compare/speed");
+    expect(
+      await screen.findByRole(
+        "heading",
+        { level: 1, name: "操作回数と実測時間" },
+        { timeout: 5000 },
+      ),
+    ).toBeTruthy();
+    expect(screen.getByRole("button", { name: "計測する" })).toBeInTheDocument()
+    expect(screen.getAllByRole("option").length).toBeGreaterThan(6)
+    expect(screen.getAllByRole("option").length).toBeGreaterThan(6);
   });
 
   it("/compare/:id は 2 つの再生を並べる", { timeout: 20000 }, async () => {
@@ -474,3 +491,12 @@ describe("画面の組み立て", () => {
     expect(weakNode?.getAttribute("aria-label")).toContain("2 数の和");
   });
 });
+
+
+
+
+
+
+
+
+

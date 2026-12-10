@@ -79,6 +79,7 @@
 | [比較](https://tonbiattack.github.io/algo-patterns/#/compare) | 同じ入力で愚直な解と最適な解を並べ、操作回数の差をフレームで確かめる | 2 ポインタ vs ハッシュ、貪欲 vs DP、BFS vs DFS |
 | [計算量](https://tonbiattack.github.io/algo-patterns/#/complexity) | O(1)〜O(2ⁿ) の増え方を線形・対数軸で比べ、実測した操作回数と重ねる | 「n=40 で 2ⁿ は現実的か」 |
 | [つながり](https://tonbiattack.github.io/algo-patterns/#/map) | 教材の関係に読了・クイズ正答率・復習予定を重ね、未学習〜習得・弱点を図と一覧で示し「次にやるなら」を提案する。関係は「前提」「応用」「代替」「似ている」で教材をつなぎ、次の 1 枚を選ぶ | 2 数の和 → 3Sum → スライディングウィンドウ |
+| [実測](https://tonbiattack.github.io/algo-patterns/#/compare/speed) | 6 組の解を同じ入力で走らせ、操作回数と実測時間を分けて表示する。ウォームアップ + 5 回の中央値、端末差の注意つき | 線形 vs 二分探索、総当たり vs ハッシュ、素朴な再帰 vs DP |
 | [事例](https://tonbiattack.github.io/algo-patterns/#/cases) | パターンが現場でどう使われるかを、課題・制約・採用理由・代替案・計算量・動くコードで並べる | レート制限のスライディングウィンドウ、DB のハッシュ結合 |
 
 いずれも操作回数や確度は「この図鑑の入力規模での目安」です。実行時間そのものではなく、入力に対して何回作業するかを見ています。
@@ -387,6 +388,7 @@ Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIB
 [MIT](LICENSE) © 2026 tonbiattack
 
 教材の問題文・図・コードはこのリポジトリで自作したものです。第三者の文章やコードは転載していません。
+
 
 
 
