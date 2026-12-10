@@ -214,3 +214,25 @@ hr {
     scroll-behavior: auto !important;
   }
 }
+
+/* 新しい版の通知。押したときだけ切り替える。 */
+.update-banner {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 0.9rem;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 0.7rem 0.9rem 0.7rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 10px 30px rgb(27 33 36 / 18%);
+  font-size: 0.82rem;
+}

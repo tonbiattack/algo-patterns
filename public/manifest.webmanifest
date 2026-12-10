@@ -1,0 +1,18 @@
+{
+  "name": "応用アルゴリズム図鑑 — 動く図で、解き方の引き出しを増やす",
+  "short_name": "アルゴリズム図鑑",
+  "description": "配列・探索・グラフ・DP などの解法を、実行トレースを動かしながら学ぶ日本語の教材アプリ。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f7f3ea",
+  "theme_color": "#1b2430",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useTheme } from "../hooks/useTheme";
 import { Moon, Sun } from "./icons";
 import { ShortcutHelp } from "./ShortcutHelp";
+import { UpdateBanner } from "./UpdateBanner";
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -112,6 +113,8 @@ export function Layout() {
           </div>
         </div>
       </footer>
+      <UpdateBanner />
     </>
   );
 }
+
