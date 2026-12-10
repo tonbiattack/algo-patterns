@@ -133,3 +133,49 @@ export const RELATION_COUNTS: Record<RelationType, number> = {
   alternative: RELATIONS.filter((r) => r.type === 'alternative').length,
   similar: RELATIONS.filter((r) => r.type === 'similar').length,
 };
+
+/** 参照先の教材が存在しない関係を返す（教材の削除・改名の検出用）。 */
+export function missingRelationTargets(relations: Relation[] = RELATIONS): string[] {
+  const issues: string[] = [];
+  for (const relation of relations) {
+    for (const id of [relation.from, relation.to]) {
+      if (!LESSONS.some((lesson) => lesson.id === id)) {
+        issues.push(`${relation.from} → ${relation.to}（${id} が見つかりません）`);
+      }
+    }
+  }
+  return issues;
+}
+
+/**
+ * 「先に読む」依存（前提・応用）の循環を検出する。循環があると学習順の提案が止まる。
+ * 返すのは循環に含まれる教材 id の一覧。
+ */
+export function dependencyCycles(
+  relations: Relation[] = RELATIONS,
+  nodes: string[] = LESSONS.map((lesson) => lesson.id),
+): string[] {
+  const adjacency = new Map<string, string[]>();
+  for (const node of nodes) adjacency.set(node, []);
+  for (const relation of relations) {
+    if (relation.type !== 'prerequisite' && relation.type !== 'application') continue;
+    adjacency.get(relation.from)?.push(relation.to);
+  }
+  const visiting = new Set<string>();
+  const done = new Set<string>();
+  const cycle = new Set<string>();
+  const visit = (node: string, stack: string[]) => {
+    if (done.has(node)) return;
+    const index = stack.indexOf(node);
+    if (index >= 0) {
+      for (const id of stack.slice(index)) cycle.add(id);
+      return;
+    }
+    visiting.add(node);
+    for (const next of adjacency.get(node) ?? []) visit(next, [...stack, node]);
+    visiting.delete(node);
+    done.add(node);
+  };
+  for (const node of nodes) if (!done.has(node)) visit(node, []);
+  return [...cycle].sort();
+}

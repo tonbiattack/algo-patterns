@@ -408,6 +408,33 @@
   fill: var(--moss-soft);
 }
 
+.map__node-box--unseen {
+  stroke-dasharray: 3 2;
+}
+
+.map__node-box--reading {
+  fill: var(--paper-3);
+}
+
+.map__node-box--practicing {
+  fill: var(--amber-soft);
+}
+
+.map__node-box--mastered {
+  fill: var(--moss-soft);
+}
+
+.map__node-box--weak {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 1.1;
+}
+
+.map__node-glyph {
+  font-size: 9px;
+  fill: var(--ink-2);
+  pointer-events: none;
+}
 .map__node-box--selected {
   stroke: var(--accent);
   stroke-width: 2;
@@ -1569,3 +1596,98 @@
   color: var(--accent);
 }
 
+
+.map-reco {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem;
+  margin: 1.4rem 0;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--paper-2);
+}
+
+.map-reco__title {
+  margin: 0 0 0.3rem;
+  font-size: 1rem;
+}
+
+.map-reco__reason {
+  margin: 0 0 0.7rem;
+  color: var(--ink-2);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.map-reco__warn {
+  color: var(--danger);
+  font-size: 0.8rem;
+  margin: 0 0 1rem;
+}
+
+.map-legend__title {
+  margin: 0 0 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.map-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin: 0 0 0.4rem;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.map-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.map-legend__glyph {
+  font-weight: 600;
+}
+
+.map-legend__item--weak .map-legend__glyph {
+  color: var(--danger);
+}
+
+.map-legend__item--mastered .map-legend__glyph {
+  color: var(--moss);
+}
+
+.map-legend__item--practicing .map-legend__glyph {
+  color: var(--amber);
+}
+
+.map-mobile-item__state {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  color: var(--ink-2);
+}
+
+.map-detail__state {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+}
+
+.map-detail__evidence {
+  margin: 0 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 760px) {
+  .map-reco {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}

@@ -10,6 +10,9 @@ import {
   type RelationType,
 } from '../data/map';
 import { useProgress } from '../hooks/useProgress';
+import { MASTERY_GLYPH, MASTERY_LABEL, masteryFor, recommendNext } from '../data/mastery';
+import { dependencyCycles, missingRelationTargets } from '../data/map';
+import { loadReviewStore } from '../data/review';
 
 const TYPE_ORDER: RelationType[] = ['prerequisite', 'application', 'alternative', 'similar'];
 
@@ -54,6 +57,25 @@ export function MapPage() {
   const [query, setQuery] = useState('');
   const [types, setTypes] = useState<RelationType[]>(TYPE_ORDER);
   const { seen } = useProgress();
+  const [cards] = useState(() => loadReviewStore(window.localStorage).cards);
+
+  const seenSet = useMemo(() => new Set(seen), [seen]);
+  const mastery = useMemo(
+    () => new Map(LESSONS.map((lesson) => [lesson.id, masteryFor(lesson.id, seenSet, cards)])),
+    [seenSet, cards],
+  );
+  const mastered = LESSONS.filter((lesson) => mastery.get(lesson.id)?.state === 'mastered').length;
+  const practicing = LESSONS.filter((lesson) => {
+    const state = mastery.get(lesson.id)?.state;
+    return state === 'practicing' || state === 'weak';
+  }).length;
+  const recommendation = recommendNext(
+    LESSONS.map((lesson) => lesson.id),
+    seenSet,
+    cards,
+    (lessonId) => RELATIONS.filter((relation) => relation.type === 'prerequisite' && relation.to === lessonId).map((relation) => relation.from),
+  );
+  const relationIssues = [...missingRelationTargets(), ...dependencyCycles()];
 
   const { columns, positions, width, height } = useMemo(() => layout(), []);
 
@@ -84,6 +106,9 @@ export function MapPage() {
 
   const focus = selected ? neighborsOf(selected) : [];
   const selectedLesson = selected ? LESSON_BY_ID[selected] : undefined;
+  const selectedInfo = selectedLesson
+    ? (mastery.get(selectedLesson.id) ?? masteryFor(selectedLesson.id, seenSet, cards))
+    : undefined;
 
   const toggleType = (type: RelationType) => {
     setTypes((current) =>
@@ -109,10 +134,41 @@ export function MapPage() {
           「同じ問題の別解か」を表す。点を選ぶと、その教材から辿れる関係だけが濃くなる。
         </p>
         <p className="page-head__meta">
-          {LESSONS.length} 図版 · {RELATIONS.length} 本の関係 · 読了 {seen.length} 図版
+          {LESSONS.length} 図版 · {RELATIONS.length} 本の関係 · 読了 {seen.length} · 練習中 {practicing} · 習得 {mastered}
         </p>
       </header>
 
+      <section className="map-reco" aria-labelledby="map-reco-heading">
+        <div>
+          <h2 className="map-reco__title" id="map-reco-heading">次にやるなら</h2>
+          {recommendation ? (
+            <>
+              <p className="map-reco__reason">{recommendation.reason}</p>
+              <Link className="btn btn--sm" to={`/lessons/${recommendation.lessonId}`}>
+                {String(LESSON_BY_ID[recommendation.lessonId]?.plate ?? '').padStart(3, '0')}{' '}
+                {LESSON_BY_ID[recommendation.lessonId]?.title ?? recommendation.lessonId} を開く
+              </Link>
+            </>
+          ) : (
+            <p className="map-reco__reason">すべての図版を読み終えています。弱点の復習を続けましょう。</p>
+          )}
+        </div>
+        <div>
+          <p className="map-legend__title">理解度の見方</p>
+          <ul className="map-legend">
+            {(Object.keys(MASTERY_LABEL) as Array<keyof typeof MASTERY_LABEL>).map((state) => (
+              <li key={state} className={`map-legend__item map-legend__item--${state}`}>
+                <span className="map-legend__glyph" aria-hidden="true">{MASTERY_GLYPH[state]}</span>
+                {MASTERY_LABEL[state]}
+              </li>
+            ))}
+          </ul>
+          <p className="chart-note">読了は図版を開いただけ、習得はクイズで連続正解した状態です。</p>
+        </div>
+      </section>
+      {relationIssues.length > 0 && (
+        <p className="map-reco__warn" role="status">`n          関係データの確認: {relationIssues.join('、')}（相互依存は学習順の提案では無視します）`n        </p>
+      )}
       <section className="section" aria-labelledby="map-controls-heading">
         <div className="section__head">
           <h2 className="section__title" id="map-controls-heading">
@@ -220,6 +276,7 @@ export function MapPage() {
               const isSelected = selected === lesson.id;
               const isMatch = matched.size > 0 && matched.has(lesson.id);
               const dim = matched.size > 0 && !isMatch;
+              const info = mastery.get(lesson.id) ?? masteryFor(lesson.id, seenSet, cards);
               return (
                 <g
                   key={lesson.id}
@@ -227,7 +284,7 @@ export function MapPage() {
                   className="map__node"
                   role="button"
                   tabIndex={0}
-                  aria-label={`${String(lesson.plate).padStart(3, '0')} ${lesson.title}`}
+                  aria-label={`${String(lesson.plate).padStart(3, '0')} ${lesson.title}・${MASTERY_LABEL[info.state]}`}
                   aria-pressed={isSelected}
                   onClick={() => setSelected(lesson.id)}
                   onKeyDown={onNodeKey(lesson.id)}
@@ -237,11 +294,12 @@ export function MapPage() {
                     width={NODE_W}
                     height={NODE_H}
                     rx={4}
-                    className={`map__node-box${isSelected ? ' map__node-box--selected' : ''}${
+                    className={`map__node-box map__node-box--${info.state}${isSelected ? ' map__node-box--selected' : ''}${
                       isMatch ? ' map__node-box--match' : ''
-                    }${seen.includes(lesson.id) ? ' map__node-box--seen' : ''}`}
+                    }`}
                   />
-                  <text x={6} y={14} className="map__node-label">
+                  <text x={6} y={14} className="map__node-glyph" aria-hidden="true">{MASTERY_GLYPH[info.state]}</text>
+                  <text x={18} y={14} className="map__node-label">
                     {String(lesson.plate).padStart(3, '0')} {lesson.title.length > 14 ? `${lesson.title.slice(0, 14)}…` : lesson.title}
                   </text>
                   {relationCount(lesson.id) > 0 && (
@@ -267,6 +325,12 @@ export function MapPage() {
                 <span>
                   {String(lesson.plate).padStart(3, '0')} {lesson.title}
                 </span>
+                <span className="map-mobile-item__state">
+                  <span aria-hidden="true">
+                    {MASTERY_GLYPH[(mastery.get(lesson.id) ?? masteryFor(lesson.id, seenSet, cards)).state]}
+                  </span>{' '}
+                  {MASTERY_LABEL[(mastery.get(lesson.id) ?? masteryFor(lesson.id, seenSet, cards)).state]}
+                </span>
                 <span className="cell-note">関係 {relationCount(lesson.id)} 本</span>
               </button>
             </li>
@@ -287,8 +351,16 @@ export function MapPage() {
               <Link to={`/lessons/${selectedLesson.id}`}>
                 {String(selectedLesson.plate).padStart(3, '0')} {selectedLesson.title}
               </Link>
-              {seen.includes(selectedLesson.id) && <span className="map-detail__seen">読了</span>}
+              {selectedInfo && (
+                <span className={`map-detail__state map-detail__state--${selectedInfo.state}`}>
+                  <span aria-hidden="true">{MASTERY_GLYPH[selectedInfo.state]}</span>{' '}
+                  {MASTERY_LABEL[selectedInfo.state]}
+                </span>
+              )}
             </p>
+            {selectedInfo && (
+              <p className="map-detail__evidence">{selectedInfo.evidence.join(' ・ ')}</p>
+            )}
             {TYPE_ORDER.map((type) => {
               const items = focus.filter((item) => item.type === type);
               if (items.length === 0) return null;
@@ -322,3 +394,9 @@ export function MapPage() {
     </div>
   );
 }
+
+
+
+
+
+

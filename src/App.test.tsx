@@ -443,4 +443,34 @@ describe("画面の組み立て", () => {
     expect(screen.getByRole("button", { name: /Markdown（AI 共有）/ })).toBeTruthy();
     expect(screen.getByLabelText("JSON ファイル")).toBeTruthy();
   });
+
+  it("つながりページに理解度と次の提案を出す", () => {
+    window.localStorage.clear();
+    window.localStorage.setItem("algo-patterns:progress:v1", JSON.stringify({ seen: ["two-sum"], quizzes: {} }));
+    window.localStorage.setItem(
+      REVIEW_STORAGE_KEY,
+      JSON.stringify({
+        version: 1,
+        cards: {
+          "two-sum::a": {
+            questionId: "two-sum::a",
+            lessonId: "two-sum",
+            category: "解法選択",
+            variant: "v1",
+            attempts: 2,
+            correct: 0,
+            streak: 0,
+            lastAt: "2026-01-01",
+            due: "2026-01-02",
+          },
+        },
+      }),
+    );
+    renderAt("/map");
+    expect(screen.getByRole("heading", { name: "次にやるなら" })).toBeTruthy();
+    expect(screen.getByText(/弱点になっています/)).toBeTruthy();
+    expect(screen.getByText("弱点", { selector: ".map-legend__item" })).toBeTruthy();
+    const weakNode = document.querySelector(".map__node[aria-label*='弱点']");
+    expect(weakNode?.getAttribute("aria-label")).toContain("2 数の和");
+  });
 });
