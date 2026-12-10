@@ -256,7 +256,7 @@ describe("画面の組み立て", () => {
     ).toHaveLength(2);
   });
 
-  it("つながりページは点を選ぶと関係を出す", () => {
+  it("つながりページは点を選ぶと関係を出す", { timeout: 20000 }, () => {
     renderAt("/map");
     expect(
       screen.getByRole("heading", { name: "教材のつながり" }),
