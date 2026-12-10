@@ -10,7 +10,8 @@ const formatMs = (value: number | null) =>
 
 const ratio = (a: number, b: number) => {
   if (a === 0 || b === 0) return null
-  return a >= b ? { times: a / b, side: 'A' } : { times: b / a, side: 'B' }
+  // 操作が少ない側を名指しする。A が少なければ「A が b/a 倍少ない」。
+  return a <= b ? { times: b / a, side: 'A' } : { times: a / b, side: 'B' }
 }
 
 export function BenchmarkPage() {
@@ -177,5 +178,6 @@ export function BenchmarkPage() {
 }
 
 export default BenchmarkPage
+
 
 
