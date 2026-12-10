@@ -69,7 +69,7 @@ export function CodePane({
 
   // 実行中の行が画面外なら、コード欄の中だけをスクロールする。
   useEffect(() => {
-    if (lang !== 'ts' || activeLine === undefined) return;
+    if (activeLine === undefined) return;
     const body = bodyRef.current;
     if (!body) return;
     const element = body.querySelector<HTMLElement>(`[data-line="${activeLine}"]`);
@@ -124,7 +124,7 @@ export function CodePane({
       >
         {highlighted.map((tokens, index) => {
           const lineNo = index + 1;
-          const active = lang === 'ts' && activeLine === lineNo;
+          const active = activeLine === lineNo;
           return (
             <div
               key={lineNo}
@@ -160,3 +160,4 @@ export function CodePane({
     </div>
   );
 }
+

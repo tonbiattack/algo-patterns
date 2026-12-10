@@ -33,8 +33,10 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run stats:check && npm run lint && npm run typecheck && npm run test",
-    "stats": "vite-node scripts/sync-stats.mts",
+"check": "npm run stats:check && npm run line-map:check && npm run lint && npm run typecheck && npm run test",
+"stats": "vite-node scripts/sync-stats.mts",
+"line-map": "vite-node scripts/line-map.mts",
+"line-map:check": "vite-node scripts/line-map.mts --check",
     "stats:check": "vite-node scripts/sync-stats.mts --check",
     "seo:check": "vite-node scripts/seo-check.mts",
     "test:e2e": "playwright test",
@@ -68,3 +70,5 @@
     "vitest": "^3.2.4"
   }
 }
+
+

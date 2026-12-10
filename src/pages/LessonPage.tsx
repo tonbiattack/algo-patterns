@@ -6,6 +6,7 @@ import { usePlayer } from '../hooks/usePlayer';
 import { useProgress } from '../hooks/useProgress';
 import { getLesson, LESSON_BY_ID } from '../lessons';
 import { CodePane } from '../components/CodePane';
+import { syncedLine } from '../data/line-map';
 import { DifficultyBadge } from '../components/DifficultyBadge';
 import { InputEditor } from '../components/InputEditor';
 import { Player } from '../components/Player';
@@ -248,7 +249,12 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
 
         <aside className="lesson-side">
-          <CodePane code={lesson.code} activeLine={step?.line} lang={lang} onLangChange={setLang} />
+          <CodePane
+            code={lesson.code}
+            activeLine={syncedLine(lesson.id, step?.line, lang)}
+            lang={lang}
+            onLangChange={setLang}
+          />
           <div className="facts">
             <h3>この型の輪郭</h3>
             <dl>
@@ -548,3 +554,5 @@ function ShareDialog({
     </div>
   );
 }
+
+
