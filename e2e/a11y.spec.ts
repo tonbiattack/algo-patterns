@@ -18,6 +18,8 @@ const PAGES = [
   { path: "./#/verification", name: "検証" },
   { path: "./#/compare", name: "比較" },
   { path: "./#/compare/two-pointers-vs-hash", name: "比較の詳細" },
+  { path: "./#/compare/speed", name: "操作回数と実測時間" },
+  { path: "./#/edge-cases", name: "境界値と壊れた入力" },
   { path: "./#/complexity", name: "計算量" },
   { path: "./#/cases", name: "実務事例" },
   { path: "./#/diagnose", name: "診断" },
@@ -48,3 +50,5 @@ for (const target of PAGES) {
     expect(serious, detail).toEqual([]);
   });
 }
+
+

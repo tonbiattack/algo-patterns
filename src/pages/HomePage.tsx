@@ -165,6 +165,18 @@ export function HomePage() {
               日付から決まる 3 問。解いた日が続くと連続日数が伸び、未達成でも記録は減らない。
             </p>
           </Link>
+          <Link className="tool-card" to="/compare/speed">
+            <h3>回数と時間を測る</h3>
+            <p>
+              6 組の解を同じ入力で走らせ、操作回数と実測時間を分けて見る。時間は端末差の目安。
+            </p>
+          </Link>
+          <Link className="tool-card" to="/edge-cases">
+            <h3>境界値と壊れた入力</h3>
+            <p>
+              空・1 件・答えなし・重複・上限・前提の崩れ。通る例では見えない落とし穴を集める。
+            </p>
+          </Link>
           <Link className="tool-card" to="/verification">
             <h3>何を確かめたか</h3>
             <p>
@@ -228,3 +240,4 @@ export function HomePage() {
     </div>
   );
 }
+

@@ -108,6 +108,8 @@ export function Layout() {
             <NavLink to="/diagnose">診断</NavLink>
             <NavLink to="/map">つながり</NavLink>
             <NavLink to="/compare">比較</NavLink>
+            <NavLink to="/compare/speed">実測</NavLink>
+            <NavLink to="/edge-cases">境界値</NavLink>
             <NavLink to="/cases">事例</NavLink>
             <NavLink to="/verification">検証</NavLink>
             <NavLink to="/export">書き出し</NavLink>
@@ -118,5 +120,7 @@ export function Layout() {
     </>
   );
 }
+
+
 
 

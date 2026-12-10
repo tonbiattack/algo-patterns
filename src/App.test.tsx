@@ -25,6 +25,7 @@ import { DiagnosePage } from "./pages/DiagnosePage";
 import { MapPage } from "./pages/MapPage";
 import { CompareIndexPage, ComparisonPage } from "./pages/ComparisonPage";
 import { BenchmarkPage } from "./pages/BenchmarkPage";
+import { EdgeCasesPage } from "./pages/EdgeCasesPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HistoryPage } from "./pages/HistoryPage";
 
@@ -51,6 +52,7 @@ function renderAt(path: string) {
         <Route path="/compare" element={<CompareIndexPage />} />
         <Route path="/compare/:id" element={<ComparisonPage />} />
         <Route path="/compare/speed" element={<BenchmarkPage />} />
+        <Route path="/edge-cases" element={<EdgeCasesPage />} />
         <Route path="/cases" element={<CasesPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="*" element={<HomePage />} />
@@ -256,6 +258,17 @@ describe("画面の組み立て", () => {
     expect(screen.getByRole("button", { name: "計測する" })).toBeInTheDocument()
     expect(screen.getAllByRole("option").length).toBeGreaterThan(6)
     expect(screen.getAllByRole("option").length).toBeGreaterThan(6);
+  });
+
+  it("境界値のページで種類を絞り込める", () => {
+    renderAt("/edge-cases");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "境界値と壊れた入力" }),
+    ).toBeInTheDocument();
+    expect(document.querySelectorAll(".edge-card").length).toBeGreaterThanOrEqual(6);
+    fireEvent.click(screen.getByRole("button", { name: /空の入力/ }));
+    expect(document.querySelectorAll(".edge-card").length).toBe(1);
+    expect(screen.getByText("空の配列に目標値を渡す")).toBeInTheDocument();
   });
 
   it("/compare/:id は 2 つの再生を並べる", { timeout: 20000 }, async () => {
@@ -491,6 +504,7 @@ describe("画面の組み立て", () => {
     expect(weakNode?.getAttribute("aria-label")).toContain("2 数の和");
   });
 });
+
 
 
 
