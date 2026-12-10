@@ -107,3 +107,14 @@ test('step prediction quiz scores a fixed seed', async ({ page }) => {
   await page.goto('/#/quiz/steps?seed=42');
   await expect(page.locator('.quiz-prompt')).toHaveText(prompt);
 });
+
+test('fill quiz blanks a line and scores the answer', async ({ page }) => {
+  await page.goto('/#/quiz/fill?seed=5');
+  await expect(page.getByRole('heading', { name: 'コードの要所を埋める' })).toBeVisible();
+  await expect(page.locator('.qcode')).toContainText('▁▁');
+  await expect(page.locator('.quiz-option')).toHaveCount(4);
+  await page.locator('.quiz-option').first().click();
+  await expect(page.locator('.quiz-feedback')).toBeVisible();
+  await page.getByRole('button', { name: /次の問題/ }).click();
+  await expect(page.locator('.quiz-progress')).toContainText('02 /');
+});

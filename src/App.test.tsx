@@ -10,6 +10,7 @@ import { QuizPage } from './pages/QuizPage';
 import { RandomQuizPage } from './pages/RandomQuizPage';
 import { ComplexityQuizPage } from './pages/ComplexityQuizPage';
 import { StepQuizPage } from './pages/StepQuizPage';
+import { FillQuizPage } from './pages/FillQuizPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { VerificationPage } from './pages/VerificationPage';
 import { ComplexityPage } from './pages/ComplexityPage';
@@ -27,6 +28,7 @@ function renderAt(path: string) {
         <Route path="/quiz/random" element={<RandomQuizPage />} />
         <Route path="/quiz/complexity" element={<ComplexityQuizPage />} />
         <Route path="/quiz/steps" element={<StepQuizPage />} />
+        <Route path="/quiz/fill" element={<FillQuizPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -186,6 +188,18 @@ describe('画面の組み立て', () => {
     fireEvent.click(options[0]);
     expect(screen.getByText(/答えは/)).toBeInTheDocument();
     expect(screen.getByText(/このステップから教材で見る/)).toBeInTheDocument();
+  });
+
+  it('穴埋めクイズは空欄入りのコードと4択を出し、正解を示す', () => {
+    renderAt('/quiz/fill?seed=5');
+    expect(screen.getByRole('heading', { name: 'コードの要所を埋める' })).toBeInTheDocument();
+    expect(screen.getByText(/▁▁▁/)).toBeInTheDocument();
+    const options = screen
+      .getAllByRole('button')
+      .filter((button) => button.className.includes('quiz-option'));
+    expect(options.length).toBe(4);
+    fireEvent.click(options[0]);
+    expect(screen.getByText(/正解は/)).toBeInTheDocument();
   });
 });
 

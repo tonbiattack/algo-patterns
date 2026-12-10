@@ -9,6 +9,7 @@ const PAGES = [
   { path: './#/quiz/random', name: 'ランダム出題' },
   { path: './#/quiz/complexity', name: '計算量クイズ' },
   { path: './#/quiz/steps?seed=42', name: 'ステップ予測クイズ' },
+  { path: './#/quiz/fill?seed=5', name: '穴埋めクイズ' },
   { path: './#/quiz/random?seed=42', name: 'ランダム出題（出題中）' },
   { path: './#/roadmap', name: 'ロードマップ' },
   { path: './#/verification', name: '検証' },
@@ -37,6 +38,7 @@ for (const target of PAGES) {
     expect(serious, detail).toEqual([]);
   });
 }
+
 
 
 
