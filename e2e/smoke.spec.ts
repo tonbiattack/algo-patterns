@@ -62,11 +62,15 @@ for (const viewport of [
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     for (const path of ['./', './#/lessons', './#/lessons/dijkstra', './#/quiz', './#/roadmap', './#/compare', './#/compare/two-pointers-vs-hash', './#/complexity', './#/diagnose', './#/map']) {
       await page.goto(path);
-      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
       expect(overflow, `${path} が横に ${overflow}px はみ出している`).toBeLessThanOrEqual(1);
     }
   });
 }
+
 
 
 
