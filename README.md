@@ -274,6 +274,8 @@ npx vite preview --base /algo-patterns/
 
 ## 品質保証
 
+出題（解法選択・ステップ予測・穴埋め・計算量・反例・バグ修正）の正しさは、機械的な検証と内容レビューを分けて [docs/quiz-review.md](docs/quiz-review.md) に記録しています。難易度の基準と seed の再現性もそこにまとめています。
+
 図版の正しさは、次の 3 段のゲートで確かめています。数字はすべて実データから生成しており、手で書きません（`npm run stats` で更新、`npm run stats:check` で陳腐化を CI が検出）。
 
 <!-- stats:start -->
@@ -391,6 +393,7 @@ Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIB
 [MIT](LICENSE) © 2026 tonbiattack
 
 教材の問題文・図・コードはこのリポジトリで自作したものです。第三者の文章やコードは転載していません。
+
 
 
 
