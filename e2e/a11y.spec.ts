@@ -13,6 +13,7 @@ const PAGES = [
   { path: "./#/quiz/random?seed=42", name: "ランダム出題（出題中）" },
   { path: "./#/quiz/bugs", name: "バグ修正チャレンジ" },
   { path: "./#/review", name: "復習ダッシュボード" },
+  { path: "./#/daily", name: "デイリーチャレンジ" },
   { path: "./#/roadmap", name: "ロードマップ" },
   { path: "./#/verification", name: "検証" },
   { path: "./#/compare", name: "比較" },

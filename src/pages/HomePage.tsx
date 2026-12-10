@@ -159,6 +159,12 @@ export function HomePage() {
               間違えた問題と、しばらく解いていない問題を、連続正解の回数から出し直す。
             </p>
           </Link>
+          <Link className="tool-card" to="/daily">
+            <h3>今日の1問</h3>
+            <p>
+              日付から決まる 3 問。解いた日が続くと連続日数が伸び、未達成でも記録は減らない。
+            </p>
+          </Link>
           <Link className="tool-card" to="/verification">
             <h3>何を確かめたか</h3>
             <p>

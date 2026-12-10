@@ -13,7 +13,9 @@ import { StepQuizPage } from "./pages/StepQuizPage";
 import { FillQuizPage } from "./pages/FillQuizPage";
 import { CounterexamplePage } from "./pages/CounterexamplePage";
 import { BugsQuizPage } from "./pages/BugsQuizPage";
+import { DailyPage } from "./pages/DailyPage";
 import { ReviewPage } from "./pages/ReviewPage";
+import { DAILY_STORAGE_KEY, dateKey } from "./data/daily";
 import { REVIEW_STORAGE_KEY } from "./data/review";
 import { RoadmapPage } from "./pages/RoadmapPage";
 import { VerificationPage } from "./pages/VerificationPage";
@@ -37,6 +39,7 @@ function renderAt(path: string) {
         <Route path="/quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="/quiz/bugs" element={<BugsQuizPage />} />
         <Route path="/review" element={<ReviewPage />} />
+        <Route path="/daily" element={<DailyPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
         <Route path="/verification" element={<VerificationPage />} />
         <Route path="/complexity" element={<ComplexityPage />} />
@@ -333,6 +336,25 @@ describe("画面の組み立て", () => {
     expect(raw).toContain("解法選択");
   });
 
+
+  it("デイリーチャレンジは3問を出し、回答すると今日の記録が保存される", () => {
+    const today = dateKey();
+    const first = renderAt("/daily");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("デイリーチャレンジ");
+    const options = screen
+      .getAllByRole("button")
+      .filter((button) => button.className.includes("quiz-option"));
+    expect(options).toHaveLength(12);
+    [0, 4, 8].forEach((index) => fireEvent.click(options[index]));
+    const raw = window.localStorage.getItem(DAILY_STORAGE_KEY);
+    expect(raw).toBeTruthy();
+    const store = JSON.parse(raw as string) as { days: Record<string, { total: number; correct: number }> };
+    expect(store.days[today].total).toBe(3);
+    expect(store.days[today].correct).toBeGreaterThanOrEqual(0);
+    first.unmount();
+    renderAt("/daily");
+    expect(document.querySelector(".daily__progress")?.textContent).toMatch(/問正解|未受験/);
+  });
   it("バグ修正チャレンジは行と修正候補を選ぶとトレースと理由を出す", () => {
     renderAt("/quiz/bugs");
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("バグ修正チャレンジ");

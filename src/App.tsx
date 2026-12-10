@@ -79,6 +79,10 @@ const RoadmapPage = page(() =>
     default: module.RoadmapPage,
   })),
 );
+const DailyPage = page(() =>
+  import("./pages/DailyPage").then((module) => ({ default: module.DailyPage }))
+);
+
 const ReviewPage = page(() =>
   import("./pages/ReviewPage").then((module) => ({ default: module.ReviewPage }))
 );
@@ -143,6 +147,7 @@ export function App() {
         <Route path="neetcode" element={<NeetcodePage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
         <Route path="review" element={<ReviewPage />} />
+        <Route path="daily" element={<DailyPage />} />
         <Route path="verification" element={<VerificationPage />} />
         <Route path="complexity" element={<ComplexityPage />} />
         <Route path="diagnose" element={<DiagnosePage />} />
