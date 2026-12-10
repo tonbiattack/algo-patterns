@@ -38,7 +38,7 @@ export function lessonImage(id: string): string {
 /** 一覧・詳細・教材で重複しないタイトルにする。 */
 export function lessonSeo(lesson: Lesson): SeoMeta {
   const title = `${lesson.title}（${lesson.pattern}）— ${SITE.name}`;
-  const description = `${lesson.summary} 計算量 O(${lesson.complexity.time}) / 空間 O(${lesson.complexity.space})。`;
+  const description = `${lesson.summary} 計算量 ${lesson.complexity.time} / 空間 ${lesson.complexity.space}。`;
   return {
     title,
     description,
@@ -63,7 +63,7 @@ export function lessonFallbackHtml(lesson: Lesson): string {
   return [
     `<h1>${escapeHtml(lesson.title)}</h1>`,
     `<p>${escapeHtml(lesson.summary)}</p>`,
-    `<p>計算量: 時間 O(${escapeHtml(lesson.complexity.time)}) / 空間 O(${escapeHtml(lesson.complexity.space)})</p>`,
+    `<p>計算量: 時間 ${escapeHtml(lesson.complexity.time)} / 空間 ${escapeHtml(lesson.complexity.space)}</p>`,
     `<p>${escapeHtml(lesson.problem)}</p>`,
     `<p>${escapeHtml(lesson.insight)}</p>`,
     `<p><a href="${SITE.url}/#/lessons/${lesson.id}">図鑑で開く</a></p>`,
