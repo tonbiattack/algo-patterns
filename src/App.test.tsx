@@ -75,6 +75,20 @@ describe("画面の組み立て", () => {
     ).toBeInTheDocument();
   });
 
+  it("ホームに関連サービスへの外部リンクが出る", () => {
+    renderAt("/");
+    expect(
+      screen.getByRole("heading", { name: "同じ運営者の学習サイト" }),
+    ).toBeInTheDocument();
+    const links = screen.getAllByRole("link", { name: /query-rush|sql-detective|security-visualizer/ });
+    expect(links.length).toBe(3);
+    for (const link of links) {
+      expect(link).toHaveAttribute("href");
+      expect(link.getAttribute("href")).toMatch(/^https:/);
+      expect(link).toHaveAttribute("target", "_blank");
+    }
+  });
+
   it("図鑑を検索で絞り込める", () => {
     renderAt("/lessons");
     const search = screen.getByRole("searchbox");

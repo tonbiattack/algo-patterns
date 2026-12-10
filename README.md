@@ -372,6 +372,17 @@ Player（再生位置） ──► Stage（Frame を描画） ＋ CodePane（行
 - [ ] 図版のさらなる追加（グラフ・DP の応用）
 - [ ] 教材内容の継続的なレビュー
 
+## 関連サービス
+
+同じ運営者が公開している学習サイトのうち、この図鑑と内容がつながるものだけを紹介します。どれもログイン不要・広告なしで、外部サイトとして新しいタブで開きます。
+
+| サイト | 内容 | つながり |
+| --- | --- | --- |
+| [query-rush](https://tonbiattack.github.io/query-rush/) | 絞り込み前後のテーブルを見て、どの WHERE でそうなったかを当てる SQL 認識ゲーム | 条件を絞る考え方は、2 ポインタやスライディングウィンドウと近い |
+| [sql-detective](https://tonbiattack.github.io/sql-detective/) | ログ DB から証拠をたどって犯人を告発する推理ゲーム | 証拠を 1 つずつ絞る進め方は、探索の枝刈りや反例探しの練習になる |
+| [security-visualizer](https://tonbiattack.github.io/security-visualizer/) | Web セキュリティの仕組みを図解と模擬操作で学ぶ教材 | 入力の前提が崩れる例を、境界値の観点で並べて読める |
+
+外部リンクは掲載時点（2026-12）に HTTP 200 を確認しています。リンク切れを見つけたら Issue で知らせてください。
 ## コントリビュート
 
 Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIBUTING.md) と [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) を確認してください。
@@ -393,6 +404,7 @@ Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIB
 [MIT](LICENSE) © 2026 tonbiattack
 
 教材の問題文・図・コードはこのリポジトリで自作したものです。第三者の文章やコードは転載していません。
+
 
 
 

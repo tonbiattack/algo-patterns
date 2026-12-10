@@ -9,6 +9,7 @@ import { LessonRow } from "../components/LessonRow";
 import { Player } from "../components/Player";
 import { Stage } from "../components/viz/Stage";
 import { ArrowRight } from "../components/icons";
+import { RELATED_SERVICES } from "../data/related-services";
 
 const HERO_LESSON = twoSum;
 const HERO_INPUT = "2, 7, 11, 15 | 9";
@@ -213,6 +214,32 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="section related-section">
+        <div className="section__head">
+          <h2 className="section__title">同じ運営者の学習サイト</h2>
+          <p className="section__note">どれもログイン不要・広告なしで読めます。</p>
+        </div>
+        <div className="related">
+          {RELATED_SERVICES.map((service) => (
+            <a
+              className="related-card"
+              key={service.id}
+              href={service.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="related-card__name">
+                {service.name}
+                <span className="related-card__external" aria-label="外部リンク">
+                  ↗
+                </span>
+              </span>
+              <span className="related-card__summary">{service.summary}</span>
+              <span className="related-card__link">{service.link}</span>
+            </a>
+          ))}
+        </div>
+      </section>
       <section className="section why-section">
         <div className="section__head">
           <h2 className="section__title">図で覚える理由</h2>
@@ -246,5 +273,6 @@ export function HomePage() {
     </div>
   );
 }
+
 
 

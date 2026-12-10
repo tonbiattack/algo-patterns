@@ -2327,3 +2327,58 @@
     border-left: 0;
   }
 }
+
+/* 関連サービス -------------------------------------------------------- */
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 0.9rem;
+}
+
+.related-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.related-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.related-card__name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.related-card__external {
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.related-card__summary {
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.related-card__link {
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
+.section__note {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
