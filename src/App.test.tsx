@@ -25,6 +25,7 @@ import { DiagnosePage } from "./pages/DiagnosePage";
 import { MapPage } from "./pages/MapPage";
 import { CompareIndexPage, ComparisonPage } from "./pages/ComparisonPage";
 import { CasesPage } from "./pages/CasesPage";
+import { HistoryPage } from "./pages/HistoryPage";
 
 function renderAt(path: string) {
   return render(
@@ -49,6 +50,7 @@ function renderAt(path: string) {
         <Route path="/compare" element={<CompareIndexPage />} />
         <Route path="/compare/:id" element={<ComparisonPage />} />
         <Route path="/cases" element={<CasesPage />} />
+        <Route path="/history" element={<HistoryPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
     </MemoryRouter>,
@@ -425,5 +427,20 @@ describe("画面の組み立て", () => {
       target: { value: "レート制限" },
     });
     expect(screen.getByText(/件$/)).toBeInTheDocument();
+  });
+
+  it("学習履歴のバックアップ画面が現在の記録を表示する", () => {
+    window.localStorage.clear();
+    window.localStorage.setItem(
+      "algo-patterns:progress:v1",
+      JSON.stringify({ seen: ["two-sum", "valid-anagram"], quizzes: {} }),
+    );
+    renderAt("/history");
+    expect(screen.getByRole("heading", { name: "学習履歴のバックアップ" })).toBeTruthy();
+    expect(screen.getByText(/学習済み 2 図版/)).toBeTruthy();
+    expect(screen.getByRole("button", { name: /JSON（バックアップ）/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /CSV（分析）/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Markdown（AI 共有）/ })).toBeTruthy();
+    expect(screen.getByLabelText("JSON ファイル")).toBeTruthy();
   });
 });

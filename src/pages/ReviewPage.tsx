@@ -27,6 +27,9 @@ export function ReviewPage() {
           日後に再出題します。保存はブラウザの中だけです。
         </p>
         <p className="page-head__meta">{todayLabel()} ・ 記録 {total} 問</p>
+        <p className="review__history">
+          <Link to="/history">学習履歴を保存・復元する</Link>
+        </p>
       </header>
 
       <section className="review__today" aria-labelledby="review-today-heading">
@@ -110,3 +113,4 @@ export function ReviewPage() {
     </div>
   );
 }
+

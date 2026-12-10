@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const STORAGE_KEY = 'algo-patterns:progress:v1';
+export const PROGRESS_STORAGE_KEY = 'algo-patterns:progress:v1';
 
 export interface QuizAttempt {
   correct: number;
@@ -13,12 +13,12 @@ export interface ProgressState {
   quizzes: Record<string, QuizAttempt>;
 }
 
-const EMPTY: ProgressState = { seen: [], quizzes: {} };
+export const EMPTY_PROGRESS: ProgressState = { seen: [], quizzes: {} };
 
-function read(): ProgressState {
+export function readProgress(storage: Pick<Storage, 'getItem'>): ProgressState {
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (!raw) return EMPTY;
+    const raw = storage.getItem(PROGRESS_STORAGE_KEY);
+    if (!raw) return EMPTY_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<ProgressState>;
     return {
       seen: Array.isArray(parsed.seen) ? parsed.seen.filter((id) => typeof id === 'string') : [],
@@ -28,13 +28,13 @@ function read(): ProgressState {
           : {},
     };
   } catch {
-    return EMPTY;
+    return EMPTY_PROGRESS;
   }
 }
 
-function write(state: ProgressState) {
+export function writeProgress(storage: Pick<Storage, 'setItem'>, state: ProgressState) {
   try {
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    storage.setItem(PROGRESS_STORAGE_KEY, JSON.stringify(state));
   } catch {
     /* 保存できなくてもセッション中は動く */
   }
@@ -42,10 +42,10 @@ function write(state: ProgressState) {
 
 /** 学習状態（読んだ教材・クイズの結果）を localStorage に保存する。 */
 export function useProgress() {
-  const [state, setState] = useState<ProgressState>(read);
+  const [state, setState] = useState<ProgressState>(() => readProgress(window.localStorage));
 
   useEffect(() => {
-    write(state);
+    writeProgress(window.localStorage, state);
   }, [state]);
 
   const markSeen = useCallback((lessonId: string) => {
@@ -65,7 +65,7 @@ export function useProgress() {
     }));
   }, []);
 
-  const reset = useCallback(() => setState(EMPTY), []);
+  const reset = useCallback(() => setState(EMPTY_PROGRESS), []);
 
   return { ...state, markSeen, recordQuiz, reset };
 }
