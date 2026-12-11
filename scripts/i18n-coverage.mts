@@ -60,8 +60,10 @@ for (const lesson of LESSONS) {
   pair(lesson.id, 'outputSpec', lesson.outputSpec, t.outputSpec)
   pair(lesson.id, 'insight', lesson.insight, t.insight)
   pair(lesson.id, 'complexityNote', lesson.complexity.note, t.complexityNote)
-  pair(lesson.id, 'bruteForceName', lesson.bruteForce.name, t.bruteForceName)
-  pair(lesson.id, 'bruteForce', lesson.bruteForce.description, t.bruteForce)
+  if (lesson.bruteForce) {
+    pair(lesson.id, 'bruteForceName', lesson.bruteForce.name, t.bruteForceName)
+    pair(lesson.id, 'bruteForce', lesson.bruteForce.description, t.bruteForce)
+  }
   pairAll(lesson.id, 'constraints', lesson.constraints, t.constraints)
   pairAll(lesson.id, 'applicability', lesson.applicability, t.applicability)
   pairAll(lesson.id, 'counterexamples', lesson.counterexamples, t.counterexamples)
@@ -107,5 +109,6 @@ if (strict && (incomplete > 0 || translated < MIN_TRANSLATED || numericDrift.len
   console.error('\n英語化の品質ゲートに失敗しました。')
   process.exit(1)
 }
+
 
 

@@ -1,0 +1,88 @@
+{
+  "id": "tarjan-scc",
+  "title": "強連結成分（Tarjan）",
+  "summary": "DFS の訪問順 index と lowlink を使い、1 回の走査で有向グラフの強連結成分を切り出す。",
+  "pattern": "強連結成分 — Tarjan",
+  "problem": "有向グラフで、互いに行き来できる頂点どうしを同じグループ（強連結成分, SCC）にまとめたい。頂点名と有向辺の列が与えられる。各 SCC を頂点名の辞書順で並べ、SCC の列も先頭頂点の辞書順で並べた結果を返せ。",
+  "inputSpec": "有向辺をカンマ区切りで入力する。形式は A->B。頂点名は英数字 1〜数文字。例: A->B, B->C, C->A, B->D",
+  "outputSpec": "強連結成分の配列を JSON 文字列で返す。例: [[\"A\",\"B\",\"C\"],[\"D\"]]",
+  "constraints": [
+    "1 ≤ 頂点数 ≤ 8",
+    "0 ≤ 辺数 ≤ 16",
+    "辺は有向",
+    "同じ辺の重複は無視する"
+  ],
+  "applicability": [
+    "有向グラフを「互いに到達できる塊」に分解したい。",
+    "縮約グラフ（DAG）を作る前処理として SCC が必要。",
+    "1 回の DFS で済ませたい（線形時間）。"
+  ],
+  "counterexamples": [
+    "無向グラフの連結成分は単純な BFS/DFS や Union-Find で十分。",
+    "到達可能性が一方向だけなら SCC ではなく単なる到達判定の問題。",
+    "辺の追加削除が動的に起きる場合、静的な Tarjan はそのまま使えない。"
+  ],
+  "insight": "DFS 木で「自分以下の部分木から、スタック上のどれだけ古い頂点へ戻れるか」を lowlink に持つ。lowlink が自分の index と一致する頂点は、その部分木から外へ戻れない境界であり、スタックの上側が 1 つの SCC になる。",
+  "pitfalls": [
+    "lowlink を更新するとき、未訪問の子には lowlink[子] を、スタック上の頂点には index[その頂点] を使う（確定済み SCC の頂点は使わない）。",
+    "スタック上フラグを消し忘れると、別 SCC の頂点へ誤って戻る判定になる。",
+    "非連結な有向グラフでは未訪問頂点からも DFS を始める必要がある。"
+  ],
+  "tags": [
+    "グラフ",
+    "SCC",
+    "Tarjan",
+    "DFS",
+    "有向グラフ"
+  ],
+  "presets": [
+    "基本（SCC 2 つ）",
+    "閉路なし（全員別）"
+  ],
+  "cases": [
+    "基本（SCC 2 つ）",
+    "閉路なし（全員別）",
+    "非連結で 2 つの閉路",
+    "単一頂点への入り辺"
+  ],
+  "complexityNote": "各頂点・各辺を定数回だけ処理する。スタックと補助配列は O(V)。",
+  "bruteForceName": "全頂点ペアの到達可能性を調べる",
+  "bruteForce": "各頂点から BFS/DFS して到達集合を作り、相互到達するペアを同じ成分にまとめる。到達判定を繰り返す分だけ遅い。",
+  "steps": [
+    "隣接リストを作る。index/lowlink を未設定にし、空のスタックを用意する。",
+    "未訪問の頂点 A から strongconnect を始める。",
+    "頂点 A を訪問する。index/lowlink = 0 を付け、スタックに積む。",
+    "A -> B: B は未訪問。再帰的に訪問する。",
+    "頂点 B を訪問する。index/lowlink = 1 を付け、スタックに積む。",
+    "B -> C: C は未訪問。再帰的に訪問する。",
+    "頂点 C を訪問する。index/lowlink = 2 を付け、スタックに積む。",
+    "C -> A: A はスタック上（訪問中）。lowlink[C] = min(lowlink[C], index[A]) = 0。",
+    "lowlink[C] (0) != index[C] (2) なので、まだ根ではない。戻る。",
+    "C から戻った。lowlink[B] = min(lowlink[B], lowlink[C]) = 0。",
+    "B -> D: D は未訪問。再帰的に訪問する。",
+    "頂点 D を訪問する。index/lowlink = 3 を付け、スタックに積む。",
+    "lowlink[D] == index[D] なので D は SCC の根。スタックから D を取り出して 1 つの SCC にする。",
+    "D から戻った。lowlink[B] = min(lowlink[B], lowlink[D]) = 0。",
+    "lowlink[B] (0) != index[B] (1) なので、まだ根ではない。戻る。",
+    "B から戻った。lowlink[A] = min(lowlink[A], lowlink[B]) = 0。",
+    "lowlink[A] == index[A] なので A は SCC の根。スタックから A, B, C を取り出して 1 つの SCC にする。",
+    "全頂点を訪問した。強連結成分は 2 個: [[\"A\",\"B\",\"C\"],[\"D\"]]",
+    "lowlink[C] == index[C] なので C は SCC の根。スタックから C を取り出して 1 つの SCC にする。",
+    "C から戻った。lowlink[B] = min(lowlink[B], lowlink[C]) = 1。",
+    "lowlink[B] == index[B] なので B は SCC の根。スタックから B を取り出して 1 つの SCC にする。",
+    "lowlink[A] == index[A] なので A は SCC の根。スタックから A を取り出して 1 つの SCC にする。",
+    "全頂点を訪問した。強連結成分は 3 個: [[\"A\"],[\"B\"],[\"C\"]]",
+    "B -> A: A はスタック上（訪問中）。lowlink[B] = min(lowlink[B], index[A]) = 0。",
+    "lowlink[A] == index[A] なので A は SCC の根。スタックから A, B を取り出して 1 つの SCC にする。",
+    "未訪問の頂点 C から strongconnect を始める。",
+    "C -> D: D は未訪問。再帰的に訪問する。",
+    "D -> C: C はスタック上（訪問中）。lowlink[D] = min(lowlink[D], index[C]) = 2。",
+    "lowlink[D] (2) != index[D] (3) なので、まだ根ではない。戻る。",
+    "D から戻った。lowlink[C] = min(lowlink[C], lowlink[D]) = 2。",
+    "lowlink[C] == index[C] なので C は SCC の根。スタックから C, D を取り出して 1 つの SCC にする。",
+    "全頂点を訪問した。強連結成分は 2 個: [[\"A\",\"B\"],[\"C\",\"D\"]]",
+    "C -> A: A は確定済みの別 SCC。無視する。",
+    "全頂点を訪問した。強連結成分は 2 個: [[\"A\",\"B\"],[\"C\"]]"
+  ],
+  "details": []
+}

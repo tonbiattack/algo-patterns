@@ -1,0 +1,70 @@
+{
+  "id": "subtree-of-another-tree",
+  "title": "Subtree of Another Tree",
+  "summary": "root の各ノードを起点として subRoot と同じ木（Same Tree）かを調べ、どこかで一致すれば部分木と判定する。",
+  "pattern": "部分木の一致判定",
+  "problem": "2 本の二分木 root と subRoot が与えられる。root の中に、subRoot と同じ構造・同じ値を持つ部分木があれば true を返せ。\n\n入力は 2 行で、1 行目が root、2 行目が subRoot のレベル順配列。",
+  "inputSpec": "2 行で入力する。1 行目: root のレベル順配列。2 行目: subRoot のレベル順配列。空きは null。例:\n3, 4, 5, 1, 2\n4, 1, 2",
+  "outputSpec": "部分木なら 'true'、そうでなければ 'false' を返す。",
+  "constraints": [
+    "各木のノード数は 0〜15",
+    "値は整数"
+  ],
+  "applicability": [
+    "大きい木の中に小さい木が丸ごと含まれるか判定したい。",
+    "Same Tree 判定を部品として再利用できる。",
+    "起点候補を root の各ノードとして試せるサイズである。"
+  ],
+  "counterexamples": [
+    "連続した値の並びだけが一致すればよい問題ではない（構造も一致が必要）。",
+    "木が非常に大きい場合は素朴な O(n*m) よりハッシュ化（Merkle 風）や文字列化が有効。"
+  ],
+  "insight": "部分木の一致は「あるノードを根として見たとき、subRoot と Same Tree になるか」という問題に分解できる。だから root を DFS で走査し、各ノードで Same Tree 判定を呼べばよい。一致が見つかった時点で打ち切れる。",
+  "pitfalls": [
+    "値が同じノードを見つけただけで true にすると、下の構造が違うのを見落とす。",
+    "subRoot が root の途中から始まる一致（部分木）と、単なる値の出現を混同する。",
+    "空の subRoot の扱いを問題の定義に合わせる（多くの定義では true）。"
+  ],
+  "tags": [
+    "木",
+    "DFS",
+    "再帰",
+    "二分木"
+  ],
+  "presets": [
+    "部分木あり",
+    "途中まで同じ",
+    "一致しない"
+  ],
+  "cases": [
+    "部分木あり",
+    "途中まで同じ",
+    "一致しない"
+  ],
+  "complexityNote": "n は root のノード数、m は subRoot のノード数。各起点で Same Tree を試す。",
+  "bruteForceName": "全ノードを起点に木を直列化して文字列比較する",
+  "bruteForce": "各起点から部分木を文字列にして比較してもよいが、Same Tree の再帰の方が不一致で早く打ち切れる。",
+  "steps": [
+    "subRoot（3 要素） が root のどこかに一致するか探す。各ノードを起点に sameTree 判定を試す。",
+    "root のノード 3 (index 0) を起点に subRoot と一致するか試す。",
+    "ノード 3 を起点には一致しなかった。子へ進む。",
+    "root のノード 4 (index 1) を起点に subRoot と一致するか試す。",
+    "ノード 4 を根として subRoot と完全一致した。",
+    "subRoot は root の中に見つかった（起点 index 1）。",
+    "ノード 4 を起点には一致しなかった。子へ進む。",
+    "root のノード 1 (index 3) を起点に subRoot と一致するか試す。",
+    "ノード 1 を起点には一致しなかった。子へ進む。",
+    "root のノード 2 (index 4) を起点に subRoot と一致するか試す。",
+    "ノード 2 を起点には一致しなかった。子へ進む。",
+    "root のノード 0 (index 9) を起点に subRoot と一致するか試す。",
+    "ノード 0 を起点には一致しなかった。子へ進む。",
+    "root のノード 5 (index 2) を起点に subRoot と一致するか試す。",
+    "ノード 5 を起点には一致しなかった。子へ進む。",
+    "root のどの位置でも subRoot と一致しなかった。",
+    "subRoot（2 要素） が root のどこかに一致するか探す。各ノードを起点に sameTree 判定を試す。",
+    "root のノード 1 (index 0) を起点に subRoot と一致するか試す。",
+    "root のノード 2 (index 1) を起点に subRoot と一致するか試す。",
+    "root のノード 3 (index 2) を起点に subRoot と一致するか試す。"
+  ],
+  "details": []
+}

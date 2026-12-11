@@ -1,0 +1,74 @@
+{
+  "id": "longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "summary": "スライディングウィンドウを保ち、(窓長 - 窓内最大頻度) が k を超えたら左を縮める。",
+  "pattern": "窓＋最大頻度",
+  "problem": "文字列 s と整数 k が与えられる。最大 k 文字まで別の文字に置換してよいとき、同じ文字だけからなる最長部分文字列の長さを返せ。",
+  "inputSpec": "「文字列 | k」の形式。例: AABABBA | 1",
+  "outputSpec": "条件を満たす最長長さを整数で返す。",
+  "constraints": [
+    "1 ≤ s.length ≤ 10^5",
+    "s は英字",
+    "0 ≤ k ≤ s.length"
+  ],
+  "applicability": [
+    "連続部分列（窓）に対する条件を保ちながら伸縮できる。",
+    "窓が不正になったとき左端を進めれば再び正しくなる単調性がある。"
+  ],
+  "counterexamples": [
+    "置換ではなく削除/挿入など別操作が入ると条件式が変わる。",
+    "部分列（連続でない）を扱う問題にはこの窓は使えない。"
+  ],
+  "insight": "窓内で最も多い文字を残し、残り (窓長-maxCount) 文字を置換すれば全て同じ文字にできる。この必要置換数が k 以下である限り窓は有効。",
+  "pitfalls": [
+    "maxCount を縮め時に厳密に戻さなくても、条件が緩む方向にしか働かないため best 更新には影響しない（この定番実装）。",
+    "counts の減算後に left を進める順序を間違えない。"
+  ],
+  "tags": [
+    "string",
+    "sliding-window",
+    "hash-map"
+  ],
+  "presets": [
+    "基本",
+    "k=2",
+    "全部同じ"
+  ],
+  "cases": [
+    "基本",
+    "k=2",
+    "置換不要"
+  ],
+  "complexityNote": "文字種が英字なら counts は定数サイズ。",
+  "bruteForceName": "全区間を試して頻度を数える",
+  "bruteForce": "すべての部分文字列について頻度を数え、置換可能か判定する。",
+  "steps": [
+    "left=0, maxCount=0, best=0。右端を伸ばしながら窓内の最大頻度文字を基準にする。",
+    "right=0 ('A') を追加。count['A']=1、maxCount=1。",
+    "現在の有効な窓 [0, 0] 長さ=1。best=1。",
+    "right=1 ('A') を追加。count['A']=2、maxCount=2。",
+    "現在の有効な窓 [0, 1] 長さ=2。best=2。",
+    "right=2 ('B') を追加。count['B']=1、maxCount=2。",
+    "現在の有効な窓 [0, 2] 長さ=3。best=3。",
+    "right=3 ('A') を追加。count['A']=3、maxCount=3。",
+    "現在の有効な窓 [0, 3] 長さ=4。best=4。",
+    "right=4 ('B') を追加。count['B']=2、maxCount=3。",
+    "窓サイズ 5 - maxCount 3 > k(1)。left=0 ('A') を外して縮める。",
+    "現在の有効な窓 [1, 4] 長さ=4。best=4。",
+    "right=5 ('B') を追加。count['B']=3、maxCount=3。",
+    "窓サイズ 5 - maxCount 3 > k(1)。left=1 ('A') を外して縮める。",
+    "現在の有効な窓 [2, 5] 長さ=4。best=4。",
+    "right=6 ('A') を追加。count['A']=2、maxCount=3。",
+    "窓サイズ 5 - maxCount 3 > k(1)。left=2 ('B') を外して縮める。",
+    "現在の有効な窓 [3, 6] 長さ=4。best=4。",
+    "走査完了。置換 1 回以内で作れる同一文字列の最長長さは 4。",
+    "right=1 ('B') を追加。count['B']=1、maxCount=1。",
+    "right=2 ('A') を追加。count['A']=2、maxCount=2。",
+    "right=3 ('B') を追加。count['B']=2、maxCount=2。",
+    "走査完了。置換 2 回以内で作れる同一文字列の最長長さは 4。",
+    "right=2 ('A') を追加。count['A']=3、maxCount=3。",
+    "right=3 ('A') を追加。count['A']=4、maxCount=4。",
+    "走査完了。置換 0 回以内で作れる同一文字列の最長長さは 4。"
+  ],
+  "details": []
+}

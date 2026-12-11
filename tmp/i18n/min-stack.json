@@ -1,0 +1,69 @@
+{
+  "id": "min-stack",
+  "title": "Min Stack",
+  "summary": "値スタックと同期する minStack を持ち、各 push 時点の最小値を O(1) で取得できるようにする。",
+  "pattern": "補助スタック",
+  "problem": "push/pop/top/getMin を O(1) でサポートするスタックを設計せよ。getMin は現在のスタック内の最小値を返す。",
+  "inputSpec": "1行に1操作。push X / pop / top / getMin。top と getMin の戻り値を順に出力する。",
+  "outputSpec": "top/getMin の結果をカンマ区切りで返す。",
+  "constraints": [
+    "操作数は 1..10^4",
+    "値は整数",
+    "pop/top/getMin は空で呼ばれない前提"
+  ],
+  "applicability": [
+    "スタックの通常操作に加えて最小値クエリが必要。",
+    "各要素を push/pop する時点の情報を同期させられる。"
+  ],
+  "counterexamples": [
+    "任意位置の削除が必要なら単純な補助スタックでは足りない。",
+    "最小値だけでなく中央値など別統計が必要なら別のデータ構造が要る。"
+  ],
+  "insight": "各深さでの最小値は「その要素を含む時点の min」。値スタックと同じタイミングで minStack にも現在 min を積めば、pop しても過去の min が復元される。",
+  "pitfalls": [
+    "push 時に minStack を更新し忘れると pop 後に最小値が壊れる。",
+    "空スタックへの pop/top/getMin は未定義なので入力として扱わない。"
+  ],
+  "tags": [
+    "stack",
+    "design"
+  ],
+  "presets": [
+    "基本",
+    "負数"
+  ],
+  "cases": [
+    "基本",
+    "負数",
+    "最小値の更新"
+  ],
+  "complexityNote": "minStack が値スタックと同じ長さだけ伸びる。",
+  "bruteForceName": "getMin のたびに全走査",
+  "bruteForce": "値だけをスタックに持ち、最小値を聞かれるたびに全要素を走査する。",
+  "steps": [
+    "空のスタックと補助 minStack を用意する。minStack の先頭は現在の最小値。",
+    "push 5。minStack には min(現在min, 5) = 5 を積む。",
+    "push 3。minStack には min(現在min, 3) = 3 を積む。",
+    "push 7。minStack には min(現在min, 7) = 3 を積む。",
+    "getMin -> 3。minStack の先頭が現在の最小値。",
+    "pop -> 7。minStack も同時に pop（3 を取り除く）。",
+    "top -> 3。スタックは変更しない。",
+    "全操作完了。出力は [3, 3, 3]。",
+    "push -2。minStack には min(現在min, -2) = -2 を積む。",
+    "push 0。minStack には min(現在min, 0) = -2 を積む。",
+    "push -3。minStack には min(現在min, -3) = -3 を積む。",
+    "getMin -> -3。minStack の先頭が現在の最小値。",
+    "pop -> -3。minStack も同時に pop（-3 を取り除く）。",
+    "top -> 0。スタックは変更しない。",
+    "getMin -> -2。minStack の先頭が現在の最小値。",
+    "全操作完了。出力は [-3, 0, -2]。",
+    "push 2。minStack には min(現在min, 2) = 2 を積む。",
+    "push 1。minStack には min(現在min, 1) = 1 を積む。",
+    "getMin -> 1。minStack の先頭が現在の最小値。",
+    "pop -> 1。minStack も同時に pop（1 を取り除く）。",
+    "getMin -> 2。minStack の先頭が現在の最小値。",
+    "top -> 2。スタックは変更しない。",
+    "全操作完了。出力は [1, 2, 2]。"
+  ],
+  "details": []
+}

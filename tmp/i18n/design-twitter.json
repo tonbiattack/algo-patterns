@@ -1,0 +1,68 @@
+{
+  "id": "design-twitter",
+  "title": "Design Twitter",
+  "summary": "ユーザごとの投稿リストとフォロー集合を持ち、ニュースフィードはフォロー先投稿を時刻降順に併合して上位10件を返す。",
+  "pattern": "ユーザ別投稿と併合",
+  "problem": "簡易Twitterを設計せよ。post(userId, tweetId) で投稿、follow/unfollow でフォロー管理、getNewsFeed(userId) で自分とフォロー先の最新10件の tweetId を新しい順に返す。",
+  "inputSpec": "1行に1操作。post userId tweetId / follow followerId followeeId / unfollow followerId followeeId / getNewsFeed userId。",
+  "outputSpec": "各 getNewsFeed の結果を [t1, t2, ...] で表し、複数ある場合は \" | \" で連結する。",
+  "constraints": [
+    "userId, tweetId は整数",
+    "getNewsFeed は最新10件まで",
+    "unfollow で自分自身は外さない"
+  ],
+  "applicability": [
+    "ユーザごとの時系列データを持ち、複数ソースを併合して最新 k 件を取るとき。",
+    "フォロー関係のような可変な参照集合を管理するとき。"
+  ],
+  "counterexamples": [
+    "投稿数やフォロー数が非常に大きい場合は全件併合ソートではなく k-way マージ/ヒープが必要。",
+    "グローバル推薦やランキングスコアが絡む場合は単純な時刻順では足りない。"
+  ],
+  "insight": "投稿はユーザ別リストに時刻付きで追加するだけでよい。フィード取得時に「自分 + フォロー先」のリストを集め、時刻降順に並べて先頭10件を取れば仕様を満たす。",
+  "pitfalls": [
+    "自分自身の投稿もフィードに含まれる点を忘れやすい。",
+    "unfollow で自分自身を外してしまうと自分の投稿が見えなくなる。",
+    "時刻順の比較を誤ると古い投稿が先頭に来る。"
+  ],
+  "tags": [
+    "design",
+    "heap",
+    "hash-map"
+  ],
+  "presets": [
+    "基本",
+    "複数フォロー"
+  ],
+  "cases": [
+    "基本",
+    "複数フォロー",
+    "自分のみ"
+  ],
+  "complexityNote": "F=フォロー数, P=各ユーザ投稿数, T=総投稿数。実装では k-way ヒープで改善可能。",
+  "bruteForceName": "全投稿を毎回走査",
+  "bruteForce": "全ユーザの全投稿を集めてフィルタ・ソートする。単純だが投稿総数に比例する。",
+  "steps": [
+    "各ユーザの投稿リストとフォロー集合を用意する。自分自身は常にフォロー扱い。",
+    "post: user 1 が tweet 5 を投稿（時刻 1）。",
+    "post: user 1 が tweet 3 を投稿（時刻 2）。",
+    "follow: user 1 が user 2 をフォロー。",
+    "post: user 2 が tweet 6 を投稿（時刻 3）。",
+    "getNewsFeed: user 1 のフォロー先投稿を時刻降順に併合し上位10件を返す。",
+    "unfollow: user 1 が user 2 を解除（自分自身は解除しない）。",
+    "全操作完了。出力は [6, 3, 5] | [3, 5]。",
+    "post: user 1 が tweet 10 を投稿（時刻 1）。",
+    "post: user 2 が tweet 20 を投稿（時刻 2）。",
+    "post: user 3 が tweet 30 を投稿（時刻 3）。",
+    "follow: user 1 が user 3 をフォロー。",
+    "全操作完了。出力は [30, 20, 10]。",
+    "post: user 7 が tweet 1 を投稿（時刻 1）。",
+    "post: user 7 が tweet 2 を投稿（時刻 2）。",
+    "getNewsFeed: user 7 のフォロー先投稿を時刻降順に併合し上位10件を返す。",
+    "全操作完了。出力は [2, 1]。"
+  ],
+  "details": [
+    "候補 3 件から新しい順に最大10件。",
+    "候補 2 件から新しい順に最大10件。"
+  ]
+}

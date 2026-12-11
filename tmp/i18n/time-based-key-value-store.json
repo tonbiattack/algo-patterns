@@ -1,0 +1,69 @@
+{
+  "id": "time-based-key-value-store",
+  "title": "Time Based Key Value Store",
+  "summary": "キーごとに (timestamp, value) の昇順配列を持ち、get では timestamp 以下で最大の時刻を二分探索で探す。",
+  "pattern": "Hash Map + Binary Search — 時刻付き履歴",
+  "problem": "時刻付きキー値ストアを設計せよ。set(key, value, timestamp) は値を保存する。get(key, timestamp) は、そのキーで timestamp 以下の最大 timestamp を持つ値を返す。存在しなければ空文字を返す。",
+  "inputSpec": "1行1操作。set: \"set key value timestamp\"、get: \"get key timestamp\"。行区切りは改行または ;。例: set foo bar 1; get foo 1; get foo 3",
+  "outputSpec": "get 操作の結果を順にカンマ区切りで出力（空文字は \"\"）",
+  "constraints": [
+    "1 ≤ 操作数 ≤ 12",
+    "key, value は空白を含まない文字列",
+    "timestamp は 1 以上の整数",
+    "set の timestamp は同一キーについて厳密に増加"
+  ],
+  "applicability": [
+    "同じキーに時系列で値が積まれ、過去時点の参照が必要",
+    "set の時刻が昇順なので、各キーの履歴配列は自然にソート済みになる",
+    "「指定時刻以下で最新」を高速に引きたい（線形探索より二分探索）"
+  ],
+  "counterexamples": [
+    "timestamp が昇順に来ない場合、配列のソート順が崩れて二分探索できない",
+    "「ちょうどその時刻」を引くだけならハッシュマップ1段で足りる",
+    "履歴の削除・更新が頻繁に入ると、配列構造の維持コストが変わる"
+  ],
+  "insight": "キーで辞書引きし、値は時刻昇順の履歴配列にする。set は末尾追加 O(1)。get は「timestamp <= query の右端」を二分探索で探すので O(log n)。データ構造の選び方で操作ごとの計算量が決まる。",
+  "pitfalls": [
+    "get は「ちょうど一致」ではなく「以下で最大」。upper-bound 的な判定が必要",
+    "キーが存在しない / 条件を満たす時刻がない場合は空文字を返す",
+    "set の timestamp が昇順という前提が二分探索の根拠。前提が崩れると壊れる"
+  ],
+  "tags": [
+    "ハッシュマップ",
+    "二分探索",
+    "設計"
+  ],
+  "presets": [
+    "基本",
+    "未登録/過去"
+  ],
+  "cases": [
+    "基本",
+    "未登録/過去",
+    "複数キー"
+  ],
+  "complexityNote": "n はそのキーに保存されたエントリ数。",
+  "bruteForceName": "get で線形探索",
+  "bruteForce": "履歴を後ろから順に見れば正しいが、履歴が長いと get が遅い。",
+  "steps": [
+    "空のストアを用意する。各キーに (timestamp, value) の配列を持つ。",
+    "set foo = \"bar\" @1。配列末尾に追加（timestampは昇順で来る）。",
+    "get foo @1。timestamp <= 1 の最大位置は 0（t=1）。値 \"bar\"。",
+    "get foo @3。timestamp <= 3 の最大位置は 0（t=1）。値 \"bar\"。",
+    "set foo = \"bar2\" @4。配列末尾に追加（timestampは昇順で来る）。",
+    "get foo @4。timestamp <= 4 の最大位置は 1（t=4）。値 \"bar2\"。",
+    "get foo @5。timestamp <= 5 の最大位置は 1（t=4）。値 \"bar2\"。",
+    "全操作完了。get の結果: bar, bar, bar2, bar2",
+    "set a = \"x\" @2。配列末尾に追加（timestampは昇順で来る）。",
+    "get a @1。timestamp <= 1 の値は存在しない。空文字。",
+    "get a @2。timestamp <= 2 の最大位置は 0（t=2）。値 \"x\"。",
+    "get b @2。timestamp <= 2 の値は存在しない。空文字。",
+    "全操作完了。get の結果: \"\", x, \"\"",
+    "set k1 = \"v1\" @1。配列末尾に追加（timestampは昇順で来る）。",
+    "set k2 = \"v2\" @2。配列末尾に追加（timestampは昇順で来る）。",
+    "get k1 @2。timestamp <= 2 の最大位置は 0（t=1）。値 \"v1\"。",
+    "get k2 @2。timestamp <= 2 の最大位置は 0（t=2）。値 \"v2\"。",
+    "全操作完了。get の結果: v1, v2"
+  ],
+  "details": []
+}
