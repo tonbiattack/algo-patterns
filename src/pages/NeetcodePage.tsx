@@ -8,17 +8,21 @@ import {
 } from '../data/neetcode';
 import { useNeetcodeProgress } from '../hooks/useNeetcode';
 import { ArrowRight, ChevronRight } from '../components/icons';
+import { useLocale } from '../i18n/useLocale';
+import { NC_DIFFICULTY_EN } from '../i18n/categories';
 
 type DifficultyFilter = NCDifficulty | 'all';
 
 const FILTERS: { id: DifficultyFilter; label: string }[] = [
-  { id: 'all', label: 'すべて' },
-  { id: 'Easy', label: '初級' },
-  { id: 'Medium', label: '中級' },
-  { id: 'Hard', label: '応用' },
+  { id: 'all', label: 'all' },
+  { id: 'Easy', label: 'easy' },
+  { id: 'Medium', label: 'medium' },
+  { id: 'Hard', label: 'hard' },
 ];
 
 export function NeetcodePage() {
+  const { locale } = useLocale();
+  const en = locale === 'en';
   const { done, toggle, reset } = useNeetcodeProgress();
   const [filter, setFilter] = useState<DifficultyFilter>('all');
 
@@ -27,27 +31,27 @@ export function NeetcodePage() {
   const next = NC_PROBLEMS.find((problem) => problem.lessonId && !doneSet.has(problem.id));
 
   const resetProgress = () => {
-    if (window.confirm('NeetCode の「解いた」の記録を、このブラウザから消しますか？')) reset();
+    if (window.confirm(en ? 'Reset the NeetCode done marks stored in this browser?' : 'NeetCode の「解いた」の記録を、このブラウザから消しますか？')) reset();
   };
 
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>NeetCode 150 の順に解く</h1>
+        <h1>{en ? 'Work through NeetCode 150 in order' : 'NeetCode 150 の順に解く'}</h1>
         <p className="page-head__lead">
-          NeetCode のロードマップと同じ並びで、各問題の考え方を図で確かめる。行を開くと、その型の動きを
-          1 ステップずつ実行できる。順番に進めば、配列からビット演算まで一通りなぞれる。
+          {en ? 'The same order as the NeetCode roadmap. Open a row to watch the pattern move,' : 'NeetCode のロードマップと同じ並びで、各問題の考え方を図で確かめる。行を開くと、その型の動きを'}
+          {en ? 'one step at a time, from arrays to bit operations.' : '1 ステップずつ実行できる。順番に進めば、配列からビット演算まで一通りなぞれる。'}
         </p>
         <div className="nc-summary">
           <div className="nc-summary__meter" aria-hidden="true">
             <span style={{ width: `${(done.length / NC_PROBLEMS.length) * 100}%` }} />
           </div>
           <p className="page-head__meta">
-            解いた <b>{done.length}</b> / {NC_PROBLEMS.length} 問 · 実行できる図版{' '}
-            <b>{available}</b> / {NC_PROBLEMS.length} 問
+            {en ? 'Done ' : '解いた '}<b>{done.length}</b> / {NC_PROBLEMS.length}{en ? ' problems · runnable plates ' : ' 問 · 実行できる図版'}{' '}
+            <b>{available}</b> / {NC_PROBLEMS.length}{en ? ' problems' : ' 問'}
           </p>
           <button type="button" className="btn btn--ghost btn--sm" onClick={resetProgress}>
-            記録をリセット
+            {en ? 'Reset history' : '記録をリセット'}
           </button>
         </div>
       </header>
@@ -64,12 +68,12 @@ export function NeetcodePage() {
             </span>
           </div>
           <Link className="btn" to={`/lessons/${next.lessonId}`}>
-            実行する <ArrowRight size={15} />
+            {en ? 'Start ' : '実行する '}<ArrowRight size={15} />
           </Link>
         </div>
       ) : null}
 
-      <div className="nc-filter" role="group" aria-label="難易度で絞る">
+      <div className="nc-filter" role="group" aria-label={en ? "Filter by difficulty" : "難易度で絞る"}>
         {FILTERS.map((item) => (
           <button
             key={item.id}
@@ -78,7 +82,7 @@ export function NeetcodePage() {
             aria-pressed={filter === item.id}
             onClick={() => setFilter(item.id)}
           >
-            {item.label}
+            {item.id === 'all' ? (en ? 'All' : 'すべて') : (en ? NC_DIFFICULTY_EN[item.id] : NC_DIFFICULTY_LABEL[item.id])}
           </button>
         ))}
       </div>
@@ -99,12 +103,12 @@ export function NeetcodePage() {
             <section className="nc-section" key={category.id} aria-labelledby={`nc-${category.id}`}>
               <header className="nc-section__head">
                 <p className="phase__index">
-                  STEP {String(categoryIndex + 1).padStart(2, '0')} · {categoryTotal} 問
+                  STEP {String(categoryIndex + 1).padStart(2, '0')} · {categoryTotal}{en ? ' problems' : ' 問'}
                 </p>
                 <h2 id={`nc-${category.id}`}>{category.label}</h2>
-                <p className="phase__desc">{category.ja}</p>
+                {!en && <p className="phase__desc">{category.ja}</p>}
                 <p className="phase__progress">
-                  {categoryDone} / {categoryTotal} 解いた
+                  {categoryDone} / {categoryTotal}{en ? ' done' : ' 解いた'}
                 </p>
                 <div className="meter" aria-hidden="true">
                   <span style={{ width: `${(categoryDone / categoryTotal) * 100}%` }} />
@@ -120,7 +124,7 @@ export function NeetcodePage() {
                       <button
                         type="button"
                         className="nc-row__check"
-                        aria-label={`${problem.title} を解いた印を${isDone ? '外す' : '付ける'}`}
+                        aria-label={en ? `${problem.title}: mark as ${isDone ? 'not done' : 'done'}` : `${problem.title} を解いた印を${isDone ? '外す' : '付ける'}`}
                         aria-pressed={isDone}
                         onClick={() => toggle(problem.id)}
                       >
@@ -129,17 +133,17 @@ export function NeetcodePage() {
                       <span className="nc-row__order">{String(order).padStart(3, '0')}</span>
                       <span className="nc-row__titles">
                         <span className="nc-row__en">{problem.title}</span>
-                        <span className="nc-row__ja">{problem.ja}</span>
+                        {!en && <span className="nc-row__ja">{problem.ja}</span>}
                       </span>
                       <span className="nc-row__diff" data-diff={problem.difficulty}>
                         {NC_DIFFICULTY_LABEL[problem.difficulty]}
                       </span>
                       {problem.lessonId ? (
                         <Link className="nc-row__link" to={`/lessons/${problem.lessonId}`}>
-                          実行 <ChevronRight size={14} />
+                          {en ? 'Open ' : '実行 '}<ChevronRight size={14} />
                         </Link>
                       ) : (
-                        <span className="nc-row__soon">準備中</span>
+                        <span className="nc-row__soon">{en ? 'Soon' : '準備中'}</span>
                       )}
                     </li>
                   );

@@ -3,6 +3,8 @@ import { CATEGORIES, CATEGORY_MAP, type CategoryId, type Lesson } from '../engin
 import { LESSONS } from '../lessons';
 import { useProgress } from '../hooks/useProgress';
 import { ArrowRight } from '../components/icons';
+import { useLocale } from '../i18n/useLocale';
+import { CATEGORY_DESC_EN } from '../i18n/categories';
 
 const ADVICE: Record<CategoryId, string> = {
   'array-string':
@@ -17,29 +19,43 @@ const ADVICE: Record<CategoryId, string> = {
   math: '余りと素数は、範囲を絞って反復する型。0 除算・オーバーフロー・負数の剰余の境界を先に確認する。',
 };
 
+const ADVICE_EN: Record<CategoryId, string> = {
+  'array-string':
+    'Start by getting used to how indices move. Say out loud which element each pointer points to, and boundary slips become obvious.',
+  'search-stack':
+    'Search is all about what stays monotonic. Intervals and heaps are the same shape once you change the comparison order.',
+  'graph-tree':
+    'Keep visited, queue and parent on paper. For recursion, decide what you return when the call comes back before you write it.',
+  'dp-backtracking':
+    'Draw the choice tree by brute force first, then fold equal states into a table. Do not start from DP; see every branch first.',
+  bit: 'Bits are sets written another way. XOR means "disappears when even", a mask means "enumerate subsets".',
+  math: 'Remainders and primes are patterns of repeated ranges. Check zero division, overflow and negative remainders first.',
+};
 export function RoadmapPage() {
+  const { locale } = useLocale();
+  const en = locale === 'en';
   const { seen, reset } = useProgress();
   const totalDone = LESSONS.filter((lesson) => seen.includes(lesson.id)).length;
   const next: Lesson | undefined = LESSONS.find((lesson) => !seen.includes(lesson.id)) ?? LESSONS[0];
 
   const clearProgress = () => {
-    if (window.confirm('読了の記録とクイズの成績を、このブラウザから消しますか？')) reset();
+    if (window.confirm(en ? 'Reset the read marks and quiz scores in this browser?' : '読了の記録とクイズの成績を、このブラウザから消しますか？')) reset();
   };
 
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>どこから開くか</h1>
+        <h1>{en ? 'Where to start' : 'どこから開くか'}</h1>
         <p className="page-head__lead">
-          図鑑は辞書なので、どこからでも開ける。ただし初めてなら、走査の型から構造の型へ進む順が無理がない。
-          各段階で「使える条件」と「破れる条件」を 1 つずつ言えるようになったら次へ進む。
+          {en ? 'This atlas is a dictionary, so any page opens on its own. On a first pass, though, going from scanning to structure keeps the load sane.' : '図鑑は辞書なので、どこからでも開ける。ただし初めてなら、走査の型から構造の型へ進む順が無理がない。'}
+          {en ? 'Move on when you can name one condition each pattern needs and one it breaks.' : '各段階で「使える条件」と「破れる条件」を 1 つずつ言えるようになったら次へ進む。'}
         </p>
         <p className="page-head__meta">
-          読了 <b>{totalDone}</b> / {LESSONS.length} 図版
+          {en ? 'Read ' : '読了 '}<b>{totalDone}</b> / {LESSONS.length}{en ? ' plates' : ' 図版'}
         </p>
         <p className="roadmap-reset">
           <button type="button" className="btn btn--ghost btn--sm" onClick={clearProgress}>
-            学習の記録をリセット
+            {en ? 'Reset learning history' : '学習の記録をリセット'}
           </button>
         </p>
       </header>
@@ -54,14 +70,14 @@ export function RoadmapPage() {
             <section className="phase" key={category.id} aria-labelledby={`phase-${category.id}`}>
               <div>
                 <p className="phase__index">
-                  PHASE {String(stageIndex + 1).padStart(2, '0')} · {lessons.length} 枚
+                  PHASE {String(stageIndex + 1).padStart(2, '0')} · {lessons.length}{en ? ' plates' : ' 枚'}
                 </p>
                 <h2 id={`phase-${category.id}`}>{category.label}</h2>
                 <p className="phase__desc">
-                  {category.description} {ADVICE[category.id]}
+                  {en ? CATEGORY_DESC_EN[category.id] : category.description} {en ? ADVICE_EN[category.id] : ADVICE[category.id]}
                 </p>
                 <p className="phase__progress">
-                  {done} / {lessons.length} 読了
+                  {done} / {lessons.length}{en ? ' read' : ' 読了'}
                 </p>
                 <div className="meter" aria-hidden="true">
                   <span style={{ width: `${percent}%` }} />
@@ -88,7 +104,7 @@ export function RoadmapPage() {
                     </Link>
                   ))
                 ) : (
-                  <p className="phase__desc">この段階の図版は準備中。先に前の段階を進めてほしい。</p>
+                  <p className="phase__desc">{en ? 'The plates for this stage are coming. Finish the earlier stages first.' : 'この段階の図版は準備中。先に前の段階を進めてほしい。'}</p>
                 )}
               </div>
             </section>
@@ -106,7 +122,7 @@ export function RoadmapPage() {
             </span>
           </div>
           <Link className="btn" to={`/lessons/${next.id}`}>
-            開く <ArrowRight size={15} />
+            {en ? 'Open ' : '開く '}<ArrowRight size={15} />
           </Link>
         </div>
       ) : null}

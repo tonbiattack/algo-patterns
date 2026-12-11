@@ -21,3 +21,16 @@ export const NC_DIFFICULTY_EN: Record<NCDifficulty, string> = {
   Medium: 'Medium',
   Hard: 'Hard',
 }
+
+/** Category one-line descriptions in English (kept in sync with engine/lesson.ts). */
+export const CATEGORY_DESC_EN: Record<
+  'array-string' | 'search-stack' | 'graph-tree' | 'dp-backtracking' | 'bit' | 'math',
+  string
+> = {
+  'array-string': 'Scanning order, with pointers, windows and prefix sums to narrow the state.',
+  'search-stack': 'Discard candidates with monotonicity. Stacks, heaps and intervals live here.',
+  'graph-tree': 'Walk structures while tracking visited, queue and parent.',
+  'dp-backtracking': 'Draw the choice tree, then fold states into a table.',
+  bit: 'Read integers as bit strings and handle sets with XOR and masks.',
+  math: 'Integer division, primes and remainders, approached by repetition and tables.',
+};
