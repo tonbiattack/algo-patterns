@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { LANG_LABEL, type Lang } from '../engine/lesson';
+import { syncedLine } from '../data/line-map';
 import { highlightLine } from './highlight';
 import { Check, Copy } from './icons';
 
@@ -35,12 +36,15 @@ async function copyText(text: string): Promise<boolean> {
 export function CodePane({
   code,
   activeLine,
+  syncLessonId,
   defaultLang = 'python',
   lang: controlledLang,
   onLangChange,
 }: {
   code: Record<Lang, string>;
   activeLine?: number;
+  /** 表示言語に合わせて行番号を写すときの教材 ID。 */
+  syncLessonId?: string;
   defaultLang?: Lang;
   /** 外から言語を指定する場合（共有 URL の復元など）。未指定なら内部状態で切り替える。 */
   lang?: Lang;
@@ -48,6 +52,7 @@ export function CodePane({
 }) {
   const [internalLang, setLang] = useState<Lang>(defaultLang);
   const lang = controlledLang ?? internalLang;
+  const shownActive = syncLessonId ? syncedLine(syncLessonId, activeLine, lang) : activeLine;
   const changeLang = (next: Lang) => {
     setLang(next);
     onLangChange?.(next);
@@ -69,17 +74,17 @@ export function CodePane({
 
   // 実行中の行が画面外なら、コード欄の中だけをスクロールする。
   useEffect(() => {
-    if (activeLine === undefined) return;
+    if (shownActive === undefined) return;
     const body = bodyRef.current;
     if (!body) return;
-    const element = body.querySelector<HTMLElement>(`[data-line="${activeLine}"]`);
+    const element = body.querySelector<HTMLElement>(`[data-line="${shownActive}"]`);
     if (!element) return;
     const top = element.offsetTop;
     const bottom = top + element.offsetHeight;
     if (top < body.scrollTop || bottom > body.scrollTop + body.clientHeight) {
       body.scrollTop = Math.max(0, top - body.clientHeight / 2);
     }
-  }, [activeLine, lang]);
+  }, [shownActive, lang]);
 
   return (
     <div className="code">
@@ -124,7 +129,7 @@ export function CodePane({
       >
         {highlighted.map((tokens, index) => {
           const lineNo = index + 1;
-          const active = activeLine === lineNo;
+          const active = shownActive === lineNo;
           return (
             <div
               key={lineNo}
@@ -152,11 +157,6 @@ export function CodePane({
         })}
       </div>
 
-      {lang !== 'ts' ? (
-        <p className="code__note">
-          行のハイライトは TypeScript 版に対応しています。他言語は処理の順序を読み取るための参考です。
-        </p>
-      ) : null}
     </div>
   );
 }

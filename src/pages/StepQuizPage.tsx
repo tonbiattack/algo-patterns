@@ -122,7 +122,7 @@ function StepQuizSession({ seed }: { seed: number }) {
             {lesson ? <span className="cell-note">{lesson.title}</span> : null}
           </div>
 
-          {lesson ? <CodePane code={lesson.code} activeLine={step?.line} /> : null}
+          {lesson ? <CodePane code={lesson.code} activeLine={step?.line} syncLessonId={lesson.id} /> : null}
           {step ? <p className="quiz-context">いまは {step.line} 行目: {step.note}</p> : null}
 
           <h2 className="quiz-prompt">{question.prompt}</h2>
