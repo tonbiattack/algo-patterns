@@ -37,7 +37,7 @@ export function VerificationPage() {
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>検証について</h1>
+        <h1>{en ? "About verification" : "検証について"}</h1>
         <p className="page-head__lead">
           図鑑の図は、それらしい絵ではなく、各図版の参照実装を実行した結果から描いています。
           ただし、どこまで機械で確かめているかは図版によって違います。その内訳をここに全部出します。
@@ -51,21 +51,21 @@ export function VerificationPage() {
 
       <section className="section">
         <div className="section__head">
-          <h2 className="section__title">4 つのゲート</h2>
+          <h2 className="section__title">{en ? "The four gates" : "4 つのゲート"}</h2>
         </div>
         <div
           className="verify-table"
           role="region"
           tabIndex={0}
-          aria-label="4 つのゲートの内訳"
+          aria-label={en ? "The four gates" : "4 つのゲートの内訳"}
         >
           <table>
             <thead>
               <tr>
-                <th scope="col">ゲート</th>
-                <th scope="col">確かめていること</th>
-                <th scope="col">範囲</th>
-                <th scope="col">実行場所</th>
+                <th scope="col">{en ? "Gate" : "ゲート"}</th>
+                <th scope="col">{en ? "What is checked" : "確かめていること"}</th>
+                <th scope="col">{en ? "Scope" : "範囲"}</th>
+                <th scope="col">{en ? "Runs in" : "実行場所"}</th>
               </tr>
             </thead>
             <tbody>
@@ -132,7 +132,7 @@ export function VerificationPage() {
 
       <section className="section">
         <div className="section__head">
-          <h2 className="section__title">ステップはどこから来るか</h2>
+          <h2 className="section__title">{en ? "Where the steps come from" : "ステップはどこから来るか"}</h2>
         </div>
         <div className="lesson-prose">
           <p>
@@ -161,53 +161,52 @@ export function VerificationPage() {
 
       <section className="section">
         <div className="section__head">
-          <h2 className="section__title">図版ごとの状態</h2>
+          <h2 className="section__title">{en ? "Status by lesson" : "図版ごとの状態"}</h2>
           <Link className="section__link" to="/lessons">
-            図鑑で探す
+            {en ? "Browse lessons" : "図鑑で探す"}
           </Link>
         </div>
         <div
           className="verify-table"
           role="region"
           tabIndex={0}
-          aria-label="図版ごとの検証状態"
+          aria-label={en ? "Verification status by lesson" : "図版ごとの検証状態"}
         >
           <table>
             <thead>
               <tr>
-                <th scope="col">状態</th>
-                <th scope="col">意味</th>
-                <th scope="col">図版</th>
+                <th scope="col">{en ? "Status" : "状態"}</th>
+                <th scope="col">{en ? "Meaning" : "意味"}</th>
+                <th scope="col">{en ? "Lessons" : "図版"}</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <th scope="row">
                   <span className="verify-mark" data-verified="true">
-                    実行照合済み
+                    {en ? "Execution-verified" : "実行照合済み"}
                   </span>
                 </th>
                 <td>
-                  G1 +
-                  G2。境界値ケースの照合に加え、言語ごとのコード実行がトレースと一致。
+                  {en ? "G1 + G2. Beyond the boundary cases, the code in each language is executed and must match the trace." : "G1 + G2。境界値ケースの照合に加え、言語ごとのコード実行がトレースと一致。"}
                 </td>
-                <td>{STATS.execVerifiedCount} 枚</td>
+                <td>{STATS.execVerifiedCount}</td>
               </tr>
               <tr>
                 <th scope="row">
                   <span className="verify-mark" data-verified="false">
-                    境界値のみ
+                    {en ? "Boundary cases only" : "境界値のみ"}
                   </span>
                 </th>
-                <td>G1 のみ。境界値ケースは照合済みだが、実行一致は未確認。</td>
-                <td>{STATS.execExcludedCount} 枚</td>
+                <td>{en ? "G1 only. Boundary cases match, but cross-language execution is not verified." : "G1 のみ。境界値ケースは照合済みだが、実行一致は未確認。"}</td>
+                <td>{STATS.execExcludedCount}</td>
               </tr>
             </tbody>
           </table>
         </div>
 
         <details className="verify-details" open>
-          <summary>実行照合済みの {verifiedLessons.length} 図版</summary>
+          <summary>{en ? verifiedLessons.length + " execution-verified lessons" : "実行照合済みの " + verifiedLessons.length + " 図版"}</summary>
           {verifiedByCategory.map(({ category, lessons }) => (
             <div className="verify-group" key={category.id}>
               <h3>{en ? CATEGORY_LABEL_EN[category.id] : category.label}</h3>
