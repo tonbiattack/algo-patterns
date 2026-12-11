@@ -154,7 +154,11 @@ describe("画面の組み立て", () => {
     expect(screen.getByRole("textbox", { name: /入力/ })).toHaveValue(
       "2, 7, 11, 15 | 9",
     );
-    expect(screen.getByRole("tab", { name: "Python" })).toBeInTheDocument();
+    expect(screen.getByRole("tab", { name: "Python" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    expect(document.querySelector(".code__body")?.textContent).toContain("def ");
     expect(screen.getByRole("heading", { name: /問題/ })).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: /境界値テスト/ }),

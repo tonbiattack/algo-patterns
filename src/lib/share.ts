@@ -100,7 +100,7 @@ export function parseShare(search: string, traceLength: number): ParsedShare {
 
   if (!input && step === undefined && !lang) return { ignored };
   return {
-    state: { input: input ?? '', step: step ?? 0, lang: lang ?? 'ts' },
+    state: { input: input ?? '', step: step ?? 0, lang: lang ?? 'python' },
     ignored,
   };
 }

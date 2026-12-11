@@ -21,7 +21,8 @@ test.describe('ホームと直接リンク', () => {
 
     await page.reload();
     await expect(page.getByRole('heading', { level: 1, name: /数の和/ })).toBeVisible();
-    await expect(page.locator('.code-line')).toHaveCount(15);
+    await expect(page.locator('.code-line')).toHaveCount(12);
+    await expect(page.locator('.code-line').first()).toContainText('def two_sum');
   });
 
   test('比較ページで 2 つの再生を 1 ステップずつ進められる', async ({ page }) => {
@@ -70,6 +71,7 @@ for (const viewport of [
     }
   });
 }
+
 
 
 

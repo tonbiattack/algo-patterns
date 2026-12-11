@@ -47,7 +47,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const [input, setInput] = useState(startInput);
   const [trace, setTrace] = useState<Trace | null>(initial.trace ?? null);
   const [error, setError] = useState<string | undefined>(initial.error);
-  const [lang, setLang] = useState<Lang>(shared.state?.lang ?? "ts");
+  const [lang, setLang] = useState<Lang>(shared.state?.lang ?? "python");
   const [shareOpen, setShareOpen] = useState(false);
   const { markSeen, seen } = useProgress();
   useStudyTimer();

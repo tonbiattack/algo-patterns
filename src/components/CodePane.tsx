@@ -3,7 +3,7 @@ import { LANG_LABEL, type Lang } from '../engine/lesson';
 import { highlightLine } from './highlight';
 import { Check, Copy } from './icons';
 
-const LANGS: Lang[] = ['ts', 'python', 'go'];
+const LANGS: Lang[] = ['python', 'ts', 'go'];
 
 async function copyText(text: string): Promise<boolean> {
   try {
@@ -35,7 +35,7 @@ async function copyText(text: string): Promise<boolean> {
 export function CodePane({
   code,
   activeLine,
-  defaultLang = 'ts',
+  defaultLang = 'python',
   lang: controlledLang,
   onLangChange,
 }: {
