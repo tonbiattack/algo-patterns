@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
 import { RichText } from "../components/RichText";
+import { useLocale } from "../i18n/useLocale";
 import {
   buildDailyQuestions,
   currentStreak,
@@ -14,6 +15,8 @@ import {
 } from "../data/daily";
 
 export function DailyPage() {
+  const { locale } = useLocale();
+  const en = locale === "en";
   const today = dateKey();
   const questions = useMemo(() => buildDailyQuestions(today), [today]);
   const [store, setStore] = useState<DailyStore>(() => loadDailyStore(window.localStorage));
@@ -46,23 +49,23 @@ export function DailyPage() {
   return (
     <div className="shell daily">
       <header className="page-head">
-        <span className="badge">毎日</span>
-        <h1>デイリーチャレンジ</h1>
+        <span className="badge">{en ? "Daily" : "毎日"}</span>
+        <h1>{en ? "Daily challenge" : "デイリーチャレンジ"}</h1>
         <p className="page-head__lead">
           {today} の {questions.length} 問。日付と教材の版から決まるので、同じ日に開けば同じ問題が出ます。
           解かなくても記録は減りません。未達成でも罰則はありません。
         </p>
         <div className="daily__summary">
-          <span className="daily__streak">連続 {streak} 日</span>
+          <span className="daily__streak">{en ? streak + "-day streak" : "連続 " + streak + " 日"}</span>
           <span className="daily__progress">
-            {record ? `${record.correct} / ${record.total} 問正解` : `未受験（0 / ${questions.length}）`}
+            {record ? (en ? record.correct + " / " + record.total + " correct" : record.correct + " / " + record.total + " 問正解") : (en ? "Not started (0 / " + questions.length + ")" : "未受験（0 / " + questions.length + "）")}
           </span>
         </div>
       </header>
 
       {done ? (
         <p className="daily__done" role="status">
-          今日の {questions.length} 問を達成しました。連続 {streak} 日。
+          {en ? "All " + questions.length + " questions done today. Streak: " + streak + " days." : "今日の " + questions.length + " 問を達成しました。連続 " + streak + " 日。"}
         </p>
       ) : null}
 
@@ -113,13 +116,13 @@ export function DailyPage() {
                 {revealed ? (
                   <div className="quiz-feedback" data-correct={isCorrect}>
                     <span className="quiz-feedback__verdict">
-                      {isCorrect ? "正解" : `不正解 — 正解は「${question.options[question.answer]}」`}
+                      {isCorrect ? (en ? "Correct" : "正解") : en ? "Incorrect — the answer is “" + question.options[question.answer] + "”" : "不正解 — 正解は「" + question.options[question.answer] + "」"}
                     </span>
                     <p>
                       <RichText text={question.explanation} />
                     </p>
                     <div className="quiz-feedback__meta">
-                      <Link to={`/lessons/${question.lessonId}`}>教材を読む</Link>
+                      <Link to={"/lessons/" + question.lessonId}>{en ? "Read the lesson" : "教材を読む"}</Link>
                       {!isCorrect && question.alternative ? <span>{question.alternative}</span> : null}
                     </div>
                   </div>
@@ -131,15 +134,15 @@ export function DailyPage() {
         {answered === questions.length && !done ? (
           <p className="daily__note" role="status">
             {correct === questions.length
-              ? "今日も達成です。"
-              : "未達成でも罰則はありません。明日また挑戦できます。"}
+              ? (en ? "Done again today." : "今日も達成です。")
+              : (en ? "No penalty. You can try again tomorrow." : "未達成でも罰則はありません。明日また挑戦できます。")}
           </p>
         ) : null}
       </section>
 
       <section aria-labelledby="daily-history">
         <h2 id="daily-history" className="section-label">
-          直近の履歴
+          {en ? "Recent history" : "直近の履歴"}
         </h2>
         <ul className="daily__history">
           {history.map((row) => (

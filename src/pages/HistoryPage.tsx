@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useLocale } from '../i18n/useLocale';
 import { CATEGORY_MAP } from '../engine/lesson';
 import { getLesson } from '../lessons';
 import {
@@ -36,6 +37,8 @@ function download(name: string, text: string, type: string) {
 }
 
 export function HistoryPage() {
+  const { locale } = useLocale();
+  const en = locale === 'en';
   const [summary, setSummary] = useState(() => collectHistory(window.localStorage));
   const [preview, setPreview] = useState<ImportPreview | null>(null);
   const [mode, setMode] = useState<'merge' | 'replace'>('merge');
@@ -53,7 +56,9 @@ export function HistoryPage() {
     else if (kind === 'csv') download(historyFileName('csv'), toCsv(bundle, lookup), 'text/csv');
     else download(historyFileName('md'), toMarkdown(bundle, lookup), 'text/markdown');
     setStatus(
-      kind === 'json' ? 'JSON を書き出しました。' : kind === 'csv' ? 'CSV を書き出しました。' : 'Markdown を書き出しました。',
+      en
+        ? kind === 'json' ? 'Exported JSON.' : kind === 'csv' ? 'Exported CSV.' : 'Exported Markdown.'
+        : kind === 'json' ? 'JSON を書き出しました。' : kind === 'csv' ? 'CSV を書き出しました。' : 'Markdown を書き出しました。',
     );
   };
 
@@ -72,7 +77,9 @@ export function HistoryPage() {
     const next = applyHistory(window.localStorage, preview.bundle, mode);
     setSummary(next);
     setStatus(
-      `学習履歴を${mode === 'merge' ? '統合' : '置き換え'}しました（学習済み ${next.progress.seen.length}・復習 ${Object.keys(next.review.cards).length}）。`,
+      en
+        ? (mode === 'merge' ? 'Merged' : 'Replaced') + ' your history (seen ' + next.progress.seen.length + ', reviews ' + Object.keys(next.review.cards).length + ').'
+        : `学習履歴を${mode === 'merge' ? '統合' : '置き換え'}しました（学習済み ${next.progress.seen.length}・復習 ${Object.keys(next.review.cards).length}）。`,
     );
     setPreview(null);
     if (fileRef.current) fileRef.current.value = '';
@@ -82,27 +89,27 @@ export function HistoryPage() {
     <div className="shell history">
       <header className="page-head">
         <p className="page-head__eyebrow">HISTORY</p>
-        <h1>学習履歴のバックアップ</h1>
+        <h1>{en ? "History backup" : "学習履歴のバックアップ"}</h1>
         <p className="page-head__lead">
-          学習済みの図版・クイズの記録・復習の予定を、JSON で保存して別の端末へ移せます。CSV は表計算での分析、Markdown は AI への共有向けです。ファイルはブラウザの中だけで処理し、どこにも送りません。
+          {en ? "Save what you have read, your quiz record and your review schedule as JSON and move it to another device. CSV is for spreadsheets, Markdown for sharing with an AI. Files are processed in the browser and never uploaded." : "学習済みの図版・クイズの記録・復習の予定を、JSON で保存して別の端末へ移せます。CSV は表計算での分析、Markdown は AI への共有向けです。ファイルはブラウザの中だけで処理し、どこにも送りません。"}
         </p>
         <p className="page-head__meta">
-          学習済み {summary.progress.seen.length} 図版 ・ 復習 {reviewed} 件 ・ クイズ {quizzes} 件
+          {en ? "Seen " + summary.progress.seen.length + " · reviews " + reviewed + " · quizzes " + quizzes : "学習済み " + summary.progress.seen.length + " 図版 ・ 復習 " + reviewed + " 件 ・ クイズ " + quizzes + " 件"}
         </p>
       </header>
 
       <section className="history__block" aria-labelledby="history-export-heading">
-        <h2 id="history-export-heading">書き出す</h2>
-        <p className="history__lead">現在のブラウザに保存されている学習履歴です。個人情報は含まれません。</p>
+        <h2 id="history-export-heading">{en ? "Export" : "書き出す"}</h2>
+        <p className="history__lead">{en ? "This is the history stored in this browser. It contains no personal data." : "現在のブラウザに保存されている学習履歴です。個人情報は含まれません。"}</p>
         <div className="history__actions">
           <button type="button" className="btn" onClick={() => exportAs('json')}>
-            JSON（バックアップ）
+            {en ? "JSON (backup)" : "JSON（バックアップ）"}
           </button>
           <button type="button" className="btn btn--ghost" onClick={() => exportAs('csv')}>
-            CSV（分析）
+            {en ? "CSV (analysis)" : "CSV（分析）"}
           </button>
           <button type="button" className="btn btn--ghost" onClick={() => exportAs('markdown')}>
-            Markdown（AI 共有）
+            {en ? "Markdown (AI sharing)" : "Markdown（AI 共有）"}
           </button>
         </div>
         <p className="history__status" role="status">
@@ -111,12 +118,12 @@ export function HistoryPage() {
       </section>
 
       <section className="history__block" aria-labelledby="history-import-heading">
-        <h2 id="history-import-heading">読み込む</h2>
+        <h2 id="history-import-heading">{en ? "Import" : "読み込む"}</h2>
         <p className="history__lead">
-          JSON を選ぶと、適用する前に件数と重複を表示します。上限は 2MB です。
+          {en ? "Pick a JSON file to preview the counts and duplicates before applying it. Up to 2 MB." : "JSON を選ぶと、適用する前に件数と重複を表示します。上限は 2MB です。"}
         </p>
         <label className="history__file">
-          <span>JSON ファイル</span>
+          <span>{en ? "JSON file" : "JSON ファイル"}</span>
           <input
             ref={fileRef}
             type="file"
@@ -126,7 +133,7 @@ export function HistoryPage() {
         </label>
 
         {preview ? (
-          <div className="history__preview" role="group" aria-label="読み込む内容">
+          <div className="history__preview" role="group" aria-label={en ? "Import preview" : "読み込む内容"}>
             {preview.errors.length > 0 ? (
               <ul className="history__errors">
                 {preview.errors.map((error) => (
@@ -136,7 +143,7 @@ export function HistoryPage() {
             ) : (
               <>
                 <p>
-                  学習済み {preview.counts.seen} 図版 ・ 復習 {preview.counts.cards} 件 ・ クイズ{' '}
+                  {en ? "Seen " + preview.counts.seen + " · reviews " + preview.counts.cards + " · quizzes" : "学習済み " + preview.counts.seen + " 図版 ・ 復習 " + preview.counts.cards + " 件 ・ クイズ"}{" "}
                   {preview.counts.quizzes} 件
                   {preview.duplicates > 0 ? ` ・ 重複 ${preview.duplicates} 件を統合` : ''}
                 </p>
@@ -148,7 +155,7 @@ export function HistoryPage() {
                   </ul>
                 ) : null}
                 <fieldset className="history__mode">
-                  <legend>適用のしかた</legend>
+                  <legend>{en ? "How to apply" : "適用のしかた"}</legend>
                   <label>
                     <input
                       type="radio"
@@ -156,7 +163,7 @@ export function HistoryPage() {
                       checked={mode === 'merge'}
                       onChange={() => setMode('merge')}
                     />{' '}
-                    統合する（既存の記録を残す）
+                    {en ? "Merge (keep existing records)" : "統合する（既存の記録を残す）"}
                   </label>
                   <label>
                     <input
@@ -165,7 +172,7 @@ export function HistoryPage() {
                       checked={mode === 'replace'}
                       onChange={() => setMode('replace')}
                     />{' '}
-                    置き換える（今の記録を消す）
+                    {en ? "Replace (erase current records)" : "置き換える（今の記録を消す）"}
                   </label>
                 </fieldset>
                 {mode === 'replace' ? (
@@ -175,7 +182,7 @@ export function HistoryPage() {
                       checked={confirmed}
                       onChange={(event) => setConfirmed(event.target.checked)}
                     />{' '}
-                    今の学習履歴を置き換えることに同意します
+                    {en ? "I agree to replace the current history" : "今の学習履歴を置き換えることに同意します"}
                   </label>
                 ) : null}
                 <div className="history__actions">
@@ -185,7 +192,7 @@ export function HistoryPage() {
                     onClick={apply}
                     disabled={mode === 'replace' && !confirmed}
                   >
-                    この内容を適用
+                    {en ? "Apply" : "この内容を適用"}
                   </button>
                   <button
                     type="button"
@@ -195,7 +202,7 @@ export function HistoryPage() {
                       if (fileRef.current) fileRef.current.value = '';
                     }}
                   >
-                    取り消す
+                    {en ? "Cancel" : "取り消す"}
                   </button>
                 </div>
               </>
@@ -205,7 +212,7 @@ export function HistoryPage() {
       </section>
 
       <p className="history__back">
-        <Link to="/review">復習ダッシュボードへ</Link> ・ <Link to="/lessons">図鑑へ</Link>
+        <Link to="/review">{en ? "Review dashboard" : "復習ダッシュボードへ"}</Link> ・ <Link to="/lessons">{en ? "Lessons" : "図鑑へ"}</Link>
       </p>
     </div>
   );
