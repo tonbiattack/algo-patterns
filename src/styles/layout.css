@@ -103,6 +103,12 @@
   transform: scaleX(1);
 }
 
+.language-toggle__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
 .theme-toggle {
   width: 36px;
   height: 36px;
@@ -2452,4 +2458,14 @@
     gap: 0.35rem;
     min-height: 32px;
   }
+}
+
+.i18n-notice {
+  margin: 0.4rem 0 0.8rem;
+  padding: 0.4rem 0.7rem;
+  border-left: 3px solid var(--line-strong, var(--line));
+  background: var(--paper-2, transparent);
+  color: var(--ink-2, inherit);
+  font-size: 0.76rem;
+  line-height: 1.6;
 }

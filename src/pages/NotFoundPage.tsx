@@ -1,13 +1,16 @@
 import { Link } from 'react-router-dom';
+import { useLocale } from '../i18n/useLocale';
 
 export function NotFoundPage() {
+  const { t } = useLocale();
+
   return (
     <div className="shell">
       <div className="notfound">
-        <h1>そのページは見つかりません</h1>
-        <p>404 — URL が変わったか、図鑑にまだ収録されていない可能性があります。</p>
+        <h1>{t('notfound.title')}</h1>
+        <p>404 — {t('notfound.body')}</p>
         <Link className="btn" to="/lessons">
-          図鑑の一覧へ
+          {t('notfound.back')}
         </Link>
       </div>
     </div>

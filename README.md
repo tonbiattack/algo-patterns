@@ -439,3 +439,14 @@ Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIB
 
 
 
+
+## 英語表示（多言語化の基盤）
+
+ヘッダーの **EN / JA** ボタンで表示言語を切り替えられます。`?lang=en` を付けた URL でも同じです。
+
+- 切り替えても**教材 ID・URL・学習状態は変わりません**（表示言語だけが変わります）
+- 英語にしたときは `<html lang="en">` と `hreflang="en"` を出します
+- いまは UI と代表 8 教材（two-sum など）が英語です。それ以外の教材は日本語のまま「一部のみ英語」と注記します
+- 残りの翻訳の進め方は [docs/i18n-plan.md](docs/i18n-plan.md)
+
+翻訳キーの欠損は `src/i18n/i18n.test.ts` が、切り替え時の状態保持は `e2e/language.spec.ts` が検査します。

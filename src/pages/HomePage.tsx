@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
+import { useLocale } from "../i18n/useLocale";
 import { STATS } from "../data/stats";
 import { usePlayer } from "../hooks/usePlayer";
 import { useProgress } from "../hooks/useProgress";
@@ -44,34 +45,49 @@ function HeroPlate() {
 }
 
 export function HomePage() {
+  const { locale, t } = useLocale();
+  const en = locale === 'en';
+  const tt = (ja: string, enText: string) => (en ? enText : ja);
   const { seen } = useProgress();
 
   return (
     <div className="shell">
+      {locale === "en" ? (
+        <p className="i18n-notice" role="note">
+          {t("home.notice")}
+        </p>
+      ) : null}
       <section className="hero">
         <div>
           <h1 className="hero__title">
-            解き方を、
-            <br />
-            <em>目で追える</em>図鑑に。
+            {locale === "ja" ? (
+              <>
+                解き方を、
+                <br />
+                <em>目で追える</em>図鑑に。
+              </>
+            ) : (
+              <>
+                See the
+                <br />
+                <em>solution</em> unfold.
+              </>
+            )}
           </h1>
-          <p className="hero__lead">
-            アルゴリズムは、頭の中だけで追うと迷子になる。入力・比較・更新の一手ずつを図にし、
-            コードの行と同期して再生する。暗記ではなく「なぜその一手か」を、自分の言葉で説明できる状態へ。
-          </p>
+          <p className="hero__lead">{t("home.lede")}</p>
           <div className="hero__actions">
             <Link className="btn" to="/lessons">
-              図鑑をひらく <ArrowRight size={15} />
+              {t("home.start")} <ArrowRight size={15} />
             </Link>
             <Link className="btn btn--ghost" to="/roadmap">
-              学習の順路
+              {t("home.roadmap")}
             </Link>
             <button
               type="button"
               className="btn btn--ghost"
               onClick={() => window.dispatchEvent(new CustomEvent('algo-tour:start'))}
             >
-              3 分ツアー
+              {t("home.tour")}
             </button>          </div>
         </div>
 
@@ -80,50 +96,58 @@ export function HomePage() {
 
       <div className="colophon">
         <span>
-          全 <b>{STATS.lessonCount}</b> 図版
+          {en ? `${STATS.lessonCount} illustrated plates` : `全 ${STATS.lessonCount} 図版`}
         </span>
-        <span>{STATS.categoryCount} カテゴリ</span>
-        <span>{STATS.languageCount} 言語</span>
+        <span>{en ? `${STATS.categoryCount} categories` : `${STATS.categoryCount} カテゴリ`}</span>
+        <span>{en ? `${STATS.languageCount} languages` : `${STATS.languageCount} 言語`}</span>
         <span>
-          境界値ケース <b>{STATS.caseCount}</b> 件
+          {en ? `${STATS.caseCount} boundary cases` : `境界値ケース ${STATS.caseCount} 件`}
         </span>
         <span>
-          3 言語の実行照合 <b>{STATS.execVerifiedCount}</b> 図版
+          {en
+            ? `${STATS.execVerifiedCount} plates checked across 3 languages`
+            : `3 言語の実行照合 ${STATS.execVerifiedCount} 図版`}
         </span>
       </div>
 
       <section className="section">
         <div className="section__head">
-          <h2 className="section__title">この図鑑の読み方</h2>
+          <h2 className="section__title">{tt('この図鑑の読み方', 'How to use the atlas')}</h2>
         </div>
         <ol className="steps">
           <li className="step">
             <span className="step__num">（一）</span>
             <div>
-              <h3>入力を選ぶ</h3>
+              <h3>{tt('入力を選ぶ', 'Pick an input')}</h3>
               <p>
-                各図版には短い入力例と、境界値を突く例を用意している。まずは小さい入力を選び、
-                配列の添字やポインタの位置を確認する。
+                {tt(
+                  '各図版には短い入力例と、境界値を突く例を用意している。まずは小さい入力を選び、配列の添字やポインタの位置を確認する。',
+                  'Every plate has a small input and one that pushes a boundary. Start small and watch the indices and pointers.'
+                )}
               </p>
             </div>
           </li>
           <li className="step">
             <span className="step__num">（二）</span>
             <div>
-              <h3>一手ずつ進める</h3>
+              <h3>{tt('一手ずつ進める', 'Advance one step at a time')}</h3>
               <p>
-                再生はゆっくりでいい。いま何を比較し、どの変数が更新されたのかを、下の説明と
-                変数の欄で確かめながら進む。
+                {tt(
+                  '再生はゆっくりでいい。いま何を比較し、どの変数が更新されたのかを、下の説明と変数の欄で確かめながら進む。',
+                  'Slow playback is fine. Check what is compared and which variable changed in the note and the variables panel.'
+                )}
               </p>
             </div>
           </li>
           <li className="step">
             <span className="step__num">（三）</span>
             <div>
-              <h3>コードと照合する</h3>
+              <h3>{tt('コードと照合する', 'Check it against the code')}</h3>
               <p>
-                右のコードでは、いま実行している行が強調される。図の一手とコードの一行が
-                同じことを言っているか、声に出して確かめる。
+                {tt(
+                  '右のコードでは、いま実行している行が強調される。図の一手とコードの一行が同じことを言っているか、声に出して確かめる。',
+                  'The running line is highlighted. Ask yourself whether the figure and that line say the same thing.'
+                )}
               </p>
             </div>
           </li>
@@ -132,72 +156,72 @@ export function HomePage() {
 
       <section className="section">
         <div className="section__head">
-          <h2 className="section__title">解く前に使う道具</h2>
+          <h2 className="section__title">{tt('解く前に使う道具', 'Tools to use before you solve')}</h2>
         </div>
         <div className="tool-grid">
           <Link className="tool-card" to="/diagnose">
-            <h3>解法を絞り込む</h3>
+            <h3>{tt('解法を絞り込む', 'Narrow the approach')}</h3>
             <p>
               データの形・大きさ・条件から、候補と反例を出す。判定は目安で、唯一の正解は出さない。
             </p>
           </Link>
           <Link className="tool-card" to="/complexity">
-            <h3>計算量を見比べる</h3>
+            <h3>{tt('計算量を見比べる', 'Compare complexity')}</h3>
             <p>
               O(log n) から O(2ⁿ)
               までを重ね、教材のコードで数えた操作回数と並べる。
             </p>
           </Link>
           <Link className="tool-card" to="/map">
-            <h3>教材のつながり</h3>
+            <h3>{tt('教材のつながり', 'How plates connect')}</h3>
             <p>
               前提・応用・代替・類似の関係をたどる。次に読む 1 枚を決めやすい。
             </p>
           </Link>
           <Link className="tool-card" to="/cases">
-            <h3>実務での使いどころ</h3>
+            <h3>{tt('実務での使いどころ', 'Where it is used')}</h3>
             <p>
               パターンが現場でどう使われるかを、制約・代替案・動くコードとあわせて並べる。
             </p>
           </Link>
           <Link className="tool-card" to="/review">
-            <h3>今日の復習</h3>
+            <h3>{tt('今日の復習', 'Review today')}</h3>
             <p>
               間違えた問題と、しばらく解いていない問題を、連続正解の回数から出し直す。
             </p>
           </Link>
           <Link className="tool-card" to="/daily">
-            <h3>今日の1問</h3>
+            <h3>{tt('今日の1問', 'Question of the day')}</h3>
             <p>
               日付から決まる 3 問。解いた日が続くと連続日数が伸び、未達成でも記録は減らない。
             </p>
           </Link>
           <Link className="tool-card" to="/compare/speed">
-            <h3>回数と時間を測る</h3>
+            <h3>{tt('回数と時間を測る', 'Count steps and time')}</h3>
             <p>
               6 組の解を同じ入力で走らせ、操作回数と実測時間を分けて見る。時間は端末差の目安。
             </p>
           </Link>
           <Link className="tool-card" to="/edge-cases">
-            <h3>境界値と壊れた入力</h3>
+            <h3>{tt('境界値と壊れた入力', 'Boundaries and broken input')}</h3>
             <p>
               空・1 件・答えなし・重複・上限・前提の崩れ。通る例では見えない落とし穴を集める。
             </p>
           </Link>
           <Link className="tool-card" to="/plan">
-            <h3>学習の目安と目標</h3>
+            <h3>{tt('学習の目安と目標', 'Study time and goals')}</h3>
             <p>
               1 日にどれくらい読むかを決め、実際に表示していた時間だけを記録する。放置した時間は数えない。
             </p>
           </Link>
           <Link className="tool-card" to="/course">
-            <h3>目的から選ぶコース</h3>
+            <h3>{tt('目的から選ぶコース', 'Courses by goal')}</h3>
             <p>
               初心者・実務・競プロの 3 コース。章ごとに目標と確認クイズがあり、次の 1 枚が分かる。
             </p>
           </Link>
           <Link className="tool-card" to="/verification">
-            <h3>何を確かめたか</h3>
+            <h3>{tt('何を確かめたか', 'What has been verified')}</h3>
             <p>
               図とコードと期待値の照合方法を、図版ごとの状態つきで公開している。
             </p>
@@ -254,7 +278,7 @@ export function HomePage() {
       </section>
       <section className="section why-section">
         <div className="section__head">
-          <h2 className="section__title">図で覚える理由</h2>
+          <h2 className="section__title">{tt('図で覚える理由', 'Why pictures stick')}</h2>
         </div>
         <div className="why">
           <p>

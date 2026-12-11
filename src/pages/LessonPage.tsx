@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStudyTimer } from '../hooks/useStudyTimer';
 import { estimateLessonMinutes } from '../data/study-plan';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { lessonTranslation } from '../i18n/lessons.en';
+import { useLocale } from '../i18n/useLocale';
 import { CATEGORY_MAP, type Lang, type Lesson } from '../engine/lesson';
 import type { Frame, Trace } from '../engine/types';
 import { usePlayer } from '../hooks/usePlayer';
@@ -32,6 +34,10 @@ function safeRun(lesson: Lesson, raw: string): { trace?: Trace; error?: string }
 }
 
 function LessonView({ lesson }: { lesson: Lesson }) {
+  const { locale, t } = useLocale();
+  const tt = (ja: string, enText: string) => (locale === 'en' ? enText : ja);
+  const translated = lessonTranslation(lesson.id);
+  const title = locale === 'en' && translated ? translated.title : lesson.title;
   const [searchParams] = useSearchParams();
   // 共有 URL の復元は最初の 1 回だけ（再生中に URL が変わっても追従しない）。
   const [shared] = useState(() => parseShare(searchParams.toString(), Number.MAX_SAFE_INTEGER));
@@ -145,10 +151,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <DifficultyBadge level={lesson.difficulty} />
           {seen.includes(lesson.id) ? <span className="tag">読了</span> : null}
         </div>
-        <h1>{lesson.title}</h1>
+        <h1>{title}</h1>
         <p className="lesson-head__summary">
-          <RichText text={lesson.summary} />
+          {locale === 'en' && translated ? translated.summary : <RichText text={lesson.summary} />}
         </p>
+        {locale === 'en' ? <p className="i18n-notice">{t('lesson.notTranslated')}</p> : null}
         <div className="lesson-tags">
           {lesson.tags.map((tag) => (
             <span className="tag" key={tag}>
@@ -164,7 +171,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             {ncProblems.length > 1 ? (
               <span className="nc-badge__more">ほか {ncProblems.length - 1} 問</span>
             ) : null}
-            <Link to="/neetcode">ロードマップで開く</Link>
+            <Link to="/neetcode">{tt('ロードマップで開く', 'Open in roadmap')}</Link>
           </p>
         ) : null}
         <p className="lesson-head__estimate">
@@ -197,7 +204,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                   ))}
                 </div>
                 <div className="note">
-                  <span className="note__label">いま何をしているか</span>
+                  <span className="note__label">{tt('いま何をしているか', 'What is happening')}</span>
                   <p className="note__text">
                     <RichText text={step.note} />
                   </p>
@@ -272,7 +279,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               <dd>{lesson.inputSpec}</dd>
               <dt>出力</dt>
               <dd>{lesson.outputSpec}</dd>
-              <dt>難易度</dt>
+              <dt>{t('lesson.difficulty')}</dt>
               <dd>{DIFFICULTY_TEXT[lesson.difficulty]}</dd>
             </dl>
           </div>

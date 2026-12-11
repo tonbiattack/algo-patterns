@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { useLocale } from "../i18n/useLocale";
 import { useTheme } from "../hooks/useTheme";
 import { Moon, Sun } from "./icons";
 import { ShortcutHelp } from "./ShortcutHelp";
@@ -17,27 +18,50 @@ function ScrollToTop() {
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme();
-  const next = theme === "dark" ? "ライト" : "ダーク";
+  const { t } = useLocale();
 
   return (
     <button
       type="button"
       className="theme-toggle"
       onClick={toggle}
-      aria-label={`${next}テーマに切り替える`}
-      title={`${next}テーマに切り替える`}
+      aria-label={theme === "dark" ? t("nav.themeLight") : t("nav.themeDark")}
+      title={theme === "dark" ? t("nav.themeLight") : t("nav.themeDark")}
     >
       {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
     </button>
   );
 }
 
+function LanguageToggle() {
+  const { locale, setLocale, t } = useLocale();
+  const next = locale === "ja" ? "en" : "ja";
+
+  return (
+    <button
+      type="button"
+      className="theme-toggle language-toggle"
+      onClick={() => setLocale(next)}
+      aria-label={t("nav.language")}
+      title={t("nav.language")}
+    >
+      <span className="language-toggle__label">{next.toUpperCase()}</span>
+    </button>
+  );
+}
+
 export function Layout() {
+  const { locale, t } = useLocale();
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+  }, [locale]);
+
   return (
     <>
       <ScrollToTop />
       <a className="skip-link" href="#main">
-        本文へスキップ
+        {t("nav.skip")}
       </a>
 
       <header className="masthead">
@@ -45,7 +69,7 @@ export function Layout() {
           <NavLink
             to="/"
             className="brand"
-            aria-label="アルゴリズム図鑑 ホーム"
+            aria-label={t("nav.home")}
           >
             <span className="brand__seal" aria-hidden="true">
               図
@@ -56,13 +80,14 @@ export function Layout() {
             </span>
           </NavLink>
 
-          <nav className="nav" aria-label="主要なページ">
-            <NavLink to="/lessons">図鑑</NavLink>
-            <NavLink to="/neetcode">NeetCode</NavLink>
-            <NavLink to="/quiz">クイズ</NavLink>
-            <NavLink to="/roadmap">ロードマップ</NavLink>
+          <nav className="nav" aria-label={t("nav.pages")}>
+            <NavLink to="/lessons">{t("nav.lessons")}</NavLink>
+            <NavLink to="/neetcode">{t("nav.neetcode")}</NavLink>
+            <NavLink to="/quiz">{t("nav.quiz")}</NavLink>
+            <NavLink to="/roadmap">{t("nav.roadmap")}</NavLink>
           </nav>
 
+          <LanguageToggle />
           <ThemeToggle />
           <ShortcutHelp />
         </div>
@@ -76,7 +101,7 @@ export function Layout() {
               role="status"
               aria-live="polite"
             >
-              <p>図版を開いています…</p>
+              <p>{t("nav.loading")}</p>
             </div>
           }
         >
@@ -88,50 +113,45 @@ export function Layout() {
         <div className="shell footer__inner">
           <div className="footer__meta">
             <p>
-              アルゴリズム図鑑 — 動く図で、解き方の引き出しを増やす。
+              {t("footer.tagline")}
               <br />
-              問題文・図・コードはすべてこの教材のために書き下ろしたものです。外部の問題文や画像は転載していません。
+              {t("footer.note")}
             </p>
-            <p>MIT License · 学習の進捗はこのブラウザにだけ保存されます。</p>
+            <p>{t("footer.license")}</p>
           </div>
-          <div className="footer__links">
+          <nav className="footer__links" aria-label={t("footer.links")}>
             <a
               href="https://github.com/tonbiattack/algo-patterns"
               target="_blank"
               rel="noreferrer"
             >
-              GitHub
+              {t("footer.github")}
             </a>
-            <NavLink to="/lessons">図鑑</NavLink>
-            <NavLink to="/roadmap">ロードマップ</NavLink>
-            <NavLink to="/complexity">計算量</NavLink>
-            <NavLink to="/diagnose">診断</NavLink>
-            <NavLink to="/map">つながり</NavLink>
-            <NavLink to="/compare">比較</NavLink>
-            <NavLink to="/compare/speed">実測</NavLink>
-            <NavLink to="/plan">目安</NavLink>
-            <NavLink to="/course">コース</NavLink>
-            <NavLink to="/edge-cases">境界値</NavLink>
-            <NavLink to="/cases">事例</NavLink>
-            <NavLink to="/verification">検証</NavLink>
-            <NavLink to="/export">書き出し</NavLink>
+            <NavLink to="/lessons">{t("footer.lessons")}</NavLink>
+            <NavLink to="/roadmap">{t("footer.roadmap")}</NavLink>
+            <NavLink to="/complexity">{t("footer.complexity")}</NavLink>
+            <NavLink to="/diagnose">{t("footer.diagnose")}</NavLink>
+            <NavLink to="/map">{t("footer.map")}</NavLink>
+            <NavLink to="/compare">{t("footer.compare")}</NavLink>
+            <NavLink to="/compare/speed">{t("footer.speed")}</NavLink>
+            <NavLink to="/plan">{t("footer.plan")}</NavLink>
+            <NavLink to="/course">{t("footer.course")}</NavLink>
+            <NavLink to="/edge-cases">{t("footer.edge")}</NavLink>
+            <NavLink to="/cases">{t("footer.cases")}</NavLink>
+            <NavLink to="/verification">{t("footer.verification")}</NavLink>
+            <NavLink to="/export">{t("footer.export")}</NavLink>
             <a
               href="https://tonbiattack.github.io/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="他のアプリを見る（新しいタブで開きます）"
+              aria-label={t("footer.portalLabel")}
             >
-              他のアプリを見る<span aria-hidden="true"> ↗</span>
+              {t("footer.portal")}<span aria-hidden="true"> ↗</span>
             </a>
-          </div>
+          </nav>
         </div>
       </footer>
       <UpdateBanner />
     </>
   );
 }
-
-
-
-
-

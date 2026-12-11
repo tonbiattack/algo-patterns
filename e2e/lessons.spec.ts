@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.describe('図鑑の検索と絞り込み', () => {
   test('キーワードで絞り込み、詳細へ遷移する', async ({ page }) => {
     await page.goto('./#/lessons');
-    await expect(page.getByRole('heading', { level: 1, name: 'アルゴリズム図鑑' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: '図版の一覧' })).toBeVisible();
     await expect(page.locator('.filterbar__count')).toHaveText(/^198 \/ 198$/);
 
     const search = page.getByRole('searchbox', { name: '教材を検索' });

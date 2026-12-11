@@ -71,8 +71,14 @@ export function lessonFallbackHtml(lesson: Lesson): string {
 }
 
 export function injectSeo(template: string, meta: SeoMeta, fallbackHtml: string, redirectTo?: string): string {
+  const [canonicalPath, canonicalHash] = meta.canonical.split('#')
+  const canonicalBase = canonicalPath.split('?')[0]
+  const hashSuffix = canonicalHash ? `#${canonicalHash}` : ''
   const head = [
     `<link rel="canonical" href="${escapeHtml(meta.canonical)}" />`,
+    `<link rel="alternate" hreflang="ja" href="${escapeHtml(`${canonicalBase}?lang=ja${hashSuffix}`)}" />`,
+    `<link rel="alternate" hreflang="en" href="${escapeHtml(`${canonicalBase}?lang=en${hashSuffix}`)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(meta.canonical)}" />`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:type" content="article" />`,
     `<meta property="og:site_name" content="${escapeHtml(SITE.name)}" />`,
@@ -84,6 +90,7 @@ export function injectSeo(template: string, meta: SeoMeta, fallbackHtml: string,
     `<meta property="og:image:height" content="630" />`,
     `<meta property="og:image:alt" content="${escapeHtml(meta.imageAlt)}" />`,
     `<meta property="og:locale" content="ja_JP" />`,
+    `<meta property="og:locale:alternate" content="en_US" />`,
     `<meta name="twitter:card" content="${SITE.twitter}" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
@@ -96,7 +103,7 @@ export function injectSeo(template: string, meta: SeoMeta, fallbackHtml: string,
   html = html.replace(
     '<div id="root"></div>',
     `<div id="root"></div>\n    <noscript>\n      <main>\n      ${fallbackHtml}\n      </main>\n    </noscript>${
-      redirectTo ? `\n    <script>if (!location.hash) location.replace(${JSON.stringify(redirectTo)});</script>` : ""
+      redirectTo ? `\n    <script>if (!location.hash) { const target = new URL(${JSON.stringify(redirectTo)}); if (new URLSearchParams(location.search).get("lang") === "en") target.search = "?lang=en"; location.replace(target.toString()); }</script>` : ""
     }`
   );
   return html;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useLocale } from "../i18n/useLocale";
 import { Link } from "react-router-dom";
 import { QUIZ } from "../data/quiz";
 import { getLesson } from "../lessons";
@@ -17,6 +18,7 @@ function scoreOf(answers: (number | null)[]) {
 }
 
 export function QuizPage() {
+  const { locale, t } = useLocale();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() =>
     QUIZ.map(() => null),
@@ -151,11 +153,9 @@ export function QuizPage() {
     <div className="shell">
       <div className="quiz">
         <header className="page-head">
-          <h1>どの型を持ち出すか</h1>
-          <p className="page-head__lead">
-            問題文の特徴から、使う型を選ぶ。正解は 1
-            つとは限らない。選んだあとに、別解が成立する条件まで読んでほしい。
-          </p>
+          <h1>{t("quiz.title")}</h1>
+                    <p className="page-head__lead">{t("quiz.lead")}</p>
+          {locale === "en" ? <p className="i18n-notice">{t("quiz.notice")}</p> : null}
           <div className="quiz-progress">
             <span>
               {String(index + 1).padStart(2, "0")} /{" "}

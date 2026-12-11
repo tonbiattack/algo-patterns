@@ -17,6 +17,15 @@ describe("seo", () => {
     expect(escapeHtml('<a href="x">&</a>')).toBe("&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;");
   });
 
+  it("言語別の hreflang と OGP ロケールを出す", () => {
+    const meta = lessonSeo(LESSONS[0]);
+    const html = injectSeo("<!doctype html><html><head></head><body><div id=\"root\"></div></body></html>", meta, "fallback");
+    expect(html).toContain('hreflang="ja"');
+    expect(html).toContain('hreflang="en"');
+    expect(html).toContain("?lang=en");
+    expect(html).toContain('og:locale:alternate');
+  });
+
   it("教材のタイトル・説明・canonical が重複しない", () => {
     const metas = LESSONS.map(lessonSeo);
     expect(new Set(metas.map((meta) => meta.title)).size).toBe(LESSONS.length);

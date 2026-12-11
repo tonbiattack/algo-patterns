@@ -11,6 +11,7 @@ import { LESSONS } from '../lessons';
 import { useProgress } from '../hooks/useProgress';
 import { LessonRow } from '../components/LessonRow';
 import { Search } from '../components/icons';
+import { useLocale } from '../i18n/useLocale';
 
 type DifficultyFilter = Difficulty | 'all';
 type CategoryFilter = CategoryId | 'all';
@@ -20,6 +21,7 @@ function normalize(text: string) {
 }
 
 export function LessonsPage() {
+  const { locale, t } = useLocale();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('all');
@@ -54,14 +56,12 @@ export function LessonsPage() {
 
   return (
     <div className="shell">
+      {locale === "en" ? <p className="i18n-notice">{t("home.notice")}</p> : null}
       <header className="page-head">
-        <h1>アルゴリズム図鑑</h1>
-        <p className="page-head__lead">
-          頻出パターンを、入力から結果までの一手ずつを図で確かめられる形にした。カテゴリ・難易度・
-          キーワードで絞り込み、気になる図版から開いてほしい。
-        </p>
+        <h1>{t("lessons.title")}</h1>
+        <p className="page-head__lead">{t("lessons.lead")}</p>
         <p className="page-head__meta">
-          <b>{LESSONS.length}</b> 図版を収録
+          <b>{LESSONS.length}</b> {t("lessons.count")}
         </p>
       </header>
 
@@ -69,12 +69,13 @@ export function LessonsPage() {
         <div className="filter-row">
           <label className="search">
             <Search size={15} />
-            <span className="visually-hidden">教材を検索</span>
+            <span className="visually-hidden">{t("lessons.search")}</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="例: 区間、二分探索、部分配列、O(n log n)"
+              placeholder={t("lessons.search")}
+              aria-label={t("lessons.searchLabel")}
             />
           </label>
           <span className="filterbar__count" aria-live="polite">
@@ -134,7 +135,7 @@ export function LessonsPage() {
         </div>
       ) : (
         <div className="empty">
-          <p>条件に合う図版がありません。キーワードを短くするか、絞り込みを解除してください。</p>
+          <p>{t("lessons.empty")}</p>
           <button type="button" className="btn btn--ghost btn--sm" onClick={clear}>
             絞り込みを解除
           </button>
