@@ -33,7 +33,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run stats:check && npm run line-map:check && npm run lint && npm run typecheck && npm run test",
+    "check": "npm run stats:check && npm run line-map:check && npm run i18n:coverage && npm run lint && npm run typecheck && npm run test",
     "stats": "vite-node scripts/sync-stats.mts",
     "line-map": "vite-node scripts/line-map.mts",
     "line-map:check": "vite-node scripts/line-map.mts --check",
@@ -43,7 +43,8 @@
     "test:e2e:install": "playwright install chromium",
     "test:exec": "node scripts/verify-exec.mjs",
     "export": "vite-node scripts/export.mts",
-    "export:check": "vite-node scripts/export.mts --check"
+    "export:check": "vite-node scripts/export.mts --check",
+    "i18n:coverage": "vite-node scripts/i18n-coverage.mts --strict"
   },
   "dependencies": {
     "react": "^19.2.0",

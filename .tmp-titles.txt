@@ -1,0 +1,198 @@
+array-string|two-sum|2 数の和を 1 回の走査で見つける|各要素の「補数」を Map で覚えておき、相手が現れた瞬間に組を確定する。
+array-string|most-frequent-number|最頻値を Map で数える|値ごとの出現回数を Map に積み上げ、最後に最大の頻度を持つ値を選ぶ。
+array-string|two-sum-sorted|ソート済み配列の 2 数の和|昇順の性質を使い、和が小さければ左を進め、大きければ右を戻して 1 回で探す。
+array-string|palindrome-check|回文かどうかを両端から確かめる|文字列の両端から中央へ向かって比べ、1 箇所でも違えばその時点で false にする。
+array-string|max-sum-fixed-window|固定長ウィンドウの最大和|幅 k の窓を 1 つずつ右へずらし、「入る値を足す・出る値を引く」で和を更新する。
+array-string|longest-unique-substring|重複のない最長部分文字列|重複が出たら左端を進めて窓を縮め、文字の最後の位置を Map で管理する。
+array-string|range-sum-query|累積和で区間の和を求める|先頭からの累積和を先に作っておき、区間和を引き算 1 回で求める。
+array-string|subarray-sum-k|和が k になる連続部分配列の個数|累積和の出現回数を Map に持ち、prefix - k が何回現れたかで区間の個数を数える。
+search-stack|binary-search-bound|ソート済み配列から目標値を探す|中央と比較して候補を半分に捨てる。境界の持ち方だけで探索範囲を正確に保つ。
+search-stack|search-rotated|回転した配列の探索|回転していても片側は常に整列している。どちら側が整列しているかを見分け、候補を半分に絞る。
+search-stack|binary-search-answer|答えを二分探索する|「最大部分和の最小値」という答えの範囲に単調性がある。limit を固定して feasible(limit) を判定し、境界を二分探索で絞る。
+search-stack|next-greater|次に大きい要素|右から見ていき、単調減少スタックで「次に大きい値」を見つける。ポップした要素の答えが確定する。
+search-stack|largest-rectangle|ヒストグラムの最大長方形|高さごとに「左右に伸ばせる幅」を単調増加スタックで求め、退避時に面積を計算する。末尾番兵で残りを一括処理する。
+search-stack|top-k-frequent|頻度上位 k 件|Map で各値の出現頻度を数え、頻度順に並べて上位 k 件を選ぶ。ここでは可視化のため頻度リストを表示する。
+search-stack|median-stream|ストリームの中央値|下側（最大ヒープ）と上側（最小ヒープ）の2つでバランスを取り、常に中央値を O(log n) で求める。
+search-stack|merge-intervals|区間の併合|区間を開始時刻でソートし、前の区間と重なればマージ、重ならなければ新しく追加する。
+search-stack|interval-scheduling|重ならない区間の最大選択|終了時刻が早い区間から順に選ぶ貪欲法で、重ならない区間の最大数を得る。開始時刻順では失敗する反例がある。
+graph-tree|connected-components|連結成分の数を数える|未訪問の頂点から BFS（または DFS）を繰り返し、到達できる塊を 1 つの連結成分として数える。
+graph-tree|shortest-path-bfs|重み無しグラフの最短距離|辺の重みがすべて同じなら、BFS が到達した順がそのまま最短手数になる。
+graph-tree|topological-sort|依存関係を順序に並べる|入次数 0 の頂点から順に確定し、辺を外していく。残りがあれば閉路がある。
+graph-tree|union-find|Union-Find で連結成分を管理する|親配列で集合を表し、union by size と経路圧縮で根の検索をほぼ定数時間にする。
+graph-tree|tree-dfs|木を深さ優先でたどる|再帰で「自分 → 左 → 右」と訪問し、呼び出しスタックがそのまま現在の経路を表す。
+graph-tree|tree-level-order|木を階層ごとに走査する|キューで同じ階層のノードをまとめて処理し、上の段から順に結果を並べる。
+graph-tree|trie-prefix|Trie で接頭辞を数える|単語を文字ごとに木へ挿入し、共通の接頭辞を共有する。接頭辞ノードの通過数が答えになる。
+dp-backtracking|subsets|部分集合をすべて列挙する（冪集合）|各要素を「選ぶ／選ばない」で拡張し、空集合から順にすべての部分集合を作る。
+dp-backtracking|permutations|順列をすべて列挙する|使用済みを管理しながら、残りの候補から1つずつ選んで順列を作る。
+dp-backtracking|combinations|組み合わせをすべて列挙する|1〜n から k 個選ぶ。start を進めて重複や逆順を避けながら列挙する。
+dp-backtracking|combination-sum|合計が目標になる組み合わせ（重複使用可・枝刈り）|候補を昇順にし、残りが0なら記録、負なら枝刈り（warn）。同じ候補は繰り返し使える。
+dp-backtracking|climb-stairs|階段の上り方|1 段か 2 段で上るとき、n 段目までの上り方の場合の数を、直前 2 つの値から積み上げる。
+dp-backtracking|knapsack|0-1 ナップサック|各品物を高々 1 回だけ選ぶとき、容量を超えずに得られる価値の最大値を、容量ごとの表で求める。
+dp-backtracking|lcs|最長共通部分列|2 つの文字列から同じ順序で選べる文字の最大数を、先頭どうしの比較を表に積んで求める。
+dp-backtracking|lis|最長増加部分列|各位置で終わる増加部分列の長さを、それより前の位置の値と比べて伸ばしていく。
+bit|single-number|ただ 1 つの数|すべての数を XOR で畳むと、2 回出た数は打ち消し合い、1 回だけ出た数が残る。
+bit|bitmask-subsets|ビットマスクで部分集合|n 個の要素の選び方を 0〜2ⁿ−1 の整数 1 つで表し、各ビットを見て部分集合を列挙する。
+array-string|product-except-self|自分以外の積を配列で返す|各位置について「左側全部の積」と「右側全部の積」を掛ける。割り算を使わず、2 回の走査で求める。
+search-stack|valid-parentheses|括弧の対応をスタックで確かめる|開き括弧は積み、閉じ括弧が来たら直前の開き括弧と照合する。最後にスタックが空なら対応が取れている。
+graph-tree|dijkstra|重みつき最短経路を確定させる|未確定の頂点のうち距離が最小のものを確定し、その頂点から伸びる辺で距離を更新する。確定済みは二度と緩まない。
+dp-backtracking|coin-change|少ない枚数で金額を作る|金額 a を作る最小枚数を、a より小さい金額の答えから求める。最後に使う硬貨で場合分けする。
+dp-backtracking|house-robber|隣り合う家を選ばずに稼ぐ|各時点で「その家を選ぶ / 選ばない」の大きい方を残す。直前 2 つの値だけで足りる。
+bit|counting-bits|1 の数を 2 進数から数え上げる|i の 1 の数は「i を 1 ビット右にずらした数の 1 の数」＋「最下位ビット」。小さい方から順に埋める。
+array-string|difference-array|差分配列で区間加算|区間への加算を始点と終点の差分だけで記録し、最後に累積して元の配列へ反映する。
+array-string|coordinate-compression|座標圧縮|値の大小関係だけを残して、重複なしの順位番号に置き換える。
+array-string|kadane|Kadane 法（最大部分配列和）|負の累積和は捨てて、末尾を固定した最良区間を 1 回の走査で更新する。
+array-string|kmp-search|KMP 法|不一致時にパターン側だけを LPS 分戻し、テキストの読み戻しをなくす文字列探索。
+array-string|z-algorithm|Z algorithm|各位置から先頭と何文字一致するかを、既知の一致範囲（Z ボックス）を再利用して求める。
+array-string|rolling-hash|ローリングハッシュ|文字列窓のハッシュを先頭除去と末尾追加で更新し、一致候補だけを本比較する。
+search-stack|sliding-window-max|スライディングウィンドウ最大|窓を 1 つずつずらしながら、値の大きい順を保つ deque に添字を残すと、各窓の最大値が先頭から O(1) で読める。
+search-stack|quickselect-kth|クイックセレクトで k 番目|クイックソートの分割だけを使い、k 番目が入る側だけを再帰的に絞る。
+array-string|fenwick-tree|Fenwick Tree（BIT）|配列を 2 進の区切りで担当分けした木を持ち、1 か所の更新と区間和をどちらも O(log n) でこなす。
+search-stack|segment-tree|セグメント木（区間最大）|区間を 2 分し続けた木を作り、各部分木が担当範囲の最大値を持つ。すると区間の最大値を O(log n) で答えられる。
+search-stack|sparse-table|Sparse Table で区間最小|2 のべき乗長の最小値を前計算し、重なる 2 ブロックで区間最小を O(1) で求める。
+search-stack|ternary-search|三分探索で山の頂点を探す|上って下る単峰列で 2 点を比べ、頂点のない側を捨てて最大位置を絞り込む。
+array-string|prefix-sum-2d|2 次元累積和で長方形の和|2 次元の累積和を作り、長方形の和を足し引き 4 回で求める。
+array-string|anagram-window|アナグラムの窓|固定長の窓を 1 文字ずつずらし、文字頻度が一致した位置を探す。
+array-string|group-anagrams|アナグラムのグループ化|並べ替えた署名を鍵にして、アナグラム同士を同じグループへまとめる。
+array-string|merge-sorted-arrays|2 つの整列配列の併合|2 本のポインタで先頭同士を比べ、小さい方から取り出して 1 本に併合する。
+array-string|remove-duplicates|整列配列の重複除去|整列済み配列を 1 回走査し、読み書き 2 ポインタで重複を詰めて残す。
+array-string|rotate-array|配列の右回転|全体反転・前半反転・後半反転の 3 手で、配列を右に k 回転させる。
+array-string|next-permutation|次の順列|右からピボットを見つけて交換し、尾部を反転して辞書順で次の順列を作る。
+array-string|majority-element|過半数要素（Boyer-Moore）|票の相殺を繰り返し、過半数を占める要素を 1 回の走査・定数メモリで残す。
+graph-tree|zero-one-bfs|0-1 BFS で最短距離|辺の重みが 0 か 1 だけなら、デックの先頭・末尾に振り分けて Dijkstra のような最短距離を線形時間で求められる。
+graph-tree|bellman-ford|Bellman-Ford 法|すべての辺を繰り返し緩和して最短距離を求める。負の重みがあっても使え、負閉路の検出にもつながる。
+graph-tree|floyd-warshall|Floyd-Warshall 法|中継点 k を 0 から順に許可しながら、i→k→j の迂回が短ければ距離表を更新して全点対の最短距離を求める。
+graph-tree|prim|Prim 法（最小全域木）|確定済みの木から伸びる辺のうち最小重みのものを選んで頂点を 1 つずつ取り込み、最小全域木を作る。
+graph-tree|kruskal|最小全域木（Kruskal）|辺を重みの小さい順に見て、閉路を作らない辺だけを採用していくと、すべての頂点をつなぐ最小の重みになる。
+graph-tree|tarjan-scc|強連結成分（Tarjan）|DFS の訪問順 index と lowlink を使い、1 回の走査で有向グラフの強連結成分を切り出す。
+graph-tree|bridges|橋の検出|DFS の訪問時刻 disc と lowlink を使い、取り除くと連結成分が増える辺（橋）を見つける。
+graph-tree|articulation-points|関節点の検出|DFS 木と lowlink を使い、取り除くと連結成分が増える頂点（関節点）を見つける。
+graph-tree|bipartite-check|二部グラフ判定|BFS で隣接頂点に交互の色を塗り、同色の隣接が出たら二部グラフではないと判定する。
+graph-tree|lca|二分累乗法による LCA|2^k 個上の祖先テーブルを前計算し、2 つの頂点の深さを揃えてから同時に持ち上げて最小共通祖先を求める。
+graph-tree|tree-diameter|木の直径を求める|任意の頂点から最遠点 A を取り、A から再び BFS して得る最遠距離が木の直径になる。
+graph-tree|euler-tour|Euler Tour で部分木を区間にする|DFS の入った時刻と出た時刻を記録すると、各部分木が配列上の連続区間に対応する。
+graph-tree|sweep-line|スイープラインで重なりの最大数を求める|開始と終了をイベントにして座標順に走査し、同時に重なっている区間の最大数を求める。
+graph-tree|interval-cover|区間被覆（最小本数）|目標区間を覆うため、今の到達点から始められる候補の中で最も右へ伸びるものを貪欲に選ぶ。
+graph-tree|directed-cycle-detect|有向グラフの閉路検出|未訪問・訪問中・確定の 3 色で DFS し、訪問中の頂点へ戻る辺があれば閉路と判定する。
+graph-tree|word-ladder|単語のしりとり最短変形|1 文字だけ変えられる単語同士をグラフとみなし、BFS で最短の変形手数を求める。
+graph-tree|grid-islands|グリッドの島の数|グリッド上の陸マスを上下左右でつなげて島とみなし、未訪問の陸から BFS して島の数を数える。
+graph-tree|dag-longest-path|DAG の最長経路|閉路のない有向グラフ（DAG）ではトポロジカル順に緩和すると最長経路を DP で求められる。
+graph-tree|multi-source-bfs|多始点 BFS（最も近い水源）|複数の始点を同時に距離 0 でキューへ入れて BFS すると、各マスの最も近い始点までの距離が一度に求まる。
+graph-tree|iterative-dfs|明示スタックによる DFS|再帰を使わず、自前のスタックで深さ優先探索を行い、訪問順を求める。
+dp-backtracking|interval-dp|区間 DP（行列連鎖）|行列の掛け算順を区間ごとに分割し、最小のスカラー乗算回数を求める。
+dp-backtracking|tree-dp-mis|木の最大独立集合|親子で隣接しないように頂点を選び、重み合計の最大値を木 DP で求める。
+dp-backtracking|bitmask-dp-tsp|巡回セールスマン（ビットDP）|訪問済み集合をビットで持ち、全都市を一度ずつ回って戻る最短距離を求める。
+dp-backtracking|digit-dp|桁 DP（4 を含まない数）|上位桁から tight 制約を持って数え上げ、4 を含まない数の個数を求める。
+dp-backtracking|edit-distance|編集距離|挿入・削除・置換の最小回数で文字列 A を B に変える距離を求める。
+dp-backtracking|n-queens|N クイーン|クイーン同士が利かないように 1 行ずつ置き、矛盾したら戻って探索する。
+dp-backtracking|meet-in-the-middle|Meet in the Middle|配列を半分に分けて部分和を列挙し、組み合わせ数を数える。
+math|gcd-euclid|ユークリッドの互除法|2 つの整数 a, b の最大公約数を、gcd(a,b)=gcd(b,a mod b) の性質で余りが 0 になるまで繰り返して求めます。
+math|extended-gcd|拡張ユークリッド互除法（ax+by=gcd）|ユークリッドの互除法に係数の更新を加え、gcd(a,b) だけでなく a*x + b*y = gcd(a,b) を満たす整数 x, y を同時に求めます。
+math|sieve-primes|エラトステネスの篩|2 から n までの整数を並べ、見つかった素数 p の倍数を順に消していくことで、n 以下の素数をまとめて列挙します。
+math|fast-power|繰り返し二乗法|指数を 2 進数で見て、底を二乗しながら必要な項だけ掛ける。mod 付き累乗を高速に求める。
+math|ncr-mod|二項係数（mod）|nCr = n! / (r!(n-r)!) を階乗テーブルとフェルマーの小定理による逆元で mod 上に計算する。
+math|catalan|カタラン数|「左部分」と「右部分」に分ける分割をすべて足し合わせて、n 番目のカタラン数を求める。
+math|matrix-power-fib|行列累乗でフィボナッチ|フィボナッチの漸化式を 2x2 行列の累乗に写し、繰り返し二乗法で F(n) を求める。
+dp-backtracking|longest-palindromic-subsequence|最長回文部分列|区間 [i, j] の最長回文部分列長を、両端が一致するかどうかで内側の答えから決める。
+dp-backtracking|word-break|単語分割|文字列の前半が分割でき、残りが辞書の単語なら、その位置まで分割できる。区切りを順に試す。
+dp-backtracking|partition-equal-subset|部分集合の等分割|合計が奇数なら不可能。偶数なら半分の和を作れるかを、0-1 DP で後ろから更新して判定する。
+dp-backtracking|unique-paths|格子の経路数|右か下にしか進めない格子で、各マスへの経路数は上から来る数 + 左から来る数になる。
+dp-backtracking|jump-game|ジャンプゲーム|各位置から届く最遠点を左から更新する。今いる位置が最遠点を超えたら詰み、最後まで届けば成功。
+dp-backtracking|minimum-path-sum|格子の最小経路和|右か下にしか進めないとき、各マスへの最小コストは「上か左の小さい累積 + 自分の値」。
+array-string|contains-duplicate|Contains Duplicate|見た値を Hash Set に記録し、同じ値が再び現れた瞬間に重複と判定する。
+array-string|valid-anagram|Valid Anagram|文字ごとの出現回数を数え上げ、2 つの文字列が同じ構成かを判定する。
+array-string|encode-and-decode-strings|Encode and Decode Strings|文字列配列を 1 本の文字列に安全に直列化し、長さプレフィックスで曖昧さなく復元する。
+array-string|valid-sudoku|Valid Sudoku|行・列・3x3 箱ごとの Set で数字の重複を検出し、数独盤面が有効かを判定する。
+array-string|longest-consecutive-sequence|Longest Consecutive Sequence|未ソート配列から、連続する整数列の最長長を O(n) で求める。Set で存在確認し、起点からだけ伸ばす。
+array-string|3sum|3Sum|配列をソートし、1つ固定して残りを2ポインタで探索。重複をスキップして和0の三つ組を列挙する。
+array-string|container-with-most-water|Container With Most Water|左右端から2ポインタを狭め、低い方を動かしながら最大面積を更新する。
+array-string|trapping-rain-water|Trapping Rain Water|各位置の左最大・右最大を前計算し、min(leftMax,rightMax)-height を積み上げて水量を求める。
+array-string|best-time-to-buy-and-sell-stock|Best Time to Buy and Sell Stock|左から走査しながら最小価格を保持し、その時点で売った利益の最大値を更新する。
+array-string|longest-repeating-character-replacement|Longest Repeating Character Replacement|スライディングウィンドウを保ち、(窓長 - 窓内最大頻度) が k を超えたら左を縮める。
+array-string|minimum-window-substring|Minimum Window Substring|need/have カウンタで t を満たす窓を見つけ、満たしている間は左を縮めて最小長を更新する。
+search-stack|min-stack|Min Stack|値スタックと同期する minStack を持ち、各 push 時点の最小値を O(1) で取得できるようにする。
+search-stack|evaluate-reverse-polish-notation|Evaluate Reverse Polish Notation|逆ポーランド記法は、数値を積み、演算子が来たら直前の2つを取り出して計算結果を戻すだけで評価できる。
+search-stack|car-fleet|Car Fleet|ゴールに近い車から見て到達時間を比べる。前の隊列より早く着ける車は追いついて合流し、遅い車だけが新しい隊列を作る。
+search-stack|search-a-2d-matrix|Search a 2D Matrix|各行が昇順で、次の行の先頭が前の行の末尾より大きいなら、行列全体を1本の昇順配列として二分探索できる。
+search-stack|find-minimum-in-rotated-sorted-array|Find Minimum In Rotated Sorted Array|回転した昇順配列では、mid と hi の大小で「折れ目（最小値）」が左右どちらにあるかを判定できる。
+search-stack|time-based-key-value-store|Time Based Key Value Store|キーごとに (timestamp, value) の昇順配列を持ち、get では timestamp 以下で最大の時刻を二分探索で探す。
+search-stack|median-of-two-sorted-arrays|2つのソート済み配列の中央値|短い配列の分割位置 i を二分探索し、左側最大 <= 右側最小となる境界を見つけて中央値を求める。
+graph-tree|reverse-linked-list|連結リストを反転する|prev/curr/next の3ポインタで、各ノードの next を前に向け替えながら1回走査で反転する。
+graph-tree|merge-two-sorted-lists|2つのソート済みリストを併合する|dummy/tail を置き、2つの先頭を比べて小さい方をつなぐ。片方が尽きたら残りを丸ごとつなぐ。
+graph-tree|linked-list-cycle|連結リストの循環を検出する|slow を1歩、fast を2歩進める。循環があれば必ずどこかで一致し、なければ fast が終端に着く。
+graph-tree|reorder-list|連結リストを並べ替える|リストを中点で2つに分け、後半を反転し、前半と後半を交互に併合して L0→Ln→L1→Ln-1… を作る。
+graph-tree|remove-nth-node-from-end-of-list|Remove Nth Node From End of List|fast を n 先に進め、fast と slow を同時に動かすと、fast が末尾に着いたとき slow の次が削除対象になる。
+graph-tree|copy-list-with-random-pointer|Copy List With Random Pointer|元ノード→コピーの対応表を作り、2 パス目で next/random を対応表経由で張り替えると深いコピーになる。
+graph-tree|add-two-numbers|Add Two Numbers|逆順の各桁を同時に走査し、sum%10 を結果に、sum/10 を carry として次の桁へ渡す。
+graph-tree|find-the-duplicate-number|Find The Duplicate Number|nums を i -> nums[i] のリンクとみなすと重複により閉路ができる。Floyd のトータスとウサギで閉路入口（重複値）を見つける。
+graph-tree|lru-cache|LRU Cache|順序付き Map で「古い→新しい」を保ち、get/put で触ったキーを最新へ移動、満杯なら最古を捨てる。
+graph-tree|merge-k-sorted-lists|K個のソート済みリストを併合する|各リストの先頭を最小ヒープに入れ、最小を取り出しては同じリストの次を補充して全体を併合する。
+graph-tree|reverse-nodes-in-k-group|K個ずつノードを反転する|リストを先頭から k 個ずつ区切り、区間の長さが k のときだけその区間を反転してつなぎ直す。
+graph-tree|invert-binary-tree|二分木を反転する|各ノードで左右の子を再帰的に入れ替えると、木全体が鏡像になる。
+graph-tree|maximum-depth-of-binary-tree|二分木の最大深さを求める|各ノードの深さは 1 + max(左部分木の深さ, 右部分木の深さ)。空ノードを 0 として再帰で計算する。
+graph-tree|balanced-binary-tree|二分木が平衡か判定する|各ノードで左右部分木の高さ差が 1 以下かを確かめ、不均衡なら -1 を返して早期に伝播する。
+graph-tree|same-tree|Same Tree|2 本の二分木を同じ位置で同時にたどり、構造と値がすべて一致するか再帰的に判定する。
+graph-tree|subtree-of-another-tree|Subtree of Another Tree|root の各ノードを起点として subRoot と同じ木（Same Tree）かを調べ、どこかで一致すれば部分木と判定する。
+graph-tree|binary-tree-right-side-view|Binary Tree Right Side View|二分木を層ごとに BFS し、各層の最後のノードを拾うと右側から見える値の列になる。
+graph-tree|count-good-nodes-in-binary-tree|Count Good Nodes in Binary Tree|根からの経路で今までの最大値を持ち運び、現在の値がそれ以上なら good と数える DFS。
+graph-tree|validate-binary-search-tree|Validate Binary Search Tree|各ノードに許される値の範囲 (min, max) を親から伝播し、すべてのノードが範囲内かを DFS で確かめる。
+graph-tree|kth-smallest-element-in-a-bst|Kth Smallest Element in a BST|BST の中間順走査は値を昇順に訪問する。訪問回数を数え、k 番目に到達したらその値を返す。
+graph-tree|construct-binary-tree-from-preorder-and-inorder-traversal|Construct Binary Tree from Preorder and Inorder Traversal|preorder の先頭が根、inorder で根の位置が左右部分木の境界になる。範囲を絞って再帰構築する。
+graph-tree|binary-tree-maximum-path-sum|Binary Tree Maximum Path Sum|各ノードを頂点とするパス和で答えを更新し、親へは左右どちらか片側の利得だけを返す。負の利得は捨てる。
+graph-tree|serialize-deserialize-tree|Serialize and Deserialize Binary Tree|二分木を 1 本の文字列（前順・null は #）に直し、その文字列だけから同じ形の木を再構築する。
+graph-tree|design-add-and-search-words-data-structure|Design Add and Search Words Data Structure|Trie に単語を追加し、検索では "." をワイルドカードとして全子ノードへ分岐しながら DFS で一致を判定する。
+graph-tree|word-search-ii|Word Search II|単語リストを Trie に入れ、グリッドを DFS しながら Trie の枝がある方向だけ進む。見つけた単語は重複しないよう消す。
+search-stack|kth-largest-element-in-a-stream|Kth Largest Element in a Stream|大きい方から k 個だけ最小ヒープに残す。根が常に「k 番目に大きい値」になる。
+search-stack|last-stone-weight|Last Stone Weight|最も重い2つの石を毎回取り出してぶつける。最大ヒープで取り出しを O(log n) にする。
+search-stack|k-closest-points-to-origin|K Closest Points to Origin|原点からの距離^2で比較し、サイズ k の最大ヒープを保つ。遠い点を捨てて近い k 個だけ残す。
+search-stack|task-scheduler|Task Scheduler|同じタスク間に n のクールダウンが必要。残り回数が多いタスクを優先し、待ちはキューで管理する。
+search-stack|design-twitter|Design Twitter|ユーザごとの投稿リストとフォロー集合を持ち、ニュースフィードはフォロー先投稿を時刻降順に併合して上位10件を返す。
+dp-backtracking|combination-sum-ii|Combination Sum II|候補をソートし、同じ深さで同じ値をスキップしながら、各要素を1回だけ使う組合せで target を作る。
+dp-backtracking|subsets-ii|Subsets II|重複を含む配列をソートし、同じ深さで同じ値の分岐をスキップして重複しない部分集合を列挙する。
+dp-backtracking|generate-parentheses|Generate Parentheses|開き括弧の残数と、閉じ可能条件(close < open)だけを守りながらバックトラックして正しい括弧列を列挙する。
+dp-backtracking|word-search|Word Search|各マスを始点に4方向DFSし、訪問フラグで同じマスの再利用を防ぎながら単語の存在を判定する。
+dp-backtracking|palindrome-partitioning|Palindrome Partitioning|文字列をすべて回文の断片に分割する方法を、左から切り口を試すバックトラックで列挙する。
+dp-backtracking|letter-combinations-of-a-phone-number|Letter Combinations of a Phone Number|電話キーパッドの数字列から、各桁の候補文字を直積的に展開して全組み合わせを作る。
+graph-tree|max-area-of-island|Max Area of Island|グリッド上で上下左右につながる陸の連結成分を BFS で塗りつぶし、最大面積を求める。
+graph-tree|clone-graph|Clone Graph|元ノード→コピーの対応表を持ちながら BFS/DFS でたどり、グラフを深いコピーする。
+graph-tree|pacific-atlantic-water-flow|Pacific Atlantic Water Flow|各海の岸から「高さが同じか高い」方向へ逆に登って到達集合を作り、両方に含まれるセルを返す。
+graph-tree|surrounded-regions|囲まれた領域|囲まれた O を X にする問題。内側を探す代わりに、境界からつながる O を安全として印付け、残りだけを反転する。
+dp-backtracking|min-cost-climbing-stairs|階段の最小コスト|各段に到達して踏む最小コストを前の 2 段から決める。最後は頂上に 1 歩で出られる段を選ぶ。
+dp-backtracking|house-robber-ii|円環の家で盗む最大額|円環では先頭と末尾が隣り合う。末尾を除く直線ケースと先頭を除く直線ケースの大きい方が答えになる。
+dp-backtracking|longest-palindromic-substring|最長回文部分文字列|各位置を中心として左右に広げ、回文が続く限り伸ばす。奇数長と偶数長の両方を試して最長を残す。
+dp-backtracking|palindromic-substrings|回文部分文字列の数|各位置を中心に左右へ広げ、一致するたびに回文を 1 つ数える。奇数長と偶数長の中心をすべて試す。
+dp-backtracking|decode-ways|Decode Ways|数字列を 1〜26（A〜Z）に分割する方法の数を、1桁・2桁の取り方で DP で数える。
+dp-backtracking|maximum-product-subarray|Maximum Product Subarray|負の数で最大と最小が反転することを利用し、位置ごとの最大積と最小積を同時に更新する。
+search-stack|insert-interval|Insert Interval|昇順・非重複の区間リストに新区間を挿入し、前半・重なり・後半の3段階で併合する。
+search-stack|meeting-rooms|Meeting Rooms|会議を開始時刻でソートし、隣り合う会議が重なるかを調べて1人で全て出席できるか判定する。
+search-stack|minimum-interval-to-include-each-query|Minimum Interval to Include Each Query|クエリを昇順に処理し、開始済み区間を候補に入れつつ期限切れを捨て、最小サイズの区間を選ぶ。
+dp-backtracking|jump-game-ii|Jump Game II|各位置から届く最遠点を伸ばしつつ、現在のジャンプ範囲の終端に来たらジャンプ回数を1増やす。最後尾に到達する最小ジャンプ数を O(n) で求める。
+dp-backtracking|gas-station|Gas Station|gas と cost の差分を走査し、途中でタンクが負になったら開始位置を次に捨てる。全体収支が非負ならその開始位置で一周できる。
+dp-backtracking|hand-of-straights|Hand of Straights|手札をカウントし、残っている最小のカードを先頭に groupSize 個の連続グループを繰り返し作れるか判定する。
+dp-backtracking|merge-triplets-to-form-target-triplet|Merge Triplets to Form Target Triplet|target を超える要素を含む三つ組は捨て、残りの三つ組で target の各位置をちょうど一致させられるか調べる。
+dp-backtracking|partition-labels|Partition Labels|各文字の最後の出現位置を記録し、走査しながら区間の終端を伸ばす。現在位置が終端に達したらそこで区間を確定する。
+dp-backtracking|valid-parenthesis-string|Valid Parenthesis String|'(', ')', '*' からなる文字列が有効な括弧列になり得るかを、'*' の解釈で取りうる開き括弧数の範囲 [lo, hi] を貪欲に保って判定する。
+graph-tree|reconstruct-itinerary|Reconstruct Itinerary|JFK 発の航空券をすべて1回ずつ使う旅程を、辞書順最小になるよう Hierholzer のアルゴリズムで復元する。
+graph-tree|swim-in-rising-water|Swim in Rising Water|水位 t で高さ t 以下のマスだけ通れるとき、(0,0) から (n-1,n-1) へ到達できる最小時刻を Dijkstra で求める。
+graph-tree|alien-dictionary|Alien Dictionary|辞書順に並んだ単語列から隣接単語の最初の差分を辺にして文字の順序グラフを作り、トポロジカルソートで復元する。
+math|rotate-image|Rotate Image|n×n 行列を時計回りに 90 度回転する。転置してから各行を左右反転すると、その場で回せる。
+math|spiral-matrix|Spiral Matrix|m×n 行列を外周から内側へ、上下左右の境界を縮めながら螺旋順に読み取る。
+math|set-matrix-zeroes|Set Matrix Zeroes|行列内の 0 を見つけたら、その行と列を 0 にする。先頭行・先頭列をマーカーにして追加メモリを O(1) にする。
+math|happy-number|Happy Number|各桁の 2 乗和を繰り返し計算し、1 になればハッピー数。1 以外の値を繰り返したら循環なのでハッピー数ではない。
+math|plus-one|Plus One|大きな非負整数を桁ごとの配列で表し、末尾から +1 して繰り上がりを処理する。9 の連続は 0 になり、先頭に 1 が立つ。
+math|multiply-strings|Multiply Strings|2 つの非負整数を文字列として受け取り、筆算と同じく桁ごとに掛けて位置に足し込む。BigInt に頼らず桁配列で積を作る。
+math|detect-squares|Detect Squares|点を追加しながら、クエリ点と軸平行な正方形を作れる点の組を数える。対角候補を走査し、残り 2 点の個数を掛け合わせる。
+dp-backtracking|best-time-to-buy-and-sell-stock-with-cooldown|Best Time to Buy and Sell Stock with Cooldown|株を何度でも売買できるが、売った翌日はクールダウンで買えない。持っている・売った直後・休みの3状態をDPで更新して最大利益を求める。
+dp-backtracking|coin-change-ii|Coin Change II|硬貨を何枚でも使って目標金額を作る「通り数」を求める。硬貨ごとに dp を更新すると、順序の違いを重複カウントしない。
+dp-backtracking|interleaving-string|Interleaving String|s1 と s2 を順序を保ったまま混ぜて s3 を作れるか判定する。dp[i][j] は s1[:i] と s2[:j] で s3[:i+j] を構成できるかを表す。
+dp-backtracking|longest-increasing-path-in-a-matrix|Longest Increasing Path in a Matrix|行列上を上下左右に動き、値が厳密に増える最長経路を求める。値の小さいマスから dp を確定すると、隣接する小さいマスの結果を再利用できる。
+dp-backtracking|distinct-subsequences|Distinct Subsequences|文字列 s の部分列として t を作れる通り数を数える。各文字について「使う/使わない」を dp で合算する。
+dp-backtracking|regular-expression-matching|Regular Expression Matching|"." と "*" を含む正規表現で文字列全体が一致するか判定する。dp[i][j] を s[:i] と p[:j] の一致として、"*" の 0回/複数回を扱う。
+bit|number-of-1-bits|1 のビット数|整数を 2 進数で見て、最下位ビットが 1 かを調べながら右へずらし、1 の個数を数える。
+bit|reverse-bits|ビットの反転|32 ビット整数の最下位ビットを順に取り出して result の末尾に積み、全体のビット順を反転する。
+bit|missing-number|欠けている数|0 から n までの添字と配列の値をすべて XOR すると、対になる数は消え、欠けている数だけが残る。
+bit|sum-of-two-integers|2 整数の和（加算器）|XOR で繰り上がりのない和を作り、AND を左シフトした繰り上がりを b に回して、繰り上がりがなくなるまで繰り返す。
+bit|reverse-integer|整数の反転|整数の末尾桁を %10 で取り出して result に積み上げる。32 ビット範囲を超えるなら 0 を返す。
+search-stack|daily-temperatures|Daily Temperatures|各日について「その日より暖かくなる最初の日まで何日待つか」を、気温が下がる順のスタックで一度に求める。
+dp-backtracking|target-sum|Target Sum|各数に + か - を付けて目標値を作る方法の数を、和ごとの場合の数を持つ DP で数える。
+dp-backtracking|burst-balloons|Burst Balloons|風船を割る順番を、区間の最後に割る 1 個を全候補試す区間 DP に置き換えて最大コインを求める。
+graph-tree|bst-lca|二分探索木の最小共通祖先|両方とも小さければ左、両方とも大きければ右へ降り、分かれたノードが最小共通祖先。

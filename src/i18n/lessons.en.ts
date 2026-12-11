@@ -1,3 +1,5 @@
+import { EN_LESSONS } from './en'
+
 /**
  * 代表教材の英語タイトル・要約（#48）。
  *
@@ -7,9 +9,28 @@
 export type LessonTranslation = {
   title: string
   summary: string
+  pattern?: string
+  problem?: string
+  inputSpec?: string
+  outputSpec?: string
+  constraints?: string[]
+  applicability?: string[]
+  counterexamples?: string[]
+  insight?: string
+  pitfalls?: string[]
+  tags?: string[]
+  presets?: string[]
+  cases?: string[]
+  complexityNote?: string
+  bruteForce?: string
+  bruteForceName?: string
+  /** 日本語のステップ説明 → 英語。キーは教材の note と完全一致させる。 */
+  steps?: Record<string, string>
+  /** 日本語の補足 → 英語。 */
+  details?: Record<string, string>
 }
 
-export const LESSON_EN: Record<string, LessonTranslation> = {
+const PARTIAL_EN: Record<string, LessonTranslation> = {
   'two-sum': {
     title: 'Two Sum in one pass',
     summary:
@@ -52,6 +73,10 @@ export const LESSON_EN: Record<string, LessonTranslation> = {
   },
 }
 
+/** 完全な英語訳（監査対象）。部分訳の上に重ねる。 */
+export const LESSON_EN: Record<string, LessonTranslation> = { ...PARTIAL_EN, ...EN_LESSONS }
+
 export function lessonTranslation(id: string): LessonTranslation | undefined {
   return LESSON_EN[id]
 }
+

@@ -1,0 +1,86 @@
+import type { LessonTranslation } from '../lessons.en'
+
+/** Faithful English text for the Two Sum lesson. Numbers, identifiers and input formats are unchanged. */
+export const translation: LessonTranslation = {
+  "title": "Find two numbers that add up to the target in one pass",
+  "summary": "Remember each value's complement in a Map, and confirm the pair the moment its partner appears.",
+  "pattern": "Hash Map — complement lookup",
+  "problem": "In a classroom, you want exactly one pair of student numbers whose sum is the target. The same number may appear more than once, but you cannot pick the same student twice.\n\nGiven a sequence nums and a target target, return one pair of distinct indices (i, j) with nums[i] + nums[j] = target. If no such pair exists, return an empty array.",
+  "inputSpec": "On the first line, write comma-separated integers, then a \"|\" separator and the target. Example: 2, 7, 11, 15 | 9",
+  "outputSpec": "Return the two indices in ascending order as [i, j]. If none, return [].",
+  "constraints": [
+    "2 ≤ nums.length ≤ 10,000",
+    "−10,000 ≤ nums[i], target ≤ 10,000",
+    "At most one answer exists (never return the same pair twice)"
+  ],
+  "applicability": [
+    "You need the sum of two elements once, and the answer is indices rather than values.",
+    "The same element may not be used twice.",
+    "The input is large enough that an O(n²) double loop is too slow.",
+    "You want to keep the original order of the elements."
+  ],
+  "counterexamples": [
+    "The array is sorted and you want O(1) extra memory → two pointers from both ends fit better.",
+    "You need to enumerate all triples or larger groups → a Map of two sums is not enough; sorting, fixing one value and using two pointers (or similar) is needed.",
+    "The same value appears many times and you need every pair of positions → the Map must hold an array of indices."
+  ],
+  "insight": "Rearranging the sum, nums[i] + nums[j] = target becomes nums[j] = target − nums[i]. While advancing i one at a time, you only need to ask the Map for the required partner (the complement), so you never rescan every j < i. As i moves left to right, every pair (i, j) is checked exactly once, at the moment the later index is processed, so nothing is missed or counted twice.",
+  "pitfalls": [
+    "If you insert into the Map before looking up the complement, you can use the same element twice. Always look up first, then insert.",
+    "Testing truthiness such as `if (seen.get(need))` misses index 0 because 0 is falsy. Use `has` to test presence.",
+    "When a value appears more than once, overwriting its entry loses the earlier position. Returning one pair still works, but enumerating all pairs needs an array of positions."
+  ],
+  "tags": ["Hash Map", "complement", "one pass", "pair"],
+  "presets": ["Basic", "Equal values", "No pair", "With negatives"],
+  "cases": ["Basic", "Middle two elements", "Equal values", "No pair", "With negatives"],
+  "complexityNote": "For each element, one average O(1) lookup and one O(1) insertion into the Map.",
+  "bruteForce": "Fix i and move j from i+1 to the end, checking every sum. Simple to implement, but at n = 10,000 that is about 50 million comparisons, and it degrades quickly as the input grows.",
+  "bruteForceName": "Check every pair with a double loop",
+  "steps": {
+    "空の Map を用意する。値 → 位置 を記録していく。": "Start with an empty Map. Record value → index.",
+    "i = 0。nums[0] = 2 を取り出す。": "i = 0. Take nums[0] = 2.",
+    "補数 need = 9 − 2 = 7。この値が過去に現れていれば、和は 9 になる。": "The complement need = 9 − 2 = 7. If this value has appeared before, the sum is 9.",
+    "need = 7 はまだ登録されていない。この時点では相手が見つからない。": "need = 7 is not recorded yet. There is no partner at this point.",
+    "nums[0] = 2 を位置 0 として記録する。次に 9 − 2 が現れたら答えになる。": "Record nums[0] = 2 at index 0. If 9 − 2 appears later, it completes the answer.",
+    "i = 1。nums[1] = 7 を取り出す。": "i = 1. Take nums[1] = 7.",
+    "補数 need = 9 − 7 = 2。この値が過去に現れていれば、和は 9 になる。": "The complement need = 9 − 7 = 2. If this value has appeared before, the sum is 9.",
+    "need = 2 は登録済み。位置 0 の値が 2 なので、2 + 7 = 9。": "need = 2 is recorded. Index 0 holds 2, so 2 + 7 = 9.",
+    "位置 0 と 1 を返す。配列を最後まで見る前に答えが確定した。": "Return indices 0 and 1. The answer is fixed before the array is fully scanned.",
+    "i = 0。nums[0] = 3 を取り出す。": "i = 0. Take nums[0] = 3.",
+    "補数 need = 6 − 3 = 3。この値が過去に現れていれば、和は 6 になる。": "The complement need = 6 − 3 = 3. If this value has appeared before, the sum is 6.",
+    "need = 3 はまだ登録されていない。この時点では相手が見つからない。": "need = 3 is not recorded yet. There is no partner at this point.",
+    "nums[0] = 3 を位置 0 として記録する。次に 6 − 3 が現れたら答えになる。": "Record nums[0] = 3 at index 0. If 6 − 3 appears later, it completes the answer.",
+    "i = 1。nums[1] = 3 を取り出す。": "i = 1. Take nums[1] = 3.",
+    "need = 3 は登録済み。位置 0 の値が 3 なので、3 + 3 = 6。": "need = 3 is recorded. Index 0 holds 3, so 3 + 3 = 6.",
+    "i = 0。nums[0] = 1 を取り出す。": "i = 0. Take nums[0] = 1.",
+    "補数 need = 7 − 1 = 6。この値が過去に現れていれば、和は 7 になる。": "The complement need = 7 − 1 = 6. If this value has appeared before, the sum is 7.",
+    "need = 6 はまだ登録されていない。この時点では相手が見つからない。": "need = 6 is not recorded yet. There is no partner at this point.",
+    "nums[0] = 1 を位置 0 として記録する。次に 7 − 1 が現れたら答えになる。": "Record nums[0] = 1 at index 0. If 7 − 1 appears later, it completes the answer.",
+    "i = 1。nums[1] = 2 を取り出す。": "i = 1. Take nums[1] = 2.",
+    "補数 need = 7 − 2 = 5。この値が過去に現れていれば、和は 7 になる。": "The complement need = 7 − 2 = 5. If this value has appeared before, the sum is 7.",
+    "need = 5 はまだ登録されていない。この時点では相手が見つからない。": "need = 5 is not recorded yet. There is no partner at this point.",
+    "nums[1] = 2 を位置 1 として記録する。次に 7 − 2 が現れたら答えになる。": "Record nums[1] = 2 at index 1. If 7 − 2 appears later, it completes the answer.",
+    "i = 2。nums[2] = 3 を取り出す。": "i = 2. Take nums[2] = 3.",
+    "補数 need = 7 − 3 = 4。この値が過去に現れていれば、和は 7 になる。": "The complement need = 7 − 3 = 4. If this value has appeared before, the sum is 7.",
+    "need = 4 はまだ登録されていない。この時点では相手が見つからない。": "need = 4 is not recorded yet. There is no partner at this point.",
+    "nums[2] = 3 を位置 2 として記録する。次に 7 − 3 が現れたら答えになる。": "Record nums[2] = 3 at index 2. If 7 − 3 appears later, it completes the answer.",
+    "走査が終わった。和が目標値になる 2 要素は存在しない。": "The scan is over. No two elements sum to the target.",
+    "i = 0。nums[0] = -3 を取り出す。": "i = 0. Take nums[0] = -3.",
+    "補数 need = 0 − -3 = 3。この値が過去に現れていれば、和は 0 になる。": "The complement need = 0 − -3 = 3. If this value has appeared before, the sum is 0.",
+    "nums[0] = -3 を位置 0 として記録する。次に 0 − -3 が現れたら答えになる。": "Record nums[0] = -3 at index 0. If 0 − -3 appears later, it completes the answer.",
+    "i = 1。nums[1] = 4 を取り出す。": "i = 1. Take nums[1] = 4.",
+    "補数 need = 0 − 4 = -4。この値が過去に現れていれば、和は 0 になる。": "The complement need = 0 − 4 = -4. If this value has appeared before, the sum is 0.",
+    "need = -4 はまだ登録されていない。この時点では相手が見つからない。": "need = -4 is not recorded yet. There is no partner at this point.",
+    "nums[1] = 4 を位置 1 として記録する。次に 0 − 4 が現れたら答えになる。": "Record nums[1] = 4 at index 1. If 0 − 4 appears later, it completes the answer.",
+    "補数 need = 0 − 3 = -3。この値が過去に現れていれば、和は 0 になる。": "The complement need = 0 − 3 = -3. If this value has appeared before, the sum is 0.",
+    "need = -3 は登録済み。位置 0 の値が -3 なので、-3 + 3 = 0。": "need = -3 is recorded. Index 0 holds -3, so -3 + 3 = 0.",
+    "位置 0 と 2 を返す。配列を最後まで見る前に答えが確定した。": "Return indices 0 and 2. The answer is fixed before the array is fully scanned.",
+    "補数 need = 6 − 2 = 4。この値が過去に現れていれば、和は 6 になる。": "The complement need = 6 − 2 = 4. If this value has appeared before, the sum is 6.",
+    "nums[1] = 2 を位置 1 として記録する。次に 6 − 2 が現れたら答えになる。": "Record nums[1] = 2 at index 1. If 6 − 2 appears later, it completes the answer.",
+    "i = 2。nums[2] = 4 を取り出す。": "i = 2. Take nums[2] = 4.",
+    "補数 need = 6 − 4 = 2。この値が過去に現れていれば、和は 6 になる。": "The complement need = 6 − 4 = 2. If this value has appeared before, the sum is 6.",
+    "need = 2 は登録済み。位置 1 の値が 2 なので、2 + 4 = 6。": "need = 2 is recorded. Index 1 holds 2, so 2 + 4 = 6.",
+    "位置 1 と 2 を返す。配列を最後まで見る前に答えが確定した。": "Return indices 1 and 2. The answer is fixed before the array is fully scanned."
+  },
+  "details": {}
+}

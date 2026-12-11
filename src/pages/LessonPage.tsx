@@ -4,6 +4,7 @@ import { estimateLessonMinutes } from '../data/study-plan';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { lessonTranslation } from '../i18n/lessons.en';
 import { useLocale } from '../i18n/useLocale';
+import { lessonCoverageGaps } from '../i18n/lesson-coverage';
 import { CATEGORY_MAP, type Lang, type Lesson } from '../engine/lesson';
 import type { Frame, Trace } from '../engine/types';
 import { usePlayer } from '../hooks/usePlayer';
@@ -36,7 +37,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const { locale, t } = useLocale();
   const tt = (ja: string, enText: string) => (locale === 'en' ? enText : ja);
   const translated = lessonTranslation(lesson.id);
-  const title = locale === 'en' && translated ? translated.title : lesson.title;
+  const en = locale === 'en' ? translated : undefined;
+  const title = en?.title ?? lesson.title;
+  const stepNote = (ja: string) => en?.steps?.[ja] ?? ja;
+  const stepDetail = (ja: string) => en?.details?.[ja] ?? ja;
+  const incomplete = locale === 'en' && (!translated || lessonCoverageGaps(lesson, translated).length > 0);
   const [searchParams] = useSearchParams();
   // 共有 URL の復元は最初の 1 回だけ（再生中に URL が変わっても追従しない）。
   const [shared] = useState(() => parseShare(searchParams.toString(), Number.MAX_SAFE_INTEGER));
@@ -143,7 +148,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <span className="dot" aria-hidden="true">
             ·
           </span>
-          <span>{lesson.pattern}</span>
+          <span>{en?.pattern ?? lesson.pattern}</span>
           <span className="dot" aria-hidden="true">
             ·
           </span>
@@ -152,11 +157,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
         <h1>{title}</h1>
         <p className="lesson-head__summary">
-          {locale === 'en' && translated ? translated.summary : <RichText text={lesson.summary} />}
+          <RichText text={en?.summary ?? lesson.summary} />
         </p>
-        {locale === 'en' ? <p className="i18n-notice">{t('lesson.notTranslated')}</p> : null}
+        {incomplete ? <p className="i18n-notice">{t('lesson.notTranslated')}</p> : null}
         <div className="lesson-tags">
-          {lesson.tags.map((tag) => (
+          {(en?.tags ?? lesson.tags).map((tag) => (
             <span className="tag" key={tag}>
               {tag}
             </span>
@@ -205,11 +210,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                 <div className="note">
                   <span className="note__label">{tt('いま何をしているか', 'What is happening')}</span>
                   <p className="note__text">
-                    <RichText text={step.note} />
+                    <RichText text={stepNote(step.note)} />
                   </p>
                   {step.detail ? (
                     <p className="note__detail">
-                      <RichText text={step.detail} />
+                      <RichText text={stepDetail(step.detail)} />
                     </p>
                   ) : null}
                   {atEnd && trace ? (
@@ -247,9 +252,9 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               />
             ) : null}
             <InputEditor
-              spec={lesson.inputSpec}
+              spec={en?.inputSpec ?? lesson.inputSpec}
               value={input}
-              presets={lesson.presets}
+              presets={lesson.presets.map((preset, index) => ({ ...preset, label: en?.presets?.[index] ?? preset.label }))}
               onCommit={commit}
               error={error}
             />
@@ -276,9 +281,9 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               <dt>空間</dt>
               <dd className="mono">{lesson.complexity.space}</dd>
               <dt>入力</dt>
-              <dd>{lesson.inputSpec}</dd>
+              <dd>{en?.inputSpec ?? lesson.inputSpec}</dd>
               <dt>出力</dt>
-              <dd>{lesson.outputSpec}</dd>
+              <dd>{en?.outputSpec ?? lesson.outputSpec}</dd>
               <dt>{t('lesson.difficulty')}</dt>
               <dd>{DIFFICULTY_TEXT[lesson.difficulty]}</dd>
             </dl>
@@ -291,14 +296,14 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <span className="num">01</span>問題
         </h2>
         <p>
-          <RichText text={lesson.problem} />
+          <RichText text={en?.problem ?? lesson.problem} />
         </p>
 
         <h2>
           <span className="num">02</span>使える条件と、破れる条件
         </h2>
         <ul className="fit-list">
-          {lesson.applicability.map((item) => (
+          {(en?.applicability ?? lesson.applicability).map((item) => (
             <li key={item}>
               <span className="fit-list__mark" data-fit="yes">
                 使える
@@ -306,7 +311,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               <RichText text={item} />
             </li>
           ))}
-          {lesson.counterexamples.map((item) => (
+          {(en?.counterexamples ?? lesson.counterexamples).map((item) => (
             <li key={item}>
               <span className="fit-list__mark" data-fit="no">
                 破れる
@@ -322,7 +327,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         <div className="callout callout--key">
           <span className="callout__label">Key idea</span>
           <p>
-            <RichText text={lesson.insight} />
+            <RichText text={en?.insight ?? lesson.insight} />
           </p>
         </div>
 
@@ -330,7 +335,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <span className="num">04</span>つまずきやすい点
         </h2>
         <ul>
-          {lesson.pitfalls.map((item) => (
+          {(en?.pitfalls ?? lesson.pitfalls).map((item) => (
             <li key={item}>
               <RichText text={item} />
             </li>
@@ -344,10 +349,10 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <div className="callout">
             <span className="callout__label">Brute force → 改善</span>
             <p>
-              <strong>{lesson.bruteForce.name}</strong>（{lesson.bruteForce.time}）
+              <strong>{en?.bruteForceName ?? lesson.bruteForce.name}</strong>（{lesson.bruteForce.time}）
             </p>
             <p>
-              <RichText text={lesson.bruteForce.description} />
+              <RichText text={en?.bruteForce ?? lesson.bruteForce.description} />
             </p>
             <p>
               本図版の型は <span className="mono">{lesson.complexity.time}</span> /{' '}
@@ -355,7 +360,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               {lesson.complexity.note ? (
                 <>
                   {' '}
-                  <RichText text={lesson.complexity.note} />
+                  <RichText text={en?.complexityNote ?? lesson.complexity.note} />
                 </>
               ) : null}
             </p>
@@ -367,7 +372,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             {lesson.complexity.note ? (
               <>
                 {' '}
-                <RichText text={lesson.complexity.note} />
+                <RichText text={en?.complexityNote ?? lesson.complexity.note} />
               </>
             ) : null}
           </p>
@@ -382,7 +387,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         <ul className="case-list">
           {lesson.cases.map((testCase) => (
             <li key={testCase.label}>
-              <span className="case-list__label">{testCase.label}</span>
+              <span className="case-list__label">{en?.cases?.[lesson.cases.indexOf(testCase)] ?? testCase.label}</span>
               <code>{testCase.input}</code>
               <span className="case-list__expect">→ {testCase.expect}</span>
               <button
@@ -567,5 +572,7 @@ function ShareDialog({
     </div>
   );
 }
+
+
 
 

@@ -12,15 +12,15 @@ test.describe('英語表示', () => {
 
     await expect(page).toHaveURL(/lang=en/)
     expect(new URL(page.url()).hash).toBe('#/lessons/two-sum')
-    await expect(page.getByRole('heading', { level: 1, name: 'Two Sum in one pass' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: /Two Sum in one pass|Find two numbers that add up to the target/ })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Main pages' }).getByRole('link', { name: 'Atlas' })).toBeVisible()
-    await expect(page.getByText('Part of the explanation is still in Japanese')).toBeVisible()
+    await expect(page.getByText(/Given a sequence nums/).first()).toBeVisible()
 
     const progressAfter = await page.evaluate(() => localStorage.getItem('algo-atlas:progress'))
     expect(progressAfter).toBe(progressBefore)
 
     await page.reload()
-    await expect(page.getByRole('heading', { level: 1, name: 'Two Sum in one pass' })).toBeVisible()
+    await expect(page.getByRole('heading', { level: 1, name: /Two Sum in one pass|Find two numbers that add up to the target/ })).toBeVisible()
     await expect(page.getByRole('button', { name: /Switch language|言語を切り替える/ })).toBeVisible()
 
     await page.getByRole('button', { name: /Switch language|言語を切り替える/ }).click()
@@ -34,4 +34,6 @@ test.describe('英語表示', () => {
     expect(text).toMatch(/[\u3040-\u30ff]/)
   })
 })
+
+
 
