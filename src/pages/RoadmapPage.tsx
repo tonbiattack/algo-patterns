@@ -4,8 +4,9 @@ import { LESSONS } from '../lessons';
 import { useProgress } from '../hooks/useProgress';
 import { ArrowRight } from '../components/icons';
 import { useLocale } from '../i18n/useLocale';
-import { CATEGORY_DESC_EN } from '../i18n/categories';
+import { CATEGORY_DESC_EN, CATEGORY_LABEL_EN } from '../i18n/categories';
 import { LESSON_EN } from '../i18n/lessons.en';
+import { patternText } from '../i18n/patterns';
 
 const ADVICE: Record<CategoryId, string> = {
   'array-string':
@@ -74,7 +75,7 @@ export function RoadmapPage() {
                 <p className="phase__index">
                   PHASE {String(stageIndex + 1).padStart(2, '0')} · {lessons.length}{en ? ' plates' : ' 枚'}
                 </p>
-                <h2 id={`phase-${category.id}`}>{category.label}</h2>
+                <h2 id={`phase-${category.id}`}>{en ? CATEGORY_LABEL_EN[category.id] : category.label}</h2>
                 <p className="phase__desc">
                   {en ? CATEGORY_DESC_EN[category.id] : category.description} {en ? ADVICE_EN[category.id] : ADVICE[category.id]}
                 </p>
@@ -102,7 +103,7 @@ export function RoadmapPage() {
                         {String(lesson.plate).padStart(3, '0')}
                       </span>
                       <span className="phase-item__title">{titleOf(lesson)}</span>
-                      <span className="phase-item__plate">{lesson.pattern}</span>
+                      <span className="phase-item__plate">{patternText(lesson.pattern, en)}</span>
                     </Link>
                   ))
                 ) : (

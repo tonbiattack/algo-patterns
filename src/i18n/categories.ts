@@ -34,3 +34,16 @@ export const CATEGORY_DESC_EN: Record<
   bit: 'Read integers as bit strings and handle sets with XOR and masks.',
   math: 'Integer division, primes and remainders, approached by repetition and tables.',
 };
+
+/** Category headings in English. */
+export const CATEGORY_LABEL_EN: Record<
+  'array-string' | 'search-stack' | 'graph-tree' | 'dp-backtracking' | 'bit' | 'math',
+  string
+> = {
+  'array-string': 'Arrays & strings',
+  'search-stack': 'Search & stacks',
+  'graph-tree': 'Graphs & trees',
+  'dp-backtracking': 'DP & backtracking',
+  bit: 'Bits',
+  math: 'Math',
+};

@@ -4,6 +4,7 @@ import { buildFillQuestions, LANGUAGE_LABEL, type FillQuestion } from '../data/f
 import { useReview } from '../hooks/useReview';
 import { useLocale } from '../i18n/useLocale';
 import { LESSON_EN } from '../i18n/lessons.en';
+import { patternText } from '../i18n/patterns';
 
 const KEYS = ['A', 'B', 'C', 'D'];
 
@@ -114,7 +115,7 @@ function FillQuizSession({ seed }: { seed: number }) {
           <div className="complexity-badges">
             <span className="chip">{LANGUAGE_LABEL[question.language]}</span>
             <span className="cell-note">{en ? LESSON_EN[question.lessonId]?.title ?? question.lessonTitle : question.lessonTitle}</span>
-            <span className="cell-note">{en ? LESSON_EN[question.lessonId]?.pattern ?? question.pattern : question.pattern}</span>
+            <span className="cell-note">{patternText(LESSON_EN[question.lessonId]?.pattern ?? question.pattern, Boolean(en))}</span>
           </div>
 
           <pre className="qcode" aria-label={en ? 'Code with a blank' : '空欄のあるコード'} role="region" tabIndex={0}>

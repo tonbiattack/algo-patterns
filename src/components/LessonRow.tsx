@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { patternText } from '../i18n/patterns';
 import type { Lesson } from '../engine/lesson';
 import { DifficultyBadge } from './DifficultyBadge';
 import { ArrowRight } from './icons';
@@ -24,7 +25,7 @@ export function LessonRow({ lesson, done = false }: { lesson: Lesson; done?: boo
         <span className="lesson-row__title">{en?.title ?? lesson.title}</span>
         <span className="lesson-row__summary">{en?.summary ?? lesson.summary}</span>
       </span>
-      <span className="lesson-row__pattern">{en?.pattern ?? lesson.pattern}</span>
+      <span className="lesson-row__pattern">{patternText(lesson.pattern, Boolean(en))}</span>
       <span className="lesson-row__meta">
         <DifficultyBadge level={lesson.difficulty} />
         <span>{lesson.complexity.time}</span>

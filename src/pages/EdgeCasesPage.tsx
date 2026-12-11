@@ -9,6 +9,7 @@ import { LESSON_BY_ID } from '../lessons'
 import { useLocale } from '../i18n/useLocale'
 import { EDGE_CASES_EN, EDGE_KINDS_EN } from '../i18n/quiz/edge-en'
 import { LESSON_EN } from '../i18n/lessons.en'
+import { patternText } from '../i18n/patterns';
 
 const KINDS = Object.keys(EDGE_CASE_KIND_LABELS) as EdgeCaseKind[]
 
@@ -76,7 +77,7 @@ export function EdgeCasesPage() {
                 <div className="edge-card__head">
                   <div>
                     <p className="edge-card__kicker">
-                      {kindLabel(item.kind)} · {(en ? LESSON_EN[item.lessonId]?.pattern : undefined) ?? lesson?.pattern ?? (en ? 'lesson' : '教材')}
+                      {kindLabel(item.kind)} · {patternText((en ? LESSON_EN[item.lessonId]?.pattern : undefined) ?? lesson?.pattern ?? (en ? 'lesson' : '教材'), Boolean(en))}
                     </p>
                     <h2 className="edge-card__title">{text?.title ?? item.title}</h2>
                   </div>

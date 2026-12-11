@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { patternText } from '../i18n/patterns';
 import { Link } from "react-router-dom";
 import { useLocale } from "../i18n/useLocale";
 import { STATS } from "../data/stats";
@@ -30,7 +31,7 @@ function HeroPlate() {
     <figure className="plate">
       <Stage
         frame={step.frame}
-        title={en ? `${HERO_LESSON.pattern} · live` : `${HERO_LESSON.pattern} · 実況`}
+        title={`${patternText(HERO_LESSON.pattern, Boolean(en))} · ${en ? 'live' : '実況'}`}
         meta={`STEP ${player.index + 1} / ${trace.steps.length}`}
       />
       <Player controls={player} label={en ? 'Complement search demo' : '補数探索のデモ'} />

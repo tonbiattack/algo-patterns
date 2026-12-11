@@ -3,6 +3,7 @@ import { useStudyTimer } from '../hooks/useStudyTimer';
 import { estimateLessonMinutes } from '../data/study-plan';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { lessonTranslation } from '../i18n/lessons.en';
+import { patternText } from '../i18n/patterns';
 import { useLocale } from '../i18n/useLocale';
 import { lessonCoverageGaps } from '../i18n/lesson-coverage';
 import { CATEGORY_MAP, type Lang, type Lesson } from '../engine/lesson';
@@ -148,7 +149,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <span className="dot" aria-hidden="true">
             ·
           </span>
-          <span>{en?.pattern ?? lesson.pattern}</span>
+          <span>{patternText(lesson.pattern, Boolean(en))}</span>
           <span className="dot" aria-hidden="true">
             ·
           </span>

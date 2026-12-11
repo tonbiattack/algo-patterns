@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { patternText } from '../i18n/patterns';
 import { Link } from "react-router-dom";
 import { BUG_CHALLENGES, STEP_LIMIT, runGuarded, type BugChallenge } from "../data/bugs";
 import { useReview } from "../hooks/useReview";
@@ -97,7 +98,7 @@ export function BugsQuizPage() {
         </p>
         <p className="page-head__meta">
           {index + 1} / {BUG_CHALLENGES.length} {en ? "·" : "・"} {text?.category ?? challenge.category} {en ? "·" : "・"}{" "}
-          {text?.pattern ?? challenge.pattern}
+          {patternText(text?.pattern ?? challenge.pattern, Boolean(en))}
         </p>
       </header>
 

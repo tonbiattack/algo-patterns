@@ -13,6 +13,7 @@ import { LessonRow } from '../components/LessonRow';
 import { Search } from '../components/icons';
 import { useLocale } from '../i18n/useLocale';
 import { CATEGORY_EN, DIFFICULTY_EN } from '../i18n/categories';
+import { patternText } from '../i18n/patterns';
 
 type DifficultyFilter = Difficulty | 'all';
 type CategoryFilter = CategoryId | 'all';
@@ -36,7 +37,7 @@ export function LessonsPage() {
         if (difficulty !== 'all' && lesson.difficulty !== difficulty) return false;
         if (!needle) return true;
         const haystack = normalize(
-          [lesson.title, lesson.pattern, lesson.summary, ...lesson.tags].join(' '),
+          [lesson.title, lesson.pattern, patternText(lesson.pattern, true), lesson.summary, ...lesson.tags].join(' '),
         );
         return haystack.includes(needle);
       }),
