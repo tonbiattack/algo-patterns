@@ -130,8 +130,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
 
   return (
     <div className="shell">
-      <nav className="breadcrumbs" aria-label="パンくず">
-        <Link to="/lessons">図鑑</Link>
+      <nav className="breadcrumbs" aria-label={tt('パンくず', 'Breadcrumb')}>
+        <Link to="/lessons">{tt('図鑑', 'Atlas')}</Link>
         <span aria-hidden="true">/</span>
         <span>{category?.label}</span>
         <span aria-hidden="true">/</span>
@@ -445,7 +445,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
 
       <nav className="breadcrumbs" aria-label="戻る" style={{ marginTop: '1.4rem' }}>
         <Link to="/lessons">
-          <ChevronLeft size={13} style={{ verticalAlign: '-2px' }} /> 図鑑の一覧へ
+          <ChevronLeft size={13} style={{ verticalAlign: '-2px' }} /> {tt('図鑑の一覧へ', 'Back to the atlas')}
         </Link>
       </nav>
     </div>
