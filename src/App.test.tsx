@@ -29,6 +29,7 @@ import { EdgeCasesPage } from "./pages/EdgeCasesPage";
 import { CasesPage } from "./pages/CasesPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { CoursePage } from "./pages/CoursePage";
+import { PlanPage } from "./pages/PlanPage";
 
 function renderAt(path: string) {
   return render(
@@ -53,6 +54,7 @@ function renderAt(path: string) {
         <Route path="/compare" element={<CompareIndexPage />} />
         <Route path="/compare/:id" element={<ComparisonPage />} />
         <Route path="/compare/speed" element={<BenchmarkPage />} />
+        <Route path="/plan" element={<PlanPage />} />
         <Route path="/course" element={<CoursePage />} />
         <Route path="/edge-cases" element={<EdgeCasesPage />} />
         <Route path="/cases" element={<CasesPage />} />
@@ -90,6 +92,21 @@ describe("画面の組み立て", () => {
       expect(link).toHaveAttribute("target", "_blank");
     }
   });
+
+  it("学習の目安は目標を保存し、7 日分を表示する", async () => {
+    renderAt("/plan");
+    expect(
+      await screen.findByRole("heading", { name: "学習の目安と目標" }),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem").length).toBeGreaterThanOrEqual(7);
+
+    const daily = screen.getByLabelText("1 日の目安");
+    fireEvent.change(daily, { target: { value: "15" } });
+    expect(window.localStorage.getItem("algo-atlas:study-plan")).toContain(
+      '"dailyMinutes":15',
+    );
+    expect(screen.getByText("目標 15 分")).toBeInTheDocument();
+  }, 20_000);
 
   it("コースは章・確認クイズ・次の 1 枚を表示する", async () => {
     renderAt("/course");

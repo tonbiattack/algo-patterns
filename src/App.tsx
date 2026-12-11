@@ -126,6 +126,9 @@ const ExportPage = page(() =>
 const BenchmarkPage = page(() =>
   import("./pages/BenchmarkPage").then((module) => ({ default: module.BenchmarkPage })),
 );
+const PlanPage = page(() =>
+  import("./pages/PlanPage").then((module) => ({ default: module.PlanPage })),
+);
 const CoursePage = page(() =>
   import("./pages/CoursePage").then((module) => ({ default: module.CoursePage })),
 );
@@ -176,7 +179,8 @@ export function App() {
         <Route path="export" element={<ExportPage />} />
         <Route path="compare" element={<CompareIndexPage />} />
         <Route path="compare/speed" element={<BenchmarkPage />} />
-        <Route path="course" element={<CoursePage />} />
+        <Route path="plan" element={<PlanPage />} />
+          <Route path="course" element={<CoursePage />} />
           <Route path="edge-cases" element={<EdgeCasesPage />} />
         <Route path="compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<NotFoundPage />} />

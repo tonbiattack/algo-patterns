@@ -2169,3 +2169,236 @@
     width: 5.5rem;
   }
 }
+
+/* 学習の目安と目標 ---------------------------------------------------- */
+.plan-settings,
+.plan-progress,
+.plan-week,
+.plan-estimate {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 1.1rem 1.2rem;
+  margin-top: 1rem;
+}
+
+.plan-settings__title {
+  margin: 0 0 0.8rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.plan-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.plan-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.plan-field__label {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.plan-field__select {
+  min-width: 9rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+.plan-settings__note {
+  margin: 0.7rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--ink-3);
+}
+
+.plan-progress__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.6rem;
+}
+
+.plan-progress__title {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.plan-progress__goal {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.plan-bar {
+  height: 0.45rem;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.plan-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.plan-progress__time {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+}
+
+.plan-progress__time strong {
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+
+.plan-progress__pct,
+.plan-progress__hint {
+  margin-left: 0.5rem;
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.plan-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plan-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.plan-day__label {
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.plan-day__bar {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 3.2rem;
+  border: 1px solid var(--line);
+  background: var(--surface-2, var(--surface));
+}
+
+.plan-day__fill {
+  width: 100%;
+  background: var(--line-2, var(--ink-3));
+}
+
+.plan-day--active .plan-day__fill {
+  background: var(--accent);
+}
+
+.plan-day--active .plan-day__label {
+  color: var(--accent);
+}
+
+.plan-day__minutes {
+  font-size: 0.66rem;
+  color: var(--ink-3);
+}
+
+.plan-reset {
+  margin-top: 0.9rem;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.72rem;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.plan-estimate__list {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.plan-estimate__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.7rem;
+  align-items: baseline;
+  padding: 0.4rem 0.2rem;
+  border-bottom: 1px dashed var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.plan-estimate__row:hover {
+  color: var(--ink);
+}
+
+.plan-estimate__plate {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.plan-estimate__minutes {
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.plan-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+}
+
+.plan-links a {
+  color: var(--ink-2);
+}
+
+.lesson-head__estimate {
+  margin: 0.5rem 0 0;
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.lesson-row__estimate {
+  font-size: 0.7rem;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .plan-days {
+    gap: 0.25rem;
+  }
+
+  .plan-day__bar {
+    height: 2.4rem;
+  }
+
+  .plan-progress__pct,
+  .plan-progress__hint {
+    display: block;
+    margin: 0.3rem 0 0;
+  }
+}

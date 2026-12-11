@@ -184,6 +184,12 @@ export function HomePage() {
               空・1 件・答えなし・重複・上限・前提の崩れ。通る例では見えない落とし穴を集める。
             </p>
           </Link>
+          <Link className="tool-card" to="/plan">
+            <h3>学習の目安と目標</h3>
+            <p>
+              1 日にどれくらい読むかを決め、実際に表示していた時間だけを記録する。放置した時間は数えない。
+            </p>
+          </Link>
           <Link className="tool-card" to="/course">
             <h3>目的から選ぶコース</h3>
             <p>

@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useStudyTimer } from '../hooks/useStudyTimer';
+import { estimateLessonMinutes } from '../data/study-plan';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { CATEGORY_MAP, type Lang, type Lesson } from '../engine/lesson';
 import type { Frame, Trace } from '../engine/types';
@@ -42,6 +44,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
   const [lang, setLang] = useState<Lang>(shared.state?.lang ?? "ts");
   const [shareOpen, setShareOpen] = useState(false);
   const { markSeen, seen } = useProgress();
+  useStudyTimer();
 
   const player = usePlayer(trace?.steps.length ?? 1, {
     baseInterval: 1100,
@@ -164,6 +167,9 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             <Link to="/neetcode">ロードマップで開く</Link>
           </p>
         ) : null}
+        <p className="lesson-head__estimate">
+          目安 {estimateLessonMinutes(lesson)} 分（推定）
+        </p>
         <VerificationBadge lesson={lesson} />
       </header>
 
