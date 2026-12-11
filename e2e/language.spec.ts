@@ -28,7 +28,7 @@ test.describe('英語表示', () => {
   })
 
   test('未翻訳のページは日本語のまま表示し、その旨を出す', async ({ page }) => {
-    await page.goto('/?lang=en#/neetcode')
+    await page.goto('/?lang=en#/cases')
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const text = await page.locator('main').innerText()
     expect(text).toMatch(/[\u3040-\u30ff]/)
