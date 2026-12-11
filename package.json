@@ -45,7 +45,7 @@
     "export": "vite-node scripts/export.mts",
     "export:check": "vite-node scripts/export.mts --check",
     "i18n:coverage": "vite-node scripts/i18n-coverage.mts --strict",
-    "i18n:register": "tsx scripts/i18n-register.mts"
+    "i18n:register": "vite-node scripts/i18n-register.mts"
   },
   "dependencies": {
     "react": "^19.2.0",

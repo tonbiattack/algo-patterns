@@ -36,7 +36,10 @@ describe('i18n', () => {
     for (const [id, translation] of Object.entries(LESSON_EN)) {
       const lesson = LESSONS.find((item) => item.id === id)
       expect(lesson, id).toBeDefined()
-      expect(translation.title).not.toBe(lesson?.title)
+      // Some lesson titles are already English words (e.g. "Binary Tree Right Side View").
+      if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(lesson?.title ?? '')) {
+        expect(translation.title, id).not.toBe(lesson?.title)
+      }
     }
   })
 })
