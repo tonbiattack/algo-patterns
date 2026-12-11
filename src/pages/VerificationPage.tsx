@@ -4,6 +4,9 @@ import type { Lesson } from "../engine/lesson";
 import { LESSONS } from "../lessons";
 import { EXEC_EXCLUDED_REASONS, EXEC_VERIFIED } from "../data/verification";
 import { STATS } from "../data/stats";
+import { useLocale } from "../i18n/useLocale";
+import { LESSON_EN } from "../i18n/lessons.en";
+import { CATEGORY_LABEL_EN } from "../i18n/categories";
 
 const verifiedLessons = LESSONS.filter((lesson) =>
   EXEC_VERIFIED.has(lesson.id),
@@ -29,6 +32,8 @@ const verifiedByCategory = CATEGORIES.map((category) => ({
 })).filter((group) => group.lessons.length > 0);
 
 export function VerificationPage() {
+  const { locale } = useLocale();
+  const en = locale === "en";
   return (
     <div className="shell">
       <header className="page-head">
@@ -205,12 +210,12 @@ export function VerificationPage() {
           <summary>実行照合済みの {verifiedLessons.length} 図版</summary>
           {verifiedByCategory.map(({ category, lessons }) => (
             <div className="verify-group" key={category.id}>
-              <h3>{category.label}</h3>
+              <h3>{en ? CATEGORY_LABEL_EN[category.id] : category.label}</h3>
               <ul>
                 {lessons.map((lesson) => (
                   <li key={lesson.id}>
                     <Link to={`/lessons/${lesson.id}`}>
-                      {String(lesson.plate).padStart(3, "0")} {lesson.title}
+                      {String(lesson.plate).padStart(3, "0")} {en ? (LESSON_EN[lesson.id]?.title ?? lesson.title) : lesson.title}
                     </Link>
                   </li>
                 ))}
@@ -231,7 +236,7 @@ export function VerificationPage() {
                   {lessons.map((lesson) => (
                     <li key={lesson.id}>
                       <Link to={`/lessons/${lesson.id}`}>
-                        {String(lesson.plate).padStart(3, "0")} {lesson.title}
+                        {String(lesson.plate).padStart(3, "0")} {en ? (LESSON_EN[lesson.id]?.title ?? lesson.title) : lesson.title}
                       </Link>
                     </li>
                   ))}
