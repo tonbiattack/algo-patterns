@@ -1,4 +1,4 @@
-import type { LessonTranslation } from "../types";
+import type { LessonTranslation } from '../lessons.en'
 
 export const translation: LessonTranslation = {
   title: "3Sum",
@@ -88,3 +88,4 @@ export const translation: LessonTranslation = {
   },
   details: {},
 };
+

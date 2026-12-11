@@ -5,7 +5,7 @@ export const translation: LessonTranslation = {
   "title": "Digit DP (Numbers Without 4)",
   "summary": "Count from the most significant digit with a tight constraint to find how many numbers do not contain the digit 4.",
   "pattern": "DP (digit)",
-  "problem": "Among integers from 1 to n, how many do not contain the digit 4 at all in their decimal representation? Treat n as a string, decide digits from the top, and count with whether we are tight to the upper bound (tight) as state.",
+  "problem": "Among integers from 1 to n, how many do not contain the digit 4 at all in their base-10 representation? Treat n as a string, decide digits from the top, and count with whether we are tight to the upper bound (tight) as state.",
   "inputSpec": "Upper bound n (integer 1-9999)",
   "outputSpec": "The number of numbers that do not contain 4 (from 1 to n)",
   "constraints": [
@@ -79,3 +79,4 @@ export const translation: LessonTranslation = {
     "d==4 は禁止。tight が維持されるのは上限ちょうどを選んだときだけ。": "d==4 is forbidden. tight is kept only when you choose exactly the upper limit."
   }
 }
+

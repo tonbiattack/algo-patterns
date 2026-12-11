@@ -1,4 +1,4 @@
-import type { LessonTranslation } from "../types";
+import type { LessonTranslation } from '../lessons.en'
 
 export const translation: LessonTranslation = {
   title: "0/1 Knapsack",
@@ -81,3 +81,4 @@ export const translation: LessonTranslation = {
       "Leaving it out is better, so keep it as is.",
   },
 };
+

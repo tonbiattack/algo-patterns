@@ -54,6 +54,7 @@ export const translation: LessonTranslation = {
     "デック先頭 0 を取り出す（dist[0] = 0）。": "Pop the front 0 from the deque (dist[0] = 0).",
     "隣接 1（重み 0）を確認。候補距離は 0 + 0 = 0。": "Check adjacent 1 (weight 0). Candidate distance is 0 + 0 = 0.",
     "距離が改善。dist[1] = 0。重み 0 なのでデックの先頭に追加する。": "Distance improves. dist[1] = 0. Because weight is 0, add it to the front of the deque.",
+    "dist[1] = 1 の方が良い（または同じ）ので更新しない。": "dist[1] = 1 is better (or equal), so do not update.",
     "隣接 2（重み 1）を確認。候補距離は 0 + 1 = 1。": "Check adjacent 2 (weight 1). Candidate distance is 0 + 1 = 1.",
     "距離が改善。dist[2] = 1。重み 1 なのでデックの末尾に追加する。": "Distance improves. dist[2] = 1. Because weight is 1, add it to the back of the deque.",
     "デック先頭 1 を取り出す（dist[1] = 0）。": "Pop the front 1 from the deque (dist[1] = 0).",
@@ -77,3 +78,4 @@ export const translation: LessonTranslation = {
   },
   "details": {}
 }
+

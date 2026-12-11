@@ -1,0 +1,127 @@
+import type { LessonTranslation } from '../lessons.en'
+
+/** Faithful English text for the tree maximum independent set lesson. Numbers, identifiers and input formats are unchanged. */
+export const translation: LessonTranslation = {
+  "title": "Maximum Independent Set in a Tree",
+  "summary": "Choose vertices with no parent–child adjacent to each other and maximize the total weight using tree DP.",
+  "pattern": "Tree DP",
+  "problem": "Each node in a binary tree has a weight. When you must not select a parent and its child at the same time if they are directly connected by an edge, maximize the sum of weights of the selected nodes. The tree is given as a level-order array (null means empty).",
+  "inputSpec": "Level-order array (1–15 nodes, each value 0–20, empty is null)",
+  "outputSpec": "Maximum sum of selectable weights",
+  "constraints": [
+    "Number of nodes is 1–15",
+    "Each weight is 0–20",
+    "You cannot select a parent and its child at the same time"
+  ],
+  "applicability": [
+    "The structure is a tree and the adjacency constraint is limited to parent–child",
+    "With 2 states per node (select / do not select), the answer for a subtree is determined"
+  ],
+  "counterexamples": [
+    "The maximum independent set in a general graph is NP-hard; this tree DP does not apply",
+    "If the constraint spreads to “not only parent–child but also grandparent”, you need to change the state definition"
+  ],
+  "insight": "At each node, only local constraints matter: “if you select the node, you cannot select its children”, and “if you do not select it, children may be selected or not.” DFS returns the best value per subtree and determines the whole.",
+  "pitfalls": [
+    "If you select a parent and also select a child, it violates the constraint",
+    "Use memoization so the same (node, canTake) is not computed many times"
+  ],
+  "tags": [
+    "Tree DP",
+    "DFS",
+    "Maximum Independent Set"
+  ],
+  "presets": [
+    "Basic",
+    "Straight line",
+    "Root only"
+  ],
+  "cases": [
+    "Root only",
+    "Straight line",
+    "Basic",
+    "Do not select the root"
+  ],
+  "complexityNote": "Each node has at most 2 possible states.",
+  "bruteForceName": "Enumerate all vertex sets and check constraints",
+  "bruteForce": "Try all combinations of select/not-select and take the maximum weight among those with no parent–child conflict.",
+  "steps": {
+    "根から DFS し、各部分木で「選ぶ/選ばない」の最大値を返す。": "Run DFS from the root and return the maximum value for “select / do not select” in each subtree.",
+    "ノード 0（値 3）を調べる。canTake=true。": "Check node 0 (value 3). canTake=true.",
+    "ノード 1（値 2）を調べる。canTake=true。": "Check node 1 (value 2). canTake=true.",
+    "ノード 4（値 3）を調べる。canTake=true。": "Check node 4 (value 3). canTake=true.",
+    "ノード 4 を選ばない場合の合計は 0。": "If you do not select node 4, the total is 0.",
+    "ノード 4 を選ぶ場合は 3 + 子の(選べない) = 3。": "If you select node 4, it is 3 + (cannot select children) = 3.",
+    "ノード 4（canTake=true）の答えは 3。": "The answer for node 4 (canTake=true) is 3.",
+    "ノード 1 を選ばない場合の合計は 3。": "If you do not select node 1, the total is 3.",
+    "ノード 4（値 3）を調べる。canTake=false。": "Check node 4 (value 3). canTake=false.",
+    "親を選んでいるのでノード 4 は選べない。": "Since the parent is selected, node 4 cannot be selected.",
+    "ノード 4（canTake=false）の答えは 0。": "The answer for node 4 (canTake=false) is 0.",
+    "ノード 1 を選ぶ場合は 2 + 子の(選べない) = 2。": "If you select node 1, it is 2 + (cannot select children) = 2.",
+    "ノード 1（canTake=true）の答えは 3。": "The answer for node 1 (canTake=true) is 3.",
+    "ノード 2（値 3）を調べる。canTake=true。": "Check node 2 (value 3). canTake=true.",
+    "ノード 6（値 1）を調べる。canTake=true。": "Check node 6 (value 1). canTake=true.",
+    "ノード 6 を選ばない場合の合計は 0。": "If you do not select node 6, the total is 0.",
+    "ノード 6 を選ぶ場合は 1 + 子の(選べない) = 1。": "If you select node 6, it is 1 + (cannot select children) = 1.",
+    "ノード 6（canTake=true）の答えは 1。": "The answer for node 6 (canTake=true) is 1.",
+    "ノード 2 を選ばない場合の合計は 1。": "If you do not select node 2, the total is 1.",
+    "ノード 6（値 1）を調べる。canTake=false。": "Check node 6 (value 1). canTake=false.",
+    "親を選んでいるのでノード 6 は選べない。": "Since the parent is selected, node 6 cannot be selected.",
+    "ノード 6（canTake=false）の答えは 0。": "The answer for node 6 (canTake=false) is 0.",
+    "ノード 2 を選ぶ場合は 3 + 子の(選べない) = 3。": "If you select node 2, it is 3 + (cannot select children) = 3.",
+    "ノード 2（canTake=true）の答えは 3。": "The answer for node 2 (canTake=true) is 3.",
+    "ノード 0 を選ばない場合の合計は 6。": "If you do not select node 0, the total is 6.",
+    "ノード 1（値 2）を調べる。canTake=false。": "Check node 1 (value 2). canTake=false.",
+    "親を選んでいるのでノード 1 は選べない。": "Since the parent is selected, node 1 cannot be selected.",
+    "ノード 1（canTake=false）の答えは 3。": "The answer for node 1 (canTake=false) is 3.",
+    "ノード 2（値 3）を調べる。canTake=false。": "Check node 2 (value 3). canTake=false.",
+    "親を選んでいるのでノード 2 は選べない。": "Since the parent is selected, node 2 cannot be selected.",
+    "ノード 2（canTake=false）の答えは 1。": "The answer for node 2 (canTake=false) is 1.",
+    "ノード 0 を選ぶ場合は 3 + 子の(選べない) = 7。": "If you select node 0, it is 3 + (cannot select children) = 7.",
+    "ノード 0（canTake=true）の答えは 7。": "The answer for node 0 (canTake=true) is 7.",
+    "全体の最大重みは 7。": "The overall maximum weight is 7.",
+    "ノード 1（値 4）を調べる。canTake=true。": "Check node 1 (value 4). canTake=true.",
+    "ノード 3（値 5）を調べる。canTake=true。": "Check node 3 (value 5). canTake=true.",
+    "ノード 3 を選ばない場合の合計は 0。": "If you do not select node 3, the total is 0.",
+    "ノード 3 を選ぶ場合は 5 + 子の(選べない) = 5。": "If you select node 3, it is 5 + (cannot select children) = 5.",
+    "ノード 3（canTake=true）の答えは 5。": "The answer for node 3 (canTake=true) is 5.",
+    "ノード 1 を選ばない場合の合計は 5。": "If you do not select node 1, the total is 5.",
+    "ノード 3（値 5）を調べる。canTake=false。": "Check node 3 (value 5). canTake=false.",
+    "親を選んでいるのでノード 3 は選べない。": "Since the parent is selected, node 3 cannot be selected.",
+    "ノード 3（canTake=false）の答えは 0。": "The answer for node 3 (canTake=false) is 0.",
+    "ノード 1 を選ぶ場合は 4 + 子の(選べない) = 4。": "If you select node 1, it is 4 + (cannot select children) = 4.",
+    "ノード 1（canTake=true）の答えは 5。": "The answer for node 1 (canTake=true) is 5.",
+    "ノード 0 を選ばない場合の合計は 5。": "If you do not select node 0, the total is 5.",
+    "ノード 1（値 4）を調べる。canTake=false。": "Check node 1 (value 4). canTake=false.",
+    "ノード 1（canTake=false）の答えは 5。": "The answer for node 1 (canTake=false) is 5.",
+    "ノード 0 を選ぶ場合は 3 + 子の(選べない) = 8。": "If you select node 0, it is 3 + (cannot select children) = 8.",
+    "ノード 0（canTake=true）の答えは 8。": "The answer for node 0 (canTake=true) is 8.",
+    "全体の最大重みは 8。": "The overall maximum weight is 8.",
+    "ノード 0（値 9）を調べる。canTake=true。": "Check node 0 (value 9). canTake=true.",
+    "ノード 0 を選ばない場合の合計は 0。": "If you do not select node 0, the total is 0.",
+    "ノード 0 を選ぶ場合は 9 + 子の(選べない) = 9。": "If you select node 0, it is 9 + (cannot select children) = 9.",
+    "ノード 0（canTake=true）の答えは 9。": "The answer for node 0 (canTake=true) is 9.",
+    "全体の最大重みは 9。": "The overall maximum weight is 9.",
+    "ノード 0（値 4）を調べる。canTake=true。": "Check node 0 (value 4). canTake=true.",
+    "ノード 1（値 1）を調べる。canTake=true。": "Check node 1 (value 1). canTake=true.",
+    "ノード 3（値 1）を調べる。canTake=true。": "Check node 3 (value 1). canTake=true.",
+    "ノード 3 を選ぶ場合は 1 + 子の(選べない) = 1。": "If you select node 3, it is 1 + (cannot select children) = 1.",
+    "ノード 3（canTake=true）の答えは 1。": "The answer for node 3 (canTake=true) is 1.",
+    "ノード 1 を選ばない場合の合計は 4。": "If you do not select node 1, the total is 4.",
+    "ノード 3（値 1）を調べる。canTake=false。": "Check node 3 (value 1). canTake=false.",
+    "ノード 1 を選ぶ場合は 1 + 子の(選べない) = 1。": "If you select node 1, it is 1 + (cannot select children) = 1.",
+    "ノード 1（canTake=true）の答えは 4。": "The answer for node 1 (canTake=true) is 4.",
+    "ノード 2（値 2）を調べる。canTake=true。": "Check node 2 (value 2). canTake=true.",
+    "ノード 2 を選ばない場合の合計は 0。": "If you do not select node 2, the total is 0.",
+    "ノード 2 を選ぶ場合は 2 + 子の(選べない) = 2。": "If you select node 2, it is 2 + (cannot select children) = 2.",
+    "ノード 2（canTake=true）の答えは 2。": "The answer for node 2 (canTake=true) is 2.",
+    "ノード 1（値 1）を調べる。canTake=false。": "Check node 1 (value 1). canTake=false.",
+    "ノード 1（canTake=false）の答えは 4。": "The answer for node 1 (canTake=false) is 4.",
+    "ノード 2（値 2）を調べる。canTake=false。": "Check node 2 (value 2). canTake=false.",
+    "ノード 2（canTake=false）の答えは 0。": "The answer for node 2 (canTake=false) is 0.",
+    "ノード 0 を選ぶ場合は 4 + 子の(選べない) = 8。": "If you select node 0, it is 4 + (cannot select children) = 8."
+  },
+  "details": {
+    "選んだので子は canTake=false で計算する。": "Because you selected it, compute children with canTake=false."
+  }
+}

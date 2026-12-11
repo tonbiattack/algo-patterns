@@ -1,4 +1,4 @@
-import type { LessonTranslation } from "../types";
+import type { LessonTranslation } from '../lessons.en'
 
 export const translation: LessonTranslation = {
   title: "Merge Two Sorted Arrays",
@@ -81,3 +81,4 @@ export const translation: LessonTranslation = {
   },
   details: {},
 };
+

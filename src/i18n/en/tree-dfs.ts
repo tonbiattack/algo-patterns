@@ -1,0 +1,117 @@
+import type { LessonTranslation } from '../lessons.en'
+
+/** Faithful English text for the Tree DFS lesson. Numbers, identifiers and input formats are unchanged. */
+export const translation: LessonTranslation = {
+  "title": "Traverse a Tree Depth-First",
+  "summary": "Visit nodes recursively in \"self → left → right\" order; the call stack itself represents the current path.",
+  "pattern": "Tree recursive DFS — preorder",
+  "problem": "You want to read a tree structure such as an org chart from top to bottom. At each node, \"record yourself first, then look at the left child, then the right child\".\n\nA binary tree is given as a level-order array. Return the values visited in preorder, separated by spaces.",
+  "inputSpec": "Enter a level-order array. Use null for empty spots. Example: 3, 9, 20, null, null, 15, 7",
+  "outputSpec": "Return the preorder values separated by spaces. Example: 3 9 20 15 7",
+  "constraints": [
+    "0 ≤ number of nodes ≤ 15",
+    "Values are integers or null",
+    "A tree whose first element (root) is null is not handled"
+  ],
+  "applicability": [
+    "You want to traverse a tree deeply from the root, passing work from parent to child.",
+    "You want to understand the difference between preorder, inorder, and postorder.",
+    "A problem where the recursive call structure is the path itself."
+  ],
+  "counterexamples": [
+    "If you want to process level by level (from the top row down) → BFS (level order) is more natural than DFS.",
+    "If you want the shortest number of steps or minimum depth → BFS often finds it sooner.",
+    "If the tree is very deep (tens of thousands of levels) → recursion hits the stack limit, so use an explicit stack."
+  ],
+  "insight": "DFS \"processes the current node, then descends into its children\", so the stack of recursive calls is exactly the path from the root to the current position. Preorder records a node the moment it is first reached, so a parent always appears before its children.",
+  "pitfalls": [
+    "When you reach null (no child), return immediately. Do not record null as a value.",
+    "Swapping left and right gives a different traversal order. Fix it to the order defined by the problem.",
+    "If you don't track the return from recursion, you lose track of \"how far back we returned\". Follow it with stack growth and shrinkage."
+  ],
+  "tags": [
+    "Tree",
+    "DFS",
+    "Recursion",
+    "Preorder",
+    "Binary tree"
+  ],
+  "presets": [
+    "Basic",
+    "Left-skewed",
+    "Single node"
+  ],
+  "cases": [
+    "Basic",
+    "Left-skewed",
+    "Single node",
+    "Perfect binary tree"
+  ],
+  "complexityNote": "n is the number of nodes, h is the height of the tree. The recursion stack grows to the height.",
+  "bruteForceName": "Search from the root to the target node every time",
+  "bruteForce": "Searching again every time to decide the visit order is wasteful; DFS determines the order by visiting each node just once.",
+  "steps": {
+    "根から行きがけ（preorder）で DFS を始める。順序は「自分 → 左 → 右」。": "Start DFS from the root in preorder. The order is \"self → left → right\".",
+    "ノード 3 を訪問（preorder で記録）。スタックに積む。": "Visit node 3 (record in preorder). Push it onto the stack.",
+    "ノード 3 の左の子へ進む。": "Move to the left child of node 3.",
+    "ノード 9 を訪問（preorder で記録）。スタックに積む。": "Visit node 9 (record in preorder). Push it onto the stack.",
+    "ノード 9 の左の子へ進む。": "Move to the left child of node 9.",
+    "index 3 は null。ここでは何もせず戻る。": "Index 3 is null. Do nothing here and return.",
+    "ノード 9 の右の子へ進む。": "Move to the right child of node 9.",
+    "index 4 は null。ここでは何もせず戻る。": "Index 4 is null. Do nothing here and return.",
+    "ノード 9 の子を見終わったので、スタックから戻る。": "Finished looking at node 9's children, so return from the stack.",
+    "ノード 3 の右の子へ進む。": "Move to the right child of node 3.",
+    "ノード 20 を訪問（preorder で記録）。スタックに積む。": "Visit node 20 (record in preorder). Push it onto the stack.",
+    "ノード 20 の左の子へ進む。": "Move to the left child of node 20.",
+    "ノード 15 を訪問（preorder で記録）。スタックに積む。": "Visit node 15 (record in preorder). Push it onto the stack.",
+    "ノード 15 の左の子へ進む。": "Move to the left child of node 15.",
+    "index 11 は null。ここでは何もせず戻る。": "Index 11 is null. Do nothing here and return.",
+    "ノード 15 の右の子へ進む。": "Move to the right child of node 15.",
+    "index 12 は null。ここでは何もせず戻る。": "Index 12 is null. Do nothing here and return.",
+    "ノード 15 の子を見終わったので、スタックから戻る。": "Finished looking at node 15's children, so return from the stack.",
+    "ノード 20 の右の子へ進む。": "Move to the right child of node 20.",
+    "ノード 7 を訪問（preorder で記録）。スタックに積む。": "Visit node 7 (record in preorder). Push it onto the stack.",
+    "ノード 7 の左の子へ進む。": "Move to the left child of node 7.",
+    "index 13 は null。ここでは何もせず戻る。": "Index 13 is null. Do nothing here and return.",
+    "ノード 7 の右の子へ進む。": "Move to the right child of node 7.",
+    "index 14 は null。ここでは何もせず戻る。": "Index 14 is null. Do nothing here and return.",
+    "ノード 7 の子を見終わったので、スタックから戻る。": "Finished looking at node 7's children, so return from the stack.",
+    "ノード 20 の子を見終わったので、スタックから戻る。": "Finished looking at node 20's children, so return from the stack.",
+    "ノード 3 の子を見終わったので、スタックから戻る。": "Finished looking at node 3's children, so return from the stack.",
+    "DFS が終わった。行きがけ順は「3 9 20 15 7」。": "DFS is finished. The preorder is \"3 9 20 15 7\".",
+    "ノード 1 を訪問（preorder で記録）。スタックに積む。": "Visit node 1 (record in preorder). Push it onto the stack.",
+    "ノード 1 の左の子へ進む。": "Move to the left child of node 1.",
+    "ノード 2 を訪問（preorder で記録）。スタックに積む。": "Visit node 2 (record in preorder). Push it onto the stack.",
+    "ノード 2 の左の子へ進む。": "Move to the left child of node 2.",
+    "index 7 は null。ここでは何もせず戻る。": "Index 7 is null. Do nothing here and return.",
+    "index 8 は null。ここでは何もせず戻る。": "Index 8 is null. Do nothing here and return.",
+    "ノード 2 の右の子へ進む。": "Move to the right child of node 2.",
+    "ノード 2 の子を見終わったので、スタックから戻る。": "Finished looking at node 2's children, so return from the stack.",
+    "ノード 1 の右の子へ進む。": "Move to the right child of node 1.",
+    "index 2 は null。ここでは何もせず戻る。": "Index 2 is null. Do nothing here and return.",
+    "ノード 1 の子を見終わったので、スタックから戻る。": "Finished looking at node 1's children, so return from the stack.",
+    "DFS が終わった。行きがけ順は「1 2 3」。": "DFS is finished. The preorder is \"1 2 3\".",
+    "ノード 42 を訪問（preorder で記録）。スタックに積む。": "Visit node 42 (record in preorder). Push it onto the stack.",
+    "ノード 42 の左の子へ進む。": "Move to the left child of node 42.",
+    "index 1 は null。ここでは何もせず戻る。": "Index 1 is null. Do nothing here and return.",
+    "ノード 42 の右の子へ進む。": "Move to the right child of node 42.",
+    "ノード 42 の子を見終わったので、スタックから戻る。": "Finished looking at node 42's children, so return from the stack.",
+    "DFS が終わった。行きがけ順は「42」。": "DFS is finished. The preorder is \"42\".",
+    "ノード 4 を訪問（preorder で記録）。スタックに積む。": "Visit node 4 (record in preorder). Push it onto the stack.",
+    "ノード 4 の左の子へ進む。": "Move to the left child of node 4.",
+    "ノード 4 の右の子へ進む。": "Move to the right child of node 4.",
+    "ノード 4 の子を見終わったので、スタックから戻る。": "Finished looking at node 4's children, so return from the stack.",
+    "ノード 5 を訪問（preorder で記録）。スタックに積む。": "Visit node 5 (record in preorder). Push it onto the stack.",
+    "ノード 5 の左の子へ進む。": "Move to the left child of node 5.",
+    "index 9 は null。ここでは何もせず戻る。": "Index 9 is null. Do nothing here and return.",
+    "ノード 5 の右の子へ進む。": "Move to the right child of node 5.",
+    "index 10 は null。ここでは何もせず戻る。": "Index 10 is null. Do nothing here and return.",
+    "ノード 5 の子を見終わったので、スタックから戻る。": "Finished looking at node 5's children, so return from the stack.",
+    "ノード 6 を訪問（preorder で記録）。スタックに積む。": "Visit node 6 (record in preorder). Push it onto the stack.",
+    "ノード 6 の左の子へ進む。": "Move to the left child of node 6.",
+    "ノード 6 の右の子へ進む。": "Move to the right child of node 6.",
+    "ノード 6 の子を見終わったので、スタックから戻る。": "Finished looking at node 6's children, so return from the stack.",
+    "DFS が終わった。行きがけ順は「1 2 4 5 3 6 7」。": "DFS is finished. The preorder is \"1 2 4 5 3 6 7\"."
+  },
+  "details": {}
+}

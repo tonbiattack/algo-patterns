@@ -10,7 +10,7 @@ export const translation: LessonTranslation = {
   "outputSpec": "The number of 1 bits",
   "constraints": [
     "0 ≤ n ≤ 255",
-    "The input is a decimal integer"
+    "The input is a base-10 integer"
   ],
   "applicability": [
     "You want to examine each digit of an integer as a binary bit in order.",
@@ -91,3 +91,4 @@ export const translation: LessonTranslation = {
     "右シフトで最下位ビットが捨てられ、次の桁が最下位に来る。": "A right shift discards the least significant bit, and the next digit moves into the least significant position."
   }
 }
+

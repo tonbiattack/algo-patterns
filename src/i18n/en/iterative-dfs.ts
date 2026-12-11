@@ -1,4 +1,4 @@
-import type { LessonTranslation } from "../types";
+import type { LessonTranslation } from '../lessons.en'
 
 export const translation: LessonTranslation = {
   title: "DFS with an Explicit Stack",
@@ -85,3 +85,4 @@ export const translation: LessonTranslation = {
   },
   details: {},
 };
+

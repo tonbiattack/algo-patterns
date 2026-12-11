@@ -1,0 +1,121 @@
+import type { LessonTranslation } from '../lessons.en'
+
+export const translation: LessonTranslation = {
+  title: 'Extended Euclidean Algorithm (ax + by = gcd)',
+  summary: 'Add coefficient updates to the Euclidean algorithm so you can find integers x, y with a*x + b*y = gcd(a,b) at the same time as gcd(a,b).',
+  pattern: 'Math / Number Theory',
+  problem: 'Given non-negative integers a, b (not both zero), find g = gcd(a,b) and integers x, y such that a*x + b*y = g, and return [g, x, y]. x or y may be negative (the solution is not unique, but we adopt the coefficients returned by this algorithm).',
+  inputSpec: 'a, b (two integers separated by commas). a>=0, b>=0, and at least one of a or b is >= 1. Each value is <= 10^9.',
+  outputSpec: '[g, x, y] where g=gcd(a,b) and a*x+b*y=g (integer coefficients).',
+  constraints: [
+    '0 <= a, b <= 10^9',
+    'a and b are not both 0',
+    'Coefficients x, y are signed integers (may be negative)'
+  ],
+  applicability: [
+    'When you want to know whether a linear Diophantine equation a*x + b*y = c has a solution (whether gcd(a,b) divides c) and to find one solution',
+    'When you want a modular inverse (a*x ≡ 1 (mod m); x is the inverse when gcd(a,m)=1)',
+    'When used as a building block in methods such as the Chinese remainder theorem or solving congruences'
+  ],
+  counterexamples: [
+    'If you only want gcd, the usual Euclidean algorithm is simpler',
+    'Undefined when both a and b are 0',
+    'A modular inverse exists only when gcd(a,m)=1 (if not 1, there is no inverse)'
+  ],
+  insight: 'Just as in the usual Euclidean algorithm you update r = oldR − q*r, if you also update coefficients as s = oldS − q*s, t = oldT − q*t, the invariant a*oldS + b*oldT = oldR is preserved. When r becomes 0, oldR is gcd and (oldS, oldT) are the coefficients you want.',
+  pitfalls: [
+    'The quotient q is floor(oldR/r) (integer division). Behavior of negative remainders/division varies by language, so normalize to non-negative inputs',
+    'Initial values are (oldS,s,oldT,t)=(1,0,0,1), representing a*1+b*0=a, a*0+b*1=b',
+    'The returned solution is not unique: (x + k*b/g, y − k*a/g) also satisfies the equation'
+  ],
+  tags: [
+    'math',
+    'gcd',
+    'extended-euclid',
+    'number-theory'
+  ],
+  presets: [
+    'basic',
+    'coprime',
+    'one is zero'
+  ],
+  cases: [
+    'basic',
+    'coprime',
+    'one is zero',
+    'same values'
+  ],
+  complexityNote: '',
+  bruteForceName: '',
+  bruteForce: '',
+  steps: {
+    "r の組を初期化: oldR=30, r=12": "Initialize remainder pair: oldR=30, r=12",
+    "x の係数を初期化: oldS=1, s=0": "Initialize x coefficients: oldS=1, s=0",
+    "y の係数を初期化: oldT=0, t=1": "Initialize y coefficients: oldT=0, t=1",
+    "r=12 は 0 ではないので続行します": "r=12 is not 0, so continue",
+    "q = floor(oldR / r) = floor(30 / 12) = 2": "q = floor(oldR / r) = floor(30 / 12) = 2",
+    "nextR = oldR - q*r = 30 - 2*12 = 6": "nextR = oldR − q*r = 30 − 2*12 = 6",
+    "r を更新: oldR=12, r=6": "Update r: oldR=12, r=6",
+    "s を更新: oldS=0, s=1（x の係数）": "Update s: oldS=0, s=1 (coefficients for x)",
+    "t を更新: oldT=1, t=-2（y の係数）": "Update t: oldT=1, t=-2 (coefficients for y)",
+    "r=6 は 0 ではないので続行します": "r=6 is not 0, so continue",
+    "q = floor(oldR / r) = floor(12 / 6) = 2": "q = floor(oldR / r) = floor(12 / 6) = 2",
+    "nextR = oldR - q*r = 12 - 2*6 = 0": "nextR = oldR − q*r = 12 − 2*6 = 0",
+    "r を更新: oldR=6, r=0": "Update r: oldR=6, r=0",
+    "s を更新: oldS=1, s=-2（x の係数）": "Update s: oldS=1, s=-2 (coefficients for x)",
+    "t を更新: oldT=-2, t=5（y の係数）": "Update t: oldT=-2, t=5 (coefficients for y)",
+    "r が 0。g=6, x=1, y=-2（30*1 + 12*-2 = 6）": "r is 0. g=6, x=1, y=-2 (30*1 + 12*-2 = 6)",
+    "r の組を初期化: oldR=17, r=31": "Initialize remainder pair: oldR=17, r=31",
+    "r=31 は 0 ではないので続行します": "r=31 is not 0, so continue",
+    "q = floor(oldR / r) = floor(17 / 31) = 0": "q = floor(oldR / r) = floor(17 / 31) = 0",
+    "nextR = oldR - q*r = 17 - 0*31 = 17": "nextR = oldR − q*r = 17 − 0*31 = 17",
+    "r を更新: oldR=31, r=17": "Update r: oldR=31, r=17",
+    "t を更新: oldT=1, t=0（y の係数）": "Update t: oldT=1, t=0 (coefficients for y)",
+    "r=17 は 0 ではないので続行します": "r=17 is not 0, so continue",
+    "q = floor(oldR / r) = floor(31 / 17) = 1": "q = floor(oldR / r) = floor(31 / 17) = 1",
+    "nextR = oldR - q*r = 31 - 1*17 = 14": "nextR = oldR − q*r = 31 − 1*17 = 14",
+    "r を更新: oldR=17, r=14": "Update r: oldR=17, r=14",
+    "s を更新: oldS=1, s=-1（x の係数）": "Update s: oldS=1, s=-1 (coefficients for x)",
+    "t を更新: oldT=0, t=1（y の係数）": "Update t: oldT=0, t=1 (coefficients for y)",
+    "r=14 は 0 ではないので続行します": "r=14 is not 0, so continue",
+    "q = floor(oldR / r) = floor(17 / 14) = 1": "q = floor(oldR / r) = floor(17 / 14) = 1",
+    "nextR = oldR - q*r = 17 - 1*14 = 3": "nextR = oldR − q*r = 17 − 1*14 = 3",
+    "r を更新: oldR=14, r=3": "Update r: oldR=14, r=3",
+    "s を更新: oldS=-1, s=2（x の係数）": "Update s: oldS=-1, s=2 (coefficients for x)",
+    "t を更新: oldT=1, t=-1（y の係数）": "Update t: oldT=1, t=-1 (coefficients for y)",
+    "r=3 は 0 ではないので続行します": "r=3 is not 0, so continue",
+    "q = floor(oldR / r) = floor(14 / 3) = 4": "q = floor(oldR / r) = floor(14 / 3) = 4",
+    "nextR = oldR - q*r = 14 - 4*3 = 2": "nextR = oldR − q*r = 14 − 4*3 = 2",
+    "r を更新: oldR=3, r=2": "Update r: oldR=3, r=2",
+    "s を更新: oldS=2, s=-9（x の係数）": "Update s: oldS=2, s=-9 (coefficients for x)",
+    "t を更新: oldT=-1, t=5（y の係数）": "Update t: oldT=-1, t=5 (coefficients for y)",
+    "r=2 は 0 ではないので続行します": "r=2 is not 0, so continue",
+    "q = floor(oldR / r) = floor(3 / 2) = 1": "q = floor(oldR / r) = floor(3 / 2) = 1",
+    "nextR = oldR - q*r = 3 - 1*2 = 1": "nextR = oldR − q*r = 3 − 1*2 = 1",
+    "r を更新: oldR=2, r=1": "Update r: oldR=2, r=1",
+    "s を更新: oldS=-9, s=11（x の係数）": "Update s: oldS=-9, s=11 (coefficients for x)",
+    "t を更新: oldT=5, t=-6（y の係数）": "Update t: oldT=5, t=-6 (coefficients for y)",
+    "r=1 は 0 ではないので続行します": "r=1 is not 0, so continue",
+    "q = floor(oldR / r) = floor(2 / 1) = 2": "q = floor(oldR / r) = floor(2 / 1) = 2",
+    "nextR = oldR - q*r = 2 - 2*1 = 0": "nextR = oldR − q*r = 2 − 2*1 = 0",
+    "r を更新: oldR=1, r=0": "Update r: oldR=1, r=0",
+    "s を更新: oldS=11, s=-31（x の係数）": "Update s: oldS=11, s=-31 (coefficients for x)",
+    "t を更新: oldT=-6, t=17（y の係数）": "Update t: oldT=-6, t=17 (coefficients for y)",
+    "r が 0。g=1, x=11, y=-6（17*11 + 31*-6 = 1）": "r is 0. g=1, x=11, y=-6 (17*11 + 31*-6 = 1)",
+    "r の組を初期化: oldR=0, r=5": "Initialize remainder pair: oldR=0, r=5",
+    "r=5 は 0 ではないので続行します": "r=5 is not 0, so continue",
+    "q = floor(oldR / r) = floor(0 / 5) = 0": "q = floor(oldR / r) = floor(0 / 5) = 0",
+    "nextR = oldR - q*r = 0 - 0*5 = 0": "nextR = oldR − q*r = 0 − 0*5 = 0",
+    "r を更新: oldR=5, r=0": "Update r: oldR=5, r=0",
+    "r が 0。g=5, x=0, y=1（0*0 + 5*1 = 5）": "r is 0. g=5, x=0, y=1 (0*0 + 5*1 = 5)",
+    "r の組を初期化: oldR=7, r=7": "Initialize remainder pair: oldR=7, r=7",
+    "r=7 は 0 ではないので続行します": "r=7 is not 0, so continue",
+    "q = floor(oldR / r) = floor(7 / 7) = 1": "q = floor(oldR / r) = floor(7 / 7) = 1",
+    "nextR = oldR - q*r = 7 - 1*7 = 0": "nextR = oldR − q*r = 7 − 1*7 = 0",
+    "r を更新: oldR=7, r=0": "Update r: oldR=7, r=0",
+    "r が 0。g=7, x=0, y=1（7*0 + 7*1 = 7）": "r is 0. g=7, x=0, y=1 (7*0 + 7*1 = 7)"
+  },
+  details: {
+    "拡張ユークリッド互除法: a*x + b*y = gcd(a,b) を満たす (g,x,y) を返す": "Extended Euclidean algorithm: returns (g,x,y) with a*x + b*y = gcd(a,b)"
+  }
+};
