@@ -274,6 +274,14 @@ npx vite preview --base /algo-patterns/
 | `npm run stats` | 図版数・ケース数・実行照合の範囲を数え直し、README と `src/data/verification.ts` を更新する |
 | `npm run stats:check` | 上記の生成物が実データと一致するか検査する（CI） |
 
+## スマートフォンでの学習
+
+320 / 375 / 390 / 768px の主要な学習フローで、横スクロール・タップ対象・回転・ダークモード・再生コントロールを確認しています。
+
+- 自動確認: `e2e/mobile.spec.ts`（Playwright、9 テスト）
+- 改善前後の実測と未対応事項: [docs/mobile-review.md](docs/mobile-review.md)
+- 文中のインラインリンクを除き、独立した操作要素は 24px 以上。長いコードや選択肢は折り返します。
+
 ## 品質保証
 
 出題（解法選択・ステップ予測・穴埋め・計算量・反例・バグ修正）の正しさは、機械的な検証と内容レビューを分けて [docs/quiz-review.md](docs/quiz-review.md) に記録しています。難易度の基準と seed の再現性もそこにまとめています。

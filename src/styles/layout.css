@@ -2382,3 +2382,74 @@
   font-size: 0.75rem;
   color: var(--ink-3);
 }
+
+/* スマートフォン: タップ対象を 24px 以上にし、長いコードを折り返す（#47） */
+@media (max-width: 700px) {
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0.2rem 0.25rem;
+  }
+
+  .footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+  }
+
+  .footer__meta {
+    row-gap: 0.2rem;
+  }
+
+  .map-type,
+  .map-type__swatch {
+    min-height: 28px;
+  }
+
+  main input[type='checkbox'] {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .nc-row__check {
+    min-width: 30px;
+    min-height: 30px;
+  }
+
+  .case-card code,
+  .case-card__example code,
+  .case-card__facts code {
+    overflow-wrap: anywhere;
+  }
+
+  .case-card__example {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 700px) {
+  main input[type='radio'] {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .nc-row__link,
+  .plan-links a,
+  .lesson-actions a,
+  .map-reco a,
+  .prose a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 26px;
+  }
+}
+
+@media (max-width: 700px) {
+  .map-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 32px;
+  }
+}
