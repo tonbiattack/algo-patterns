@@ -1,4 +1,5 @@
 import { usePwaUpdate } from '../lib/pwa';
+import { useLocale } from '../i18n/useLocale';
 
 /**
  * 新しい版が用意できたことを知らせる帯。
@@ -6,12 +7,13 @@ import { usePwaUpdate } from '../lib/pwa';
  */
 export function UpdateBanner() {
   const { ready, apply } = usePwaUpdate();
+  const { locale } = useLocale();
   if (!ready) return null;
   return (
     <div className="update-banner" role="status" aria-live="polite">
-      <span>新しい版があります。再読み込みすると反映されます。</span>
+      <span>{locale === 'en' ? 'A new version is available. Reload to apply it.' : '新しい版があります。再読み込みすると反映されます。'}</span>
       <button type="button" className="button button--solid" onClick={apply}>
-        再読み込み
+        {locale === 'en' ? 'Reload' : '再読み込み'}
       </button>
     </div>
   );

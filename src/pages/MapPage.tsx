@@ -10,11 +10,55 @@ import {
   type RelationType,
 } from '../data/map';
 import { useProgress } from '../hooks/useProgress';
-import { MASTERY_GLYPH, MASTERY_LABEL, masteryFor, recommendNext } from '../data/mastery';
+import { useLocale } from '../i18n/useLocale';
+import { LESSON_EN } from '../i18n/lessons.en';
+import { MASTERY_GLYPH, MASTERY_LABEL, masteryFor, recommendNext, type MasteryState } from '../data/mastery';
 import { dependencyCycles, missingRelationTargets } from '../data/map';
 import { loadReviewStore } from '../data/review';
 
 const TYPE_ORDER: RelationType[] = ['prerequisite', 'application', 'alternative', 'similar'];
+
+const CATEGORY_EN: Record<string, string> = {
+  'array-string': 'Arrays & strings',
+  'search-stack': 'Search & intervals',
+  'graph-tree': 'Graphs & trees',
+  'dp-backtracking': 'Search & DP',
+  bit: 'Bitwise',
+  math: 'Math & number theory',
+};
+
+const REL_LABEL_EN: Record<RelationType, string> = {
+  prerequisite: 'prerequisite',
+  application: 'application',
+  alternative: 'alternative',
+  similar: 'related',
+};
+
+const REL_DESC_EN: Record<RelationType, string> = {
+  prerequisite: 'Read the prerequisite first',
+  application: 'Apply this idea here',
+  alternative: 'Another way to solve the same problem',
+  similar: 'Related lessons that help each other',
+};
+
+const MASTERY_EN: Record<MasteryState, string> = {
+  unseen: 'unseen',
+  reading: 'reading',
+  practicing: 'practicing',
+  mastered: 'mastered',
+  weak: 'weak',
+};
+
+function enEvidence(info: { attempts: number; correct: number; accuracy: number | null; streak: number; lastAt?: string | null; due?: string | null; state: MasteryState }): string[] {
+  const out: string[] = [];
+  if (info.attempts > 0) out.push(`${info.attempts} attempts · ${Math.round((info.accuracy ?? 0) * 100)}% correct`);
+  if (info.streak > 0) out.push(`${info.streak} correct in a row`);
+  if (info.lastAt) out.push(`Last practised ${info.lastAt.slice(0, 10)}`);
+  if (info.due) out.push(`Review due ${info.due.slice(0, 10)}`);
+  if (info.attempts === 0 && info.state === 'reading') out.push('Lesson opened, quiz not tried');
+  if (info.attempts === 0 && info.state === 'unseen') out.push('Not studied yet');
+  return out;
+}
 
 const TYPE_COLOR: Record<RelationType, string> = {
   prerequisite: 'var(--tone-active)',
@@ -124,80 +168,87 @@ export function MapPage() {
   };
 
   const relationCount = (id: string) => edges.filter((edge) => edge.from === id || edge.to === id).length;
+  const { locale } = useLocale();
+  const en = locale === 'en';
+  const tt = (ja: string, enText: string) => (en ? enText : ja);
+  const label = (type: RelationType) => (en ? REL_LABEL_EN[type] : RELATION_LABEL[type]);
+  const masteryLabel = (state: MasteryState) => (en ? MASTERY_EN[state] : MASTERY_LABEL[state]);
+  const lessonTitle = (lesson: { id: string; title: string }) => LESSON_EN[lesson.id]?.title ?? lesson.title;
 
   return (
     <div className="shell">
       <header className="page-head">
-        <h1>教材のつながり</h1>
+        <h1>{tt('教材のつながり', 'How lessons connect')}</h1>
         <p className="page-head__lead">
-          教材を点、考え方の依存を線として並べた。線の種類は「どちらを先に読むか」「どちらへ応用するか」
-          「同じ問題の別解か」を表す。点を選ぶと、その教材から辿れる関係だけが濃くなる。
+          {tt('教材を点、考え方の依存を線として並べた。線の種類は「どちらを先に読むか」「どちらへ応用するか」', 'Each lesson is a point; each dependency, a line. Lines show which lesson comes first, what it applies to,')}
+          {tt('「同じ問題の別解か」を表す。点を選ぶと、その教材から辿れる関係だけが濃くなる。', 'and which lessons are alternative solutions. Select a point to dim everything unrelated to it.')}
         </p>
         <p className="page-head__meta">
-          {LESSONS.length} 図版 · {RELATIONS.length} 本の関係 · 読了 {seen.length} · 練習中 {practicing} · 習得 {mastered}
+          {LESSONS.length}{tt(' 図版 · ', ' lessons · ')}{RELATIONS.length}{tt(' 本の関係 · 読了 ', ' relations · read ')}{seen.length}{tt(' · 練習中 ', ' · practising ')}{practicing}{tt(' · 習得 ', ' · mastered ')}{mastered}
         </p>
       </header>
 
       <section className="map-reco" aria-labelledby="map-reco-heading">
         <div>
-          <h2 className="map-reco__title" id="map-reco-heading">次にやるなら</h2>
+          <h2 className="map-reco__title" id="map-reco-heading">{tt('次にやるなら', 'What to do next')}</h2>
           {recommendation ? (
             <>
-              <p className="map-reco__reason">{recommendation.reason}</p>
+              <p className="map-reco__reason">{en ? 'A foundational lesson you have not read yet.' : recommendation.reason}</p>
               <Link className="btn btn--sm" to={`/lessons/${recommendation.lessonId}`}>
                 {String(LESSON_BY_ID[recommendation.lessonId]?.plate ?? '').padStart(3, '0')}{' '}
-                {LESSON_BY_ID[recommendation.lessonId]?.title ?? recommendation.lessonId} を開く
+                {LESSON_EN[recommendation.lessonId]?.title ?? LESSON_BY_ID[recommendation.lessonId]?.title ?? recommendation.lessonId}{tt(' を開く', '')}
               </Link>
             </>
           ) : (
-            <p className="map-reco__reason">すべての図版を読み終えています。弱点の復習を続けましょう。</p>
+            <p className="map-reco__reason">{tt('すべての図版を読み終えています。弱点の復習を続けましょう。', "You have read every lesson. Keep reviewing your weak spots.")}</p>
           )}
         </div>
         <div>
-          <p className="map-legend__title">理解度の見方</p>
+          <p className="map-legend__title">{tt('理解度の見方', 'Reading the mastery marks')}</p>
           <ul className="map-legend">
             {(Object.keys(MASTERY_LABEL) as Array<keyof typeof MASTERY_LABEL>).map((state) => (
               <li key={state} className={`map-legend__item map-legend__item--${state}`}>
                 <span className="map-legend__glyph" aria-hidden="true">{MASTERY_GLYPH[state]}</span>
-                {MASTERY_LABEL[state]}
+                {masteryLabel(state)}
               </li>
             ))}
           </ul>
-          <p className="chart-note">読了は図版を開いただけ、習得はクイズで連続正解した状態です。</p>
+          <p className="chart-note">{tt('読了は図版を開いただけ、習得はクイズで連続正解した状態です。', 'Read means the lesson was opened; mastered means consecutive correct quiz answers.')}</p>
         </div>
       </section>
       {relationIssues.length > 0 && (
-        <p className="map-reco__warn" role="status">`n          関係データの確認: {relationIssues.join('、')}（相互依存は学習順の提案では無視します）`n        </p>
+        <p className="map-reco__warn" role="status">
+          {tt('関係データの確認: ', 'Relation data check: ')}{relationIssues.join(en ? ', ' : '、')}{tt('（相互依存は学習順の提案では無視します）', ' (cycles are ignored when suggesting an order)')}`n        </p>
       )}
       <section className="section" aria-labelledby="map-controls-heading">
         <div className="section__head">
           <h2 className="section__title" id="map-controls-heading">
-            絞り込み
+            {tt('絞り込み', 'Filter')}
           </h2>
         </div>
         <div className="map-controls">
           <label className="map-control">
-            <span>カテゴリ</span>
+            <span>{tt('カテゴリ', 'Category')}</span>
             <select value={category} onChange={(event) => setCategory(event.target.value)}>
-              <option value="all">すべて</option>
+              <option value="all">{tt('すべて', 'All')}</option>
               {CATEGORIES.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.label}
+                  {en ? CATEGORY_EN[item.id] ?? item.label : item.label}
                 </option>
               ))}
             </select>
           </label>
           <label className="map-control">
-            <span>検索</span>
+            <span>{tt('検索', 'Search')}</span>
             <input
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="教材名・パターン・タグ"
+              placeholder={tt('教材名・パターン・タグ', 'Lesson, pattern, or tag')}
             />
           </label>
           <fieldset className="map-types">
-            <legend>線の種類</legend>
+            <legend>{tt('線の種類', 'Line types')}</legend>
             {TYPE_ORDER.map((type) => (
               <label key={type} className="map-type">
                 <input
@@ -206,25 +257,25 @@ export function MapPage() {
                   onChange={() => toggleType(type)}
                 />
                 <span className="map-type__swatch" style={{ background: TYPE_COLOR[type] }} />
-                {RELATION_LABEL[type]}
+                {label(type)}
               </label>
             ))}
           </fieldset>
         </div>
         <p className="chart-note">
-          {RELATION_DESCRIPTION.prerequisite}。矢印の向きは「前提 → 使う側」「使う側 → 応用先」の順。
-          類似は教材の関連リンクからも自動で補っている。
+          {en ? REL_DESC_EN.prerequisite : RELATION_DESCRIPTION.prerequisite}{tt('。矢印の向きは「前提 → 使う側」「使う側 → 応用先」の順。', '. Arrows point from prerequisite to user, then from user to application.')}
+          {tt('類似は教材の関連リンクからも自動で補っている。', 'Related lines are also filled in from each lesson’s links.')}
         </p>
       </section>
 
       <section className="section map-section" aria-labelledby="map-graph-heading">
         <div className="section__head">
           <h2 className="section__title" id="map-graph-heading">
-            全体マップ
+            {tt('全体マップ', 'Full map')}
           </h2>
           {selectedLesson && (
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => setSelected(null)}>
-              選択を解除
+              {tt('選択を解除', 'Clear selection')}
             </button>
           )}
         </div>
@@ -234,7 +285,7 @@ export function MapPage() {
             className="map"
             viewBox={`0 0 ${width} ${height}`}
             role="group"
-            aria-label="教材のつながりを表したマップ。点を選ぶと関係を表示します。"
+            aria-label={tt('教材のつながりを表したマップ。点を選ぶと関係を表示します。', 'A map of how lessons connect. Select a point to see its relations.')}
             style={{ minWidth: Math.min(width, 1100) }}
           >
             {columns.map((column, columnIndex) => (
@@ -244,7 +295,7 @@ export function MapPage() {
                 y={16}
                 className="map__column-label"
               >
-                {column.category.label}（{column.lessons.length}）
+                {en ? CATEGORY_EN[column.category.id] ?? column.category.label : column.category.label}（{column.lessons.length}）
               </text>
             ))}
 
@@ -300,7 +351,7 @@ export function MapPage() {
                   />
                   <text x={6} y={14} className="map__node-glyph" aria-hidden="true">{MASTERY_GLYPH[info.state]}</text>
                   <text x={18} y={14} className="map__node-label">
-                    {String(lesson.plate).padStart(3, '0')} {lesson.title.length > 14 ? `${lesson.title.slice(0, 14)}…` : lesson.title}
+                    {String(lesson.plate).padStart(3, '0')} {(() => { const t = lessonTitle(lesson); return t.length > 14 ? `${t.slice(0, 14)}…` : t; })()}
                   </text>
                   {relationCount(lesson.id) > 0 && (
                     <text x={NODE_W - 4} y={14} textAnchor="end" className="map__node-count">
@@ -313,7 +364,7 @@ export function MapPage() {
           </svg>
         </div>
 
-        <ul className="map-mobile-list" aria-label="教材の一覧（関係つき）">
+        <ul className="map-mobile-list" aria-label={tt('教材の一覧（関係つき）', 'Lessons with relations')}>
           {LESSONS.filter((lesson) => visible(lesson.id)).map((lesson) => (
             <li key={lesson.id}>
               <button
@@ -323,15 +374,15 @@ export function MapPage() {
                 onClick={() => setSelected(lesson.id)}
               >
                 <span>
-                  {String(lesson.plate).padStart(3, '0')} {lesson.title}
+                  {String(lesson.plate).padStart(3, '0')} {lessonTitle(lesson)}
                 </span>
                 <span className="map-mobile-item__state">
                   <span aria-hidden="true">
                     {MASTERY_GLYPH[(mastery.get(lesson.id) ?? masteryFor(lesson.id, seenSet, cards)).state]}
                   </span>{' '}
-                  {MASTERY_LABEL[(mastery.get(lesson.id) ?? masteryFor(lesson.id, seenSet, cards)).state]}
+                  {masteryLabel((mastery.get(lesson.id) ?? masteryFor(lesson.id, seenSet, cards)).state)}
                 </span>
-                <span className="cell-note">関係 {relationCount(lesson.id)} 本</span>
+                <span className="cell-note">{tt('関係', 'relations')} {relationCount(lesson.id)}</span>
               </button>
             </li>
           ))}
@@ -341,7 +392,7 @@ export function MapPage() {
       <section className="section" aria-labelledby="map-detail-heading">
         <div className="section__head">
           <h2 className="section__title" id="map-detail-heading">
-            {selectedLesson ? '選んだ教材の関係' : '点を選ぶと関係を表示します'}
+            {en ? (selectedLesson ? 'Relations of the selected lesson' : 'Select a point to see its relations') : selectedLesson ? '選んだ教材の関係' : '点を選ぶと関係を表示します'}
           </h2>
         </div>
 
@@ -349,17 +400,17 @@ export function MapPage() {
           <div className="map-detail">
             <p className="map-detail__title">
               <Link to={`/lessons/${selectedLesson.id}`}>
-                {String(selectedLesson.plate).padStart(3, '0')} {selectedLesson.title}
+                {String(selectedLesson.plate).padStart(3, '0')} {lessonTitle(selectedLesson)}
               </Link>
               {selectedInfo && (
                 <span className={`map-detail__state map-detail__state--${selectedInfo.state}`}>
                   <span aria-hidden="true">{MASTERY_GLYPH[selectedInfo.state]}</span>{' '}
-                  {MASTERY_LABEL[selectedInfo.state]}
+                  {masteryLabel(selectedInfo.state)}
                 </span>
               )}
             </p>
             {selectedInfo && (
-              <p className="map-detail__evidence">{selectedInfo.evidence.join(' ・ ')}</p>
+              <p className="map-detail__evidence">{(en ? enEvidence(selectedInfo) : selectedInfo.evidence).join(en ? ' · ' : ' ・ ')}</p>
             )}
             {TYPE_ORDER.map((type) => {
               const items = focus.filter((item) => item.type === type);
@@ -368,14 +419,14 @@ export function MapPage() {
                 <div className="map-group" key={type}>
                   <h3>
                     <span className="map-type__swatch" style={{ background: TYPE_COLOR[type] }} />
-                    {RELATION_LABEL[type]}
+                    {label(type)}
                   </h3>
                   <ul>
                     {items.map((item) => (
                       <li key={`${item.type}-${item.lesson.id}`}>
                         {item.direction === 'in' ? '← ' : '→ '}
                         <Link to={`/lessons/${item.lesson.id}`}>
-                          {String(item.lesson.plate).padStart(3, '0')} {item.lesson.title}
+                          {String(item.lesson.plate).padStart(3, '0')} {lessonTitle(item.lesson)}
                         </Link>
                       </li>
                     ))}
@@ -383,11 +434,11 @@ export function MapPage() {
                 </div>
               );
             })}
-            {focus.length === 0 && <p className="chart-note">この教材には、まだ関係が登録されていません。</p>}
+            {focus.length === 0 && <p className="chart-note">{tt('この教材には、まだ関係が登録されていません。', 'No relations are registered for this lesson yet.')}</p>}
           </div>
         ) : (
           <p className="chart-note">
-            マップの点、またはスマートフォンでは下の一覧から教材を選んでください。関係のない教材は表示されません。
+            {tt('マップの点、またはスマートフォンでは下の一覧から教材を選んでください。関係のない教材は表示されません。', 'Select a point on the map, or a lesson from the list on a phone. Unrelated lessons are hidden.')}
           </p>
         )}
       </section>

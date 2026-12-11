@@ -1,5 +1,11 @@
 import type { CategoryId, Lang } from '../engine/lesson';
-import { LESSONS } from '../lessons';
+import { LESSONS } from '../lessons'
+import type { Locale } from '../i18n'
+import { LESSON_EN } from '../i18n/lessons.en'
+
+function noteOf(lessonId: string, note: string, locale: Locale): string {
+  return locale === 'en' ? LESSON_EN[lessonId]?.steps?.[note] ?? note : note
+};
 
 export interface FillQuestion {
   id: string;
@@ -79,7 +85,7 @@ function intersects(a: string[], b: string[]): boolean {
   return a.some((value) => b.includes(value));
 }
 
-export function buildFillQuestions(seed: number): FillQuestion[] {
+export function buildFillQuestions(seed: number, locale: Locale = 'ja'): FillQuestion[] {
   const rng = mulberry32(seed);
   const questions: FillQuestion[] = [];
 
@@ -131,10 +137,13 @@ export function buildFillQuestions(seed: number): FillQuestion[] {
           language,
           code: lesson.code[language],
           blankLine: picked.step.line,
-          prompt: '空欄に入る行はどれですか？',
+          prompt: locale === 'en' ? 'Which line goes in the blank?' : '空欄に入る行はどれですか？',
           choices: values,
           correct,
-          explanation: `「${answerText}」が入ります。${picked.step.note}。${lesson.insight}`,
+          explanation:
+            locale === 'en'
+              ? `“${answerText}” goes here. ${noteOf(lesson.id, picked.step.note, locale)}`
+              : `「${answerText}」が入ります。${picked.step.note}。${lesson.insight}`,
           stepIndex: picked.index,
         });
         produced += 1;

@@ -7,11 +7,13 @@ import {
   readTour,
   tourPosition,
 } from '../lib/tour'
+import { useLocale } from '../i18n/useLocale'
 
 type Box = { x: number; y: number; w: number; h: number }
 
 export function TourOverlay() {
   const navigate = useNavigate()
+  const { locale } = useLocale();
   const location = useLocation()
   const [status, setStatus] = useState<'idle' | 'active' | 'done' | 'skipped'>(() =>
     typeof window === 'undefined'
@@ -117,21 +119,21 @@ export function TourOverlay() {
         <p className="tour__body">{step.body}</p>
         <div className="tour__actions">
           <button type="button" className="btn btn--ghost btn--sm" onClick={skip}>
-            あとで見る
+            {locale === 'en' ? 'Later' : 'あとで見る'}
           </button>
           <span className="tour__gap" />
           {index > 0 && (
             <button type="button" className="btn btn--ghost btn--sm" onClick={() => go(index - 1)}>
-              戻る
+              {locale === 'en' ? 'Back' : '戻る'}
             </button>
           )}
           {index < TOUR_STEPS.length - 1 ? (
             <button type="button" className="btn btn--sm" onClick={() => go(index + 1)}>
-              次へ
+              {locale === 'en' ? 'Next' : '次へ'}
             </button>
           ) : (
             <button type="button" className="btn btn--sm" onClick={finish}>
-              はじめる
+              {locale === 'en' ? 'Start' : 'はじめる'}
             </button>
           )}
         </div>

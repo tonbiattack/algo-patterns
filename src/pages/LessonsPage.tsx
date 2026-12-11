@@ -90,7 +90,7 @@ export function LessonsPage() {
             aria-pressed={category === 'all'}
             onClick={() => setCategory('all')}
           >
-            すべて
+            {locale === 'en' ? 'All' : 'すべて'}
           </button>
           {CATEGORIES.map((item) => (
             <button
@@ -105,7 +105,7 @@ export function LessonsPage() {
             </button>
           ))}
 
-          <div className="seg" role="group" aria-label="難易度で絞り込む">
+          <div className="seg" role="group" aria-label={locale === 'en' ? 'Filter by difficulty' : '難易度で絞り込む'}>
             <button
               type="button"
               aria-pressed={difficulty === 'all'}
@@ -137,7 +137,7 @@ export function LessonsPage() {
         <div className="empty">
           <p>{t("lessons.empty")}</p>
           <button type="button" className="btn btn--ghost btn--sm" onClick={clear}>
-            絞り込みを解除
+            {locale === 'en' ? 'Clear filters' : '絞り込みを解除'}
           </button>
         </div>
       )}

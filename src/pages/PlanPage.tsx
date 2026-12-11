@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { LESSONS } from '../lessons'
+import { LESSON_EN } from '../i18n/lessons.en'
+import { useLocale } from '../i18n/useLocale'
 import { dateKey } from '../data/daily'
 import {
   DAILY_OPTIONS,
@@ -37,6 +39,9 @@ function readState(): { plan: StudyPlan; time: StudyTimeStore } {
 export function PlanPage() {
   const [{ plan, time }, setState] = useState(readState)
   const summary = studySummary(time, plan, TODAY)
+  const { locale } = useLocale()
+  const en = locale === 'en'
+  const tt = (ja: string, enText: string) => (en ? enText : ja)
   const week = lastSevenDays(time, plan, TODAY)
 
   const refresh = useCallback(() => {
@@ -77,21 +82,21 @@ export function PlanPage() {
   return (
     <div className="shell">
       <header className="page-head">
-        <p className="page-head__kicker">無理のない目安</p>
-        <h1 className="page-head__title">学習の目安と目標</h1>
+        <p className="page-head__kicker">{tt('無理のない目安', 'A realistic target')}</p>
+        <h1 className="page-head__title">{tt('学習の目安と目標', 'Study time and goals')}</h1>
         <p className="page-head__lead">
-          1 日にどれくらい読むかを決めておくと、続けるかどうかの判断ができる。目標は端末内にだけ保存し、
-          未達成を責める通知は出さない。
+          {tt('1 日にどれくらい読むかを決めておくと、続けるかどうかの判断ができる。目標は端末内にだけ保存し、', 'A daily target tells you whether to keep going. It is saved on this device only, and')}
+          {tt('未達成を責める通知は出さない。', 'you never get a guilt-tripping notification.')}
         </p>
       </header>
 
       <section className="plan-settings" aria-labelledby="plan-settings-title">
         <h2 className="plan-settings__title" id="plan-settings-title">
-          目標
+          {tt('目標', 'Goal')}
         </h2>
         <div className="plan-fields">
           <label className="plan-field">
-            <span className="plan-field__label">1 日の目安</span>
+            <span className="plan-field__label">{tt('1 日の目安', 'Daily target')}</span>
             <select
               className="plan-field__select"
               value={plan.dailyMinutes}
@@ -104,13 +109,13 @@ export function PlanPage() {
             >
               {DAILY_OPTIONS.map((minutes) => (
                 <option key={minutes} value={minutes}>
-                  {minutes === 0 ? '設定しない' : `${minutes} 分`}
+                  {minutes === 0 ? tt('設定しない', 'Not set') : en ? `${minutes} min` : `${minutes} 分`}
                 </option>
               ))}
             </select>
           </label>
           <label className="plan-field">
-            <span className="plan-field__label">週に学ぶ日数</span>
+            <span className="plan-field__label">{tt('週に学ぶ日数', 'Study days per week')}</span>
             <select
               className="plan-field__select"
               value={plan.weeklyDays}
@@ -120,25 +125,25 @@ export function PlanPage() {
             >
               {WEEKLY_OPTIONS.map((days) => (
                 <option key={days} value={days}>
-                  {days === 0 ? '設定しない' : `${days} 日`}
+                  {days === 0 ? tt('設定しない', 'Not set') : en ? `${days} days` : `${days} 日`}
                 </option>
               ))}
             </select>
           </label>
         </div>
         <p className="plan-settings__note">
-          目標なしでも使えます。時間は表示中のタブで操作があった分だけを記録し、放置した時間は含めません。
+          {tt('目標なしでも使えます。時間は表示中のタブで操作があった分だけを記録し、放置した時間は含めません。', 'It works without a goal. Only time in the visible tab counts; idle time is excluded.')}
         </p>
       </section>
 
       <section className="plan-progress" aria-labelledby="plan-today-title">
         <div className="plan-progress__head">
           <h2 className="plan-progress__title" id="plan-today-title">
-            今日（{TODAY}）
+            {tt('今日', 'Today')}（{TODAY}）
           </h2>
           {plan.dailyMinutes > 0 && (
             <span className="plan-progress__goal">
-              目標 {plan.dailyMinutes} 分
+              {en ? `Target ${plan.dailyMinutes} min` : `目標 ${plan.dailyMinutes} 分`}
             </span>
           )}
         </div>
@@ -151,19 +156,19 @@ export function PlanPage() {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={summary.percent}
-              aria-label="今日の学習時間"
+              aria-label={tt('今日の学習時間', 'Study time today')}
             />
           </div>
         ) : null}
         <p className="plan-progress__time">
-          <strong>{summary.todayMinutes}</strong> 分
+          <strong>{summary.todayMinutes}</strong>{tt(' 分', ' min')}
           {plan.dailyMinutes > 0 && (
             <span className="plan-progress__pct">
-              （目安の {summary.percent}%）
+              {en ? ` (${summary.percent}% of target)` : `（目安の ${summary.percent}%）`}
             </span>
           )}
           <span className="plan-progress__hint">
-            推定ではなく、この端末で測った時間です。
+            {tt('推定ではなく、この端末で測った時間です。', 'Measured on this device, not estimated.')}
           </span>
         </p>
       </section>
@@ -171,11 +176,11 @@ export function PlanPage() {
       <section className="plan-week" aria-labelledby="plan-week-title">
         <div className="plan-progress__head">
           <h2 className="plan-progress__title" id="plan-week-title">
-            直近 7 日
+            {tt('直近 7 日', 'Last 7 days')}
           </h2>
           {summary.weekCounts && (
             <span className="plan-progress__goal">
-              {summary.activeDays} / {summary.weeklyGoal} 日
+              {summary.activeDays} / {summary.weeklyGoal}{tt(' 日', ' days')}
             </span>
           )}
         </div>
@@ -199,24 +204,24 @@ export function PlanPage() {
                   }}
                 />
               </span>
-              <span className="plan-day__minutes">{day.minutes}分</span>
+              <span className="plan-day__minutes">{day.minutes}{tt('分', ' min')}</span>
             </li>
           ))}
         </ol>
         <p className="plan-settings__note">
-          数字は目安です。読む速さも前提知識も人それぞれなので、達成できなくても記録は消しません。
+          {tt('数字は目安です。読む速さも前提知識も人それぞれなので、達成できなくても記録は消しません。', 'These numbers are guides. Reading speed and background vary, so falling short never erases your record.')}
         </p>
         <button type="button" className="plan-reset" onClick={resetTime}>
-          測定した時間を消す
+          {tt('測定した時間を消す', 'Clear measured time')}
         </button>
       </section>
 
       <section className="plan-estimate" aria-labelledby="plan-estimate-title">
         <h2 className="plan-progress__title" id="plan-estimate-title">
-          教材 1 枚の目安
+          {tt('教材 1 枚の目安', 'Time per lesson')}
         </h2>
         <p className="plan-settings__note">
-          難易度から計算した推定値です。実測タイマーとは別に表示しています。
+          {tt('難易度から計算した推定値です。実測タイマーとは別に表示しています。', 'Estimated from difficulty and shown separately from the measured timer.')}
         </p>
         <ul className="plan-estimate__list">
           {samples.map((lesson) => (
@@ -225,9 +230,9 @@ export function PlanPage() {
                 <span className="plan-estimate__plate">
                   {String(lesson.plate).padStart(3, '0')}
                 </span>
-                <span className="plan-estimate__title">{lesson.title}</span>
+                <span className="plan-estimate__title">{LESSON_EN[lesson.id]?.title ?? lesson.title}</span>
                 <span className="plan-estimate__minutes">
-                  {estimateLessonMinutes(lesson)} 分
+                  {estimateLessonMinutes(lesson)}{tt(' 分', ' min')}
                 </span>
               </Link>
             </li>
@@ -235,11 +240,11 @@ export function PlanPage() {
         </ul>
       </section>
 
-      <section className="plan-links" aria-label="関連するページ">
-        <Link to="/review">復習する</Link>
-        <Link to="/daily">今日のデイリー</Link>
-        <Link to="/export">学習データを書き出す</Link>
-        <Link to="/history">学習履歴</Link>
+      <section className="plan-links" aria-label={tt('関連するページ', 'Related pages')}>
+        <Link to="/review">{tt('復習する', 'Review')}</Link>
+        <Link to="/daily">{tt('今日のデイリー', "Today's daily")}</Link>
+        <Link to="/export">{tt('学習データを書き出す', 'Export study data')}</Link>
+        <Link to="/history">{tt('学習履歴', 'History')}</Link>
       </section>
     </div>
   )

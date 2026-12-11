@@ -2,10 +2,19 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CodePane } from '../components/CodePane';
 import { getLesson } from '../lessons';
-import { buildStepQuestions, STEP_KIND_LABEL, type StepQuestion } from '../data/step-quiz';
+import { buildStepQuestions, STEP_KIND_LABEL, type StepQuestion, type StepQuestionKind } from '../data/step-quiz';
 import { useReview } from '../hooks/useReview';
+import { useLocale } from '../i18n/useLocale';
+import { LESSON_EN } from '../i18n/lessons.en';
 
 const KEYS = ['A', 'B', 'C', 'D'];
+
+const KIND_LABEL_EN: Record<StepQuestionKind, string> = {
+  'next-line': 'Next line',
+  'var-change': 'Variable change',
+  'final-output': 'Final output',
+  'step-count': 'Step count',
+};
 
 function readSeed(search: string): number {
   const value = Number(new URLSearchParams(search).get('seed'));
@@ -19,7 +28,8 @@ export function StepQuizPage() {
 
 function StepQuizSession({ seed }: { seed: number }) {
   const navigate = useNavigate();
-  const [questions] = useState<StepQuestion[]>(() => buildStepQuestions(seed));
+  const { locale, t } = useLocale();
+  const [questions] = useState<StepQuestion[]>(() => buildStepQuestions(seed, locale));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const { record } = useReview();
@@ -42,7 +52,7 @@ function StepQuizSession({ seed }: { seed: number }) {
     record({
       questionId: `steps:${question.id}`,
       lessonId: question.lessonId,
-      category: "ステップ予測",
+      category: 'ステップ予測',
       correct: value === question.answer,
       variant: String(seed),
     });
@@ -63,30 +73,38 @@ function StepQuizSession({ seed }: { seed: number }) {
     navigate(`/quiz/steps?seed=${nextSeed}`);
   }
 
+  function lessonTitle(id: string, fallback: string) {
+    return (locale === 'en' ? LESSON_EN[id]?.title : undefined) ?? fallback;
+  }
+
+  function note(id: string, raw: string) {
+    return (locale === 'en' ? LESSON_EN[id]?.steps?.[raw] : undefined) ?? raw;
+  }
+
   if (finished || !question) {
     const score = answers.filter(Boolean).length;
     return (
       <div className="shell">
         <div className="quiz">
           <div className="quiz-result">
-            <p className="eyebrow">結果</p>
+            <p className="eyebrow">{t('quiz.result')}</p>
             <h1>
-              {score} / {total} 問正解
+              {score} / {total} {t('quiz.scoreSuffix')}
             </h1>
-            <p>{score === total ? '全問正解です。トレースの流れを完全に追えています。' : '誤答は、答え合わせで示したステップを教材でもう一度たどると定着します。'}</p>
+            <p>{score === total ? t('steps.perfect') : t('steps.imperfect')}</p>
             <div className="quiz-result__actions">
               <button type="button" className="btn" onClick={() => restart(seed)}>
-                同じ seed でもう一度
+                {t('steps.sameSeed')}
               </button>
               <button type="button" className="btn" onClick={() => restart(seed + 1)}>
-                別の問題（seed {seed + 1}）
+                {t('steps.anotherSeed')}（seed {seed + 1}）
               </button>
             </div>
             <nav className="quiz-result__links">
-              <Link to="/lessons">図鑑へ</Link>
-              <Link to="/quiz">解法選択クイズへ</Link>
-              <Link to="/quiz/complexity">計算量クイズへ</Link>
-              <Link to="/quiz/random">ランダム出題へ</Link>
+              <Link to="/lessons">{t('quiz.seeAtlas')}</Link>
+              <Link to="/quiz">{t('quiz.title')}</Link>
+              <Link to="/quiz/complexity">{t('quiz.linkComplexity')}</Link>
+              <Link to="/quiz/random">{t('quiz.linkRandom')}</Link>
             </nav>
           </div>
         </div>
@@ -99,13 +117,14 @@ function StepQuizSession({ seed }: { seed: number }) {
   const revealLine = lesson
     ? lesson.run(lesson.presets[0]?.input ?? lesson.defaultInput).steps[question.revealStep]?.line
     : undefined;
+  const kindLabel = locale === 'en' ? KIND_LABEL_EN[question.kind] : STEP_KIND_LABEL[question.kind];
 
   return (
     <div className="shell">
       <div className="quiz">
         <header className="page-head">
-          <p className="eyebrow">練習 · ステップ予測</p>
-          <h1>次の一手を読む</h1>
+          <p className="eyebrow">{t('steps.eyebrow')}</p>
+          <h1>{t('steps.title')}</h1>
           <div className="quiz-progress">
             <span>
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
@@ -118,12 +137,16 @@ function StepQuizSession({ seed }: { seed: number }) {
 
         <div className="quiz-card">
           <div className="complexity-badges">
-            <span className="chip">{STEP_KIND_LABEL[question.kind]}</span>
-            {lesson ? <span className="cell-note">{lesson.title}</span> : null}
+            <span className="chip">{kindLabel}</span>
+            {lesson ? <span className="cell-note">{lessonTitle(lesson.id, lesson.title)}</span> : null}
           </div>
 
           {lesson ? <CodePane code={lesson.code} activeLine={step?.line} syncLessonId={lesson.id} /> : null}
-          {step ? <p className="quiz-context">いまは {step.line} 行目: {step.note}</p> : null}
+          {step ? (
+            <p className="quiz-context">
+              {t('steps.context')} {step.line} {t('steps.lineSuffix')} {note(lesson?.id ?? '', step.note)}
+            </p>
+          ) : null}
 
           <h2 className="quiz-prompt">{question.prompt}</h2>
 
@@ -156,18 +179,18 @@ function StepQuizSession({ seed }: { seed: number }) {
           {answered && (
             <div className="quiz-feedback" data-correct={correct}>
               <span className="quiz-feedback__verdict">
-                {correct ? '正解' : '不正解'} — 答えは {KEYS[question.answer]}
+                {correct ? t('quiz.correct') : t('quiz.wrong')} {t('quiz.answerIs')} {KEYS[question.answer]}
               </span>
               <p>{question.explanation}</p>
               {lesson && revealLine ? (
                 <p className="quiz-reveal">
-                  次のステップは {revealLine} 行目です。
-                  <Link to={`/lessons/${lesson.id}?step=${question.revealStep + 1}`}>このステップから教材で見る</Link>
+                  {t('steps.revealPrefix')} {revealLine} {t('steps.revealSuffix')}
+                  <Link to={`/lessons/${lesson.id}?step=${question.revealStep + 1}`}>{t('steps.openLesson')}</Link>
                 </p>
               ) : null}
               <div className="quiz-result__actions">
                 <button type="button" className="btn" onClick={next}>
-                  {index + 1 >= total ? '結果を見る' : '次の問題'} →
+                  {index + 1 >= total ? t('quiz.seeResult') : t('quiz.next')} →
                 </button>
               </div>
             </div>
@@ -177,7 +200,3 @@ function StepQuizSession({ seed }: { seed: number }) {
     </div>
   );
 }
-
-
-
-

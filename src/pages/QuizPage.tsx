@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { useLocale } from "../i18n/useLocale";
 import { Link } from "react-router-dom";
-import { QUIZ } from "../data/quiz";
+import { QUIZ, type QuizItem } from "../data/quiz";
+import { localizeSelectItem } from "../i18n/quiz/localize";
+import { LESSON_EN } from "../i18n/lessons.en";
 import { getLesson } from "../lessons";
 import { useProgress } from "../hooks/useProgress";
 import { useReview } from "../hooks/useReview";
@@ -10,8 +12,8 @@ import { RichText } from "../components/RichText";
 
 const KEYS = ["A", "B", "C", "D"];
 
-function scoreOf(answers: (number | null)[]) {
-  return QUIZ.reduce(
+function scoreOf(items: QuizItem[], answers: (number | null)[]) {
+  return items.reduce(
     (total, quiz, i) => total + (answers[i] === quiz.answer ? 1 : 0),
     0,
   );
@@ -19,15 +21,16 @@ function scoreOf(answers: (number | null)[]) {
 
 export function QuizPage() {
   const { locale, t } = useLocale();
+  const items = locale === "en" ? QUIZ.map(localizeSelectItem) : QUIZ;
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<(number | null)[]>(() =>
-    QUIZ.map(() => null),
+    items.map(() => null),
   );
   const [finished, setFinished] = useState(false);
   const { recordQuiz } = useProgress();
   const { record } = useReview();
 
-  const item = QUIZ[index];
+  const item = items[index];
   const picked = answers[index];
   const answered = picked !== null;
   const correct = picked === item.answer;
@@ -47,48 +50,52 @@ export function QuizPage() {
   };
 
   const advance = () => {
-    if (index < QUIZ.length - 1) {
+    if (index < items.length - 1) {
       setIndex(index + 1);
       return;
     }
-    recordQuiz("pattern-selection", scoreOf(answers), QUIZ.length);
+    recordQuiz("pattern-selection", scoreOf(items, answers), items.length);
     setFinished(true);
   };
 
   const skip = () => {
-    if (index < QUIZ.length - 1) {
+    if (index < items.length - 1) {
       setIndex(index + 1);
       return;
     }
-    recordQuiz("pattern-selection", scoreOf(answers), QUIZ.length);
+    recordQuiz("pattern-selection", scoreOf(items, answers), items.length);
     setFinished(true);
   };
 
   const restart = () => {
-    setAnswers(QUIZ.map(() => null));
+    setAnswers(items.map(() => null));
     setIndex(0);
     setFinished(false);
   };
 
+  const titleOf = (id: string, fallback: string) => {
+    const lesson = getLesson(id);
+    if (!lesson) return fallback;
+    return locale === "en" ? (LESSON_EN[id]?.title ?? lesson.title) : lesson.title;
+  };
+
   if (finished) {
-    const score = scoreOf(answers);
+    const score = scoreOf(items, answers);
     return (
       <div className="shell">
         <div className="quiz">
           <header className="page-head">
-            <h1>結果</h1>
+            <h1>{t("quiz.result")}</h1>
           </header>
           <div className="quiz-result">
             <p className="quiz-result__score">
-              {score} <small>/ {QUIZ.length} 問正解</small>
+              {score} <small>/ {items.length} {t("quiz.scoreSuffix")}</small>
             </p>
             <p className="quiz-context">
-              {score === QUIZ.length
-                ? "全問正解。次は、それぞれの型が「どんな制約で破れるか」を図版で確かめると、判断が安定する。"
-                : "間違えた問題は、正解の理由だけでなく「なぜ他の型ではだめか」まで説明できると、初見の問題でも選べるようになる。"}
+              {score === items.length ? t("quiz.perfect") : t("quiz.imperfect")}
             </p>
             <ul className="quiz-review">
-              {QUIZ.map((quiz, i) => {
+              {items.map((quiz, i) => {
                 const ok = answers[i] === quiz.answer;
                 const lesson = getLesson(quiz.lessonId);
                 return (
@@ -98,12 +105,16 @@ export function QuizPage() {
                     </span>
                     <span>
                       {lesson ? (
-                        <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
+                        <Link to={`/lessons/${lesson.id}`}>
+                          {titleOf(lesson.id, lesson.title)}
+                        </Link>
                       ) : (
                         quiz.prompt.slice(0, 40) + "…"
                       )}
                       {" — "}
-                      正解は「{quiz.options[quiz.answer]}」
+                      {t("quiz.answerPrefix")}
+                      {quiz.options[quiz.answer]}
+                      {t("quiz.answerSuffix")}
                     </span>
                   </li>
                 );
@@ -111,35 +122,35 @@ export function QuizPage() {
             </ul>
             <div className="quiz-actions">
               <button type="button" className="btn" onClick={restart}>
-                もう一度解く
+                {t("quiz.retry")}
               </button>
               <Link className="btn btn--ghost" to="/lessons">
-                図鑑で確認する <ArrowRight size={14} />
+                {t("quiz.seeAtlas")} <ArrowRight size={14} />
               </Link>
               <Link className="btn btn--ghost" to="/quiz/random">
-                条件から選ぶランダム出題 <ArrowRight size={14} />
+                {t("quiz.linkRandom")} <ArrowRight size={14} />
               </Link>
               <Link className="btn btn--ghost" to="/quiz/complexity">
-                コードから計算量を読む <ArrowRight size={14} />
+                {t("quiz.linkComplexity")} <ArrowRight size={14} />
               </Link>
               <Link className="btn btn--ghost" to="/quiz/steps">
-                ステップを予測する <ArrowRight size={14} />
+                {t("quiz.linkSteps")} <ArrowRight size={14} />
               </Link>
               <Link className="btn btn--ghost" to="/quiz/fill">
-                コードの要所を埋める <ArrowRight size={14} />
+                {t("quiz.linkFill")} <ArrowRight size={14} />
               </Link>
               <Link className="btn btn--ghost" to="/quiz/counterexample">
-                前提が崩れる入力を探す <ArrowRight size={14} />
+                {t("quiz.linkCounter")} <ArrowRight size={14} />
               </Link>
               <Link className="btn btn--ghost" to="/quiz/bugs">
-                バグを直す <ArrowRight size={14} />
+                {t("quiz.linkBugs")} <ArrowRight size={14} />
               </Link>
             </div>
           </div>
           <nav className="breadcrumbs" style={{ marginTop: "2rem" }}>
             <Link to="/lessons">
               <ChevronLeft size={13} style={{ verticalAlign: "-2px" }} />{" "}
-              図鑑の一覧へ
+              {t("quiz.backAtlas")}
             </Link>
           </nav>
         </div>
@@ -154,17 +165,17 @@ export function QuizPage() {
       <div className="quiz">
         <header className="page-head">
           <h1>{t("quiz.title")}</h1>
-                    <p className="page-head__lead">{t("quiz.lead")}</p>
+          <p className="page-head__lead">{t("quiz.lead")}</p>
           {locale === "en" ? <p className="i18n-notice">{t("quiz.notice")}</p> : null}
           <div className="quiz-progress">
             <span>
               {String(index + 1).padStart(2, "0")} /{" "}
-              {String(QUIZ.length).padStart(2, "0")}
+              {String(items.length).padStart(2, "0")}
             </span>
             <span className="quiz-bar" aria-hidden="true">
               <span
                 style={{
-                  width: `${((index + (answered ? 1 : 0)) / QUIZ.length) * 100}%`,
+                  width: `${((index + (answered ? 1 : 0)) / items.length) * 100}%`,
                 }}
               />
             </span>
@@ -174,7 +185,7 @@ export function QuizPage() {
         <div className="quiz-card">
           <h2 className="quiz-prompt">{item.prompt}</h2>
           <div className="quiz-context">
-            手がかり:{" "}
+            {t("quiz.clues")}{" "}
             {item.clues.map((clue, i) => (
               <span key={clue}>
                 {i > 0 ? " / " : ""}
@@ -212,20 +223,24 @@ export function QuizPage() {
           {answered ? (
             <div className="quiz-feedback" data-correct={correct}>
               <span className="quiz-feedback__verdict">
-                {correct ? "正解" : "不正解"} — 正解は {KEYS[item.answer]}
+                {correct ? t("quiz.correct") : t("quiz.wrong")}
+                {t("quiz.answerIs")} {KEYS[item.answer]}
               </span>
               <p>
                 <RichText text={item.explanation} />
               </p>
               {item.alternative ? (
                 <p>
-                  <strong>別解の条件:</strong>{" "}
+                  <strong>{t("quiz.alternative")}</strong>{" "}
                   <RichText text={item.alternative} />
                 </p>
               ) : null}
               {lesson ? (
                 <p>
-                  図版: <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link>
+                  {t("quiz.figure")}{" "}
+                  <Link to={`/lessons/${lesson.id}`}>
+                    {titleOf(lesson.id, lesson.title)}
+                  </Link>
                 </p>
               ) : null}
             </div>
@@ -234,12 +249,14 @@ export function QuizPage() {
           <div className="quiz-actions">
             {answered ? (
               <button type="button" className="btn" onClick={advance}>
-                {index < QUIZ.length - 1 ? "次の問題" : "結果を見る"}{" "}
+                {index < items.length - 1
+                  ? t("quiz.next")
+                  : t("quiz.seeResult")}{" "}
                 <ArrowRight size={14} />
               </button>
             ) : (
               <button type="button" className="btn btn--ghost" onClick={skip}>
-                この問題を飛ばす
+                {t("quiz.skip")}
               </button>
             )}
           </div>
@@ -248,10 +265,11 @@ export function QuizPage() {
         <nav className="breadcrumbs" style={{ marginTop: "2rem" }}>
           <Link to="/lessons">
             <ChevronLeft size={13} style={{ verticalAlign: "-2px" }} />{" "}
-            図鑑の一覧へ
+            {t("quiz.backAtlas")}
           </Link>
         </nav>
       </div>
     </div>
   );
 }
+

@@ -1,5 +1,6 @@
 import { Pause, Play, Rewind, StepBack, StepForward } from './icons';
 import { SPEEDS, type Speed } from '../hooks/usePlayer';
+import { useLocale } from '../i18n/useLocale';
 
 export interface PlayerControls {
   index: number;
@@ -18,6 +19,8 @@ export interface PlayerControls {
 
 /** 再生・停止・1 ステップ移動・シーク・速度をまとめた操作盤。 */
 export function Player({ controls, label }: { controls: PlayerControls; label: string }) {
+  const { locale } = useLocale();
+  const en = locale === 'en';
   const { index, lastIndex, playing, speed, atStart, atEnd } = controls;
 
   return (
@@ -79,7 +82,7 @@ export function Player({ controls, label }: { controls: PlayerControls; label: s
 
       <div className="player__meta">
         <span className="player__stepno" aria-live="polite">
-          ステップ <b>{index + 1}</b> / {lastIndex + 1}
+          {en ? 'Step' : 'ステップ'} <b>{index + 1}</b> / {lastIndex + 1}
         </span>
         <label className="speed">
           速度

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { buildFillQuestions, LANGUAGE_LABEL, type FillQuestion } from '../data/fill-quiz';
 import { useReview } from '../hooks/useReview';
+import { useLocale } from '../i18n/useLocale';
+import { LESSON_EN } from '../i18n/lessons.en';
 
 const KEYS = ['A', 'B', 'C', 'D'];
 
@@ -17,7 +19,9 @@ export function FillQuizPage() {
 
 function FillQuizSession({ seed }: { seed: number }) {
   const navigate = useNavigate();
-  const [questions] = useState<FillQuestion[]>(() => buildFillQuestions(seed));
+  const { locale } = useLocale();
+  const en = locale === 'en';
+  const [questions] = useState<FillQuestion[]>(() => buildFillQuestions(seed, locale));
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const { record } = useReview();
@@ -63,24 +67,24 @@ function FillQuizSession({ seed }: { seed: number }) {
       <div className="shell">
         <div className="quiz">
           <div className="quiz-result">
-            <p className="eyebrow">結果</p>
+            <p className="eyebrow">{en ? 'Results' : '結果'}</p>
             <h1>
-              {score} / {total} 問正解
+              {score} / {total} {en ? 'correct' : '問正解'}
             </h1>
-            <p>等価な書き方（比較の左右を入れ替えた形など）も正解として扱っています。</p>
+            <p>{en ? 'Equivalent forms (such as swapping the sides of a comparison) also count as correct.' : '等価な書き方（比較の左右を入れ替えた形など）も正解として扱っています。'}</p>
             <div className="quiz-result__actions">
               <button type="button" className="btn" onClick={() => navigate(`/quiz/fill?seed=${seed}`)}>
-                同じ seed でもう一度
+                {en ? 'Same seed again' : '同じ seed でもう一度'}
               </button>
               <button type="button" className="btn" onClick={() => navigate(`/quiz/fill?seed=${seed + 1}`)}>
-                別の問題（seed {seed + 1}）
+                {en ? 'Another set' : '別の問題'}（seed {seed + 1}）
               </button>
             </div>
             <nav className="quiz-result__links">
-              <Link to="/quiz">解法選択クイズへ</Link>
-              <Link to="/quiz/steps">ステップ予測へ</Link>
-              <Link to="/quiz/complexity">計算量クイズへ</Link>
-              <Link to="/lessons">図鑑へ</Link>
+              <Link to="/quiz">{en ? 'Pattern quiz' : '解法選択クイズへ'}</Link>
+              <Link to="/quiz/steps">{en ? 'Step prediction' : 'ステップ予測へ'}</Link>
+              <Link to="/quiz/complexity">{en ? 'Complexity quiz' : '計算量クイズへ'}</Link>
+              <Link to="/lessons">{en ? 'Atlas' : '図鑑へ'}</Link>
             </nav>
           </div>
         </div>
@@ -94,8 +98,8 @@ function FillQuizSession({ seed }: { seed: number }) {
     <div className="shell">
       <div className="quiz">
         <header className="page-head">
-          <p className="eyebrow">練習 · 穴埋め</p>
-          <h1>コードの要所を埋める</h1>
+          <p className="eyebrow">{en ? 'Practice · Fill in' : '練習 · 穴埋め'}</p>
+          <h1>{en ? 'Fill in the key line' : 'コードの要所を埋める'}</h1>
           <div className="quiz-progress">
             <span>
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
@@ -109,11 +113,11 @@ function FillQuizSession({ seed }: { seed: number }) {
         <div className="quiz-card">
           <div className="complexity-badges">
             <span className="chip">{LANGUAGE_LABEL[question.language]}</span>
-            <span className="cell-note">{question.lessonTitle}</span>
-            <span className="cell-note">{question.pattern}</span>
+            <span className="cell-note">{en ? LESSON_EN[question.lessonId]?.title ?? question.lessonTitle : question.lessonTitle}</span>
+            <span className="cell-note">{en ? LESSON_EN[question.lessonId]?.pattern ?? question.pattern : question.pattern}</span>
           </div>
 
-          <pre className="qcode" aria-label="空欄のあるコード" role="region" tabIndex={0}>
+          <pre className="qcode" aria-label={en ? 'Code with a blank' : '空欄のあるコード'} role="region" tabIndex={0}>
             <code>
               {lines.map((line, i) => (
                 <span key={`${i}-${line}`} className="qcode__line" data-blank={i + 1 === question.blankLine ? 'true' : undefined}>
@@ -156,15 +160,15 @@ function FillQuizSession({ seed }: { seed: number }) {
           {answered && (
             <div className="quiz-feedback" data-correct={correct}>
               <span className="quiz-feedback__verdict">
-                {correct ? '正解' : '不正解'} — 正解は {question.correct.map((i) => KEYS[i]).join(' / ')}
+                {correct ? (en ? 'Correct' : '正解') : en ? 'Not quite' : '不正解'} — {en ? 'the answer is' : '正解は'} {question.correct.map((i) => KEYS[i]).join(' / ')}
               </span>
               <p>{question.explanation}</p>
               <p>
-                <Link to={`/lessons/${question.lessonId}?step=${question.stepIndex + 1}`}>この行が出るステップから教材で見る</Link>
+                <Link to={`/lessons/${question.lessonId}?step=${question.stepIndex + 1}`}>{en ? 'Open this line in the lesson' : 'この行が出るステップから教材で見る'}</Link>
               </p>
               <div className="quiz-result__actions">
                 <button type="button" className="btn" onClick={next}>
-                  {index + 1 >= total ? '結果を見る' : '次の問題'} →
+                  {index + 1 >= total ? (en ? 'See results' : '結果を見る') : en ? 'Next question' : '次の問題'} →
                 </button>
               </div>
             </div>

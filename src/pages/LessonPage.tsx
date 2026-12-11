@@ -173,7 +173,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             <span className="nc-badge__no">#{String(ncOrderOf(firstNc.id)).padStart(3, '0')}</span>
             <span>{firstNc.title}</span>
             {ncProblems.length > 1 ? (
-              <span className="nc-badge__more">ほか {ncProblems.length - 1} 問</span>
+              <span className="nc-badge__more">{locale === 'en' ? `${ncProblems.length - 1} more` : `ほか ${ncProblems.length - 1} 問`}</span>
             ) : null}
             <Link to="/neetcode">{tt('ロードマップで開く', 'Open in roadmap')}</Link>
           </p>
@@ -190,11 +190,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             <Stage
               key={player.index}
               frame={step?.frame ?? FALLBACK_FRAME}
-              title="実行の様子"
+              title={tt('実行の様子', 'Execution')}
               meta={
                 trace
                   ? `STEP ${String(player.index + 1).padStart(2, '0')} / ${String(trace.steps.length).padStart(2, '0')}`
-                  : '入力エラー'
+                  : tt('入力エラー', 'Input error')
               }
             />
             {step ? (
@@ -227,13 +227,13 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                 </div>
               </>
             ) : null}
-            <Player controls={player} label={`${lesson.title}の再生`} />
+            <Player controls={player} label={tt(`${lesson.title}の再生`, `${title} playback`)} />
             <div className="lesson-share">
               <button type="button" className="btn btn--ghost" onClick={() => setShareOpen(true)}>
-                この状態を共有
+                {tt('この状態を共有', 'Share this state')}
               </button>
               <span className="lesson-share__hint">
-                入力・再生位置・言語を URL に載せます（学習履歴は含みません）
+                {tt('入力・再生位置・言語を URL に載せます（学習履歴は含みません）', 'The input, step, and language are carried in the URL (no learning history).')}
               </span>
             </div>
             {shared.ignored.length > 0 ? (
@@ -261,7 +261,15 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           </div>
 
           <p className="kbd-hint">
-            <kbd>←</kbd> <kbd>→</kbd> で一手ずつ、<kbd>Space</kbd> で再生 / 停止、<kbd>Home</kbd> で先頭へ。
+            {locale === 'en' ? (
+              <>
+                <kbd>←</kbd> <kbd>→</kbd> to step, <kbd>Space</kbd> to play / pause, <kbd>Home</kbd> to the start.
+              </>
+            ) : (
+              <>
+                <kbd>←</kbd> <kbd>→</kbd> で一手ずつ、<kbd>Space</kbd> で再生 / 停止、<kbd>Home</kbd> で先頭へ。
+              </>
+            )}
           </p>
         </div>
 
@@ -274,18 +282,18 @@ function LessonView({ lesson }: { lesson: Lesson }) {
             onLangChange={setLang}
           />
           <div className="facts">
-            <h3>この型の輪郭</h3>
+            <h3>{tt('この型の輪郭', 'At a glance')}</h3>
             <dl>
-              <dt>時間</dt>
+              <dt>{tt('時間', 'Time')}</dt>
               <dd className="mono">{lesson.complexity.time}</dd>
-              <dt>空間</dt>
+              <dt>{tt('空間', 'Space')}</dt>
               <dd className="mono">{lesson.complexity.space}</dd>
-              <dt>入力</dt>
+              <dt>{tt('入力', 'Input')}</dt>
               <dd>{en?.inputSpec ?? lesson.inputSpec}</dd>
-              <dt>出力</dt>
+              <dt>{tt('出力', 'Output')}</dt>
               <dd>{en?.outputSpec ?? lesson.outputSpec}</dd>
               <dt>{t('lesson.difficulty')}</dt>
-              <dd>{DIFFICULTY_TEXT[lesson.difficulty]}</dd>
+              <dd>{locale === 'en' ? DIFFICULTY_TEXT_EN[lesson.difficulty] : DIFFICULTY_TEXT[lesson.difficulty]}</dd>
             </dl>
           </div>
         </aside>
@@ -293,20 +301,20 @@ function LessonView({ lesson }: { lesson: Lesson }) {
 
       <section className="lesson-prose">
         <h2>
-          <span className="num">01</span>問題
+          <span className="num">01</span>{tt('問題', 'Problem')}
         </h2>
         <p>
           <RichText text={en?.problem ?? lesson.problem} />
         </p>
 
         <h2>
-          <span className="num">02</span>使える条件と、破れる条件
+          <span className="num">02</span>{tt('使える条件と、破れる条件', 'When it fits and when it breaks')}
         </h2>
         <ul className="fit-list">
           {(en?.applicability ?? lesson.applicability).map((item) => (
             <li key={item}>
               <span className="fit-list__mark" data-fit="yes">
-                使える
+                {tt('使える', 'Fits')}
               </span>
               <RichText text={item} />
             </li>
@@ -314,7 +322,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           {(en?.counterexamples ?? lesson.counterexamples).map((item) => (
             <li key={item}>
               <span className="fit-list__mark" data-fit="no">
-                破れる
+                {tt('破れる', 'Breaks')}
               </span>
               <RichText text={item} />
             </li>
@@ -322,7 +330,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </ul>
 
         <h2>
-          <span className="num">03</span>なぜ成り立つのか
+          <span className="num">03</span>{tt('なぜ成り立つのか', 'Why it works')}
         </h2>
         <div className="callout callout--key">
           <span className="callout__label">Key idea</span>
@@ -332,7 +340,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </div>
 
         <h2>
-          <span className="num">04</span>つまずきやすい点
+          <span className="num">04</span>{tt('つまずきやすい点', 'Where it trips people up')}
         </h2>
         <ul>
           {(en?.pitfalls ?? lesson.pitfalls).map((item) => (
@@ -343,11 +351,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </ul>
 
         <h2>
-          <span className="num">05</span>計算量
+          <span className="num">05</span>{tt('計算量', 'Complexity')}
         </h2>
         {lesson.bruteForce ? (
           <div className="callout">
-            <span className="callout__label">Brute force → 改善</span>
+            <span className="callout__label">{tt('Brute force → 改善', 'Brute force → better')}</span>
             <p>
               <strong>{en?.bruteForceName ?? lesson.bruteForce.name}</strong>（{lesson.bruteForce.time}）
             </p>
@@ -355,8 +363,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               <RichText text={en?.bruteForce ?? lesson.bruteForce.description} />
             </p>
             <p>
-              本図版の型は <span className="mono">{lesson.complexity.time}</span> /{' '}
-              <span className="mono">{lesson.complexity.space}</span> に収まる。
+              {tt('本図版の型は', 'This approach runs in')} <span className="mono">{lesson.complexity.time}</span> /{' '}
+              <span className="mono">{lesson.complexity.space}</span> {tt('に収まる。', '.')}
               {lesson.complexity.note ? (
                 <>
                   {' '}
@@ -367,8 +375,8 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           </div>
         ) : (
           <p>
-            時間 <span className="mono">{lesson.complexity.time}</span>、空間{' '}
-            <span className="mono">{lesson.complexity.space}</span>。
+            {tt('時間', 'Time')} <span className="mono">{lesson.complexity.time}</span>{tt('、空間', ', space')}{' '}
+            <span className="mono">{lesson.complexity.space}</span>{tt('。', '.')}
             {lesson.complexity.note ? (
               <>
                 {' '}
@@ -379,10 +387,10 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         )}
 
         <h2>
-          <span className="num">06</span>境界値テスト
+          <span className="num">06</span>{tt('境界値テスト', 'Boundary tests')}
         </h2>
         <p>
-          次の入力を試すと、境界で何が起きるかを確かめられる。「試す」を押すと入力欄に入る。
+          {tt('次の入力を試すと、境界で何が起きるかを確かめられる。「試す」を押すと入力欄に入る。', 'Try these inputs to see what happens at the boundary. “Try” puts the input into the box.')}
         </p>
         <ul className="case-list">
           {lesson.cases.map((testCase) => (
@@ -393,10 +401,10 @@ function LessonView({ lesson }: { lesson: Lesson }) {
               <button
                 type="button"
                 className="btn btn--ghost btn--sm"
-                aria-label={`${testCase.input} を入力欄に入れて再生する`}
+                aria-label={tt(`${testCase.input} を入力欄に入れて再生する`, `Put ${testCase.input} in the input and play`)}
                 onClick={() => commit(testCase.input)}
               >
-                試す
+                {tt('試す', 'Try')}
               </button>
             </li>
           ))}
@@ -405,7 +413,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
 
       {related.length > 0 ? (
         <section className="related">
-          <h2>近い図版</h2>
+          <h2>{tt('近い図版', 'Nearby lessons')}</h2>
           <ul>
             {related.map((item) => (
               <li key={item.id}>
@@ -420,11 +428,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
       ) : null}
 
       {firstNc ? (
-        <nav className="nc-nav" aria-label="NeetCode の前後の問題">
+        <nav className="nc-nav" aria-label={tt('NeetCode の前後の問題', 'NeetCode previous and next')}>
           {prevNc ? (
             <Link className="nc-nav__item" to={`/lessons/${prevNc.lessonId}`}>
               <span className="nc-nav__dir">
-                <ChevronLeft size={13} /> 前の問題
+                <ChevronLeft size={13} /> tt('前の問題', 'Previous')
               </span>
               <strong>
                 #{String(ncOrderOf(prevNc.id)).padStart(3, '0')} {prevNc.title}
@@ -436,7 +444,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           {nextNc ? (
             <Link className="nc-nav__item nc-nav__item--next" to={`/lessons/${nextNc.lessonId}`}>
               <span className="nc-nav__dir">
-                次の問題 <ChevronRight size={13} />
+                tt('次の問題', 'Next') <ChevronRight size={13} />
               </span>
               <strong>
                 #{String(ncOrderOf(nextNc.id)).padStart(3, '0')} {nextNc.title}
@@ -448,7 +456,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
         </nav>
       ) : null}
 
-      <nav className="breadcrumbs" aria-label="戻る" style={{ marginTop: '1.4rem' }}>
+      <nav className="breadcrumbs" aria-label={tt('戻る', 'Back')} style={{ marginTop: '1.4rem' }}>
         <Link to="/lessons">
           <ChevronLeft size={13} style={{ verticalAlign: '-2px' }} /> {tt('図鑑の一覧へ', 'Back to the atlas')}
         </Link>
@@ -456,6 +464,12 @@ function LessonView({ lesson }: { lesson: Lesson }) {
     </div>
   );
 }
+
+const DIFFICULTY_TEXT_EN = {
+  basic: 'Basic — first contact with the pattern',
+  intermediate: 'Intermediate — read the constraints and choose',
+  advanced: 'Advanced — combine patterns',
+} as const;
 
 const DIFFICULTY_TEXT = {
   basic: '初級 — はじめて型に触れる',
@@ -465,16 +479,17 @@ const DIFFICULTY_TEXT = {
 
 export function LessonPage() {
   const { id } = useParams();
+  const { locale } = useLocale();
   const lesson = getLesson(id);
 
   if (!lesson) {
     return (
       <div className="shell">
         <div className="notfound">
-          <h1>その図版は見つかりません</h1>
-          <p>404 — URL が変わったか、まだ図鑑に収録されていない可能性があります。</p>
+          <h1>{locale === 'en' ? 'This lesson was not found' : 'その図版は見つかりません'}</h1>
+          <p>{locale === 'en' ? '404 — the URL may have changed, or the lesson is not in the atlas yet.' : '404 — URL が変わったか、まだ図鑑に収録されていない可能性があります。'}</p>
           <Link className="btn" to="/lessons">
-            図鑑の一覧へ
+            {locale === 'en' ? 'Back to the atlas' : '図鑑の一覧へ'}
           </Link>
         </div>
       </div>
@@ -499,6 +514,7 @@ function ShareDialog({
   traceLength: number;
   onClose: () => void;
 }) {
+  const { locale } = useLocale();
   const [status, setStatus] = useState('');
   const dialogRef = useRef<HTMLDivElement>(null);
   const encodedLength = encodeInput(input).length;
@@ -521,9 +537,9 @@ function ShareDialog({
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(url);
-      setStatus('URL をコピーしました。');
+      setStatus(locale === 'en' ? 'URL copied.' : 'URL をコピーしました。');
     } catch {
-      setStatus('コピーできませんでした。表示された URL を選択してコピーしてください。');
+      setStatus(locale === 'en' ? 'Could not copy. Select the URL above and copy it manually.' : 'コピーできませんでした。表示された URL を選択してコピーしてください。');
     }
   };
 
@@ -539,18 +555,18 @@ function ShareDialog({
         tabIndex={-1}
         onClick={(event) => event.stopPropagation()}
       >
-        <h2 id="share-title">この状態を共有</h2>
+        <h2 id="share-title">{locale === 'en' ? 'Share this state' : 'この状態を共有'}</h2>
         <p id="share-desc" className="share-dialog__lead">
-          次のデータだけを URL に含めます。
+          {locale === 'en' ? 'Only the following data goes into the URL.' : '次のデータだけを URL に含めます。'}
         </p>
         <ul className="share-dialog__list">
-          {shareContents({ input, step, lang }, traceLength).map((line) => (
+          {shareContents({ input, step, lang }, traceLength, locale).map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
         {tooLong ? (
           <p className="share-dialog__warn">
-            入力が長すぎるため共有できません。入力を短くしてからやり直してください。
+            {locale === 'en' ? 'The input is too long to share. Shorten it and try again.' : '入力が長すぎるため共有できません。入力を短くしてからやり直してください。'}
           </p>
         ) : (
           <p className="share-dialog__url">
@@ -559,10 +575,10 @@ function ShareDialog({
         )}
         <div className="share-dialog__actions">
           <button type="button" className="btn" onClick={copy} disabled={tooLong}>
-            URL をコピー
+            {locale === 'en' ? 'Copy URL' : 'URL をコピー'}
           </button>
           <button type="button" className="btn btn--ghost" onClick={onClose}>
-            閉じる
+            {locale === 'en' ? 'Close' : '閉じる'}
           </button>
         </div>
         <p className="share-dialog__status" aria-live="polite">

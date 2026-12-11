@@ -1,4 +1,5 @@
 import { useId, useState } from 'react';
+import { useLocale } from '../i18n/useLocale';
 
 /** 入力の編集欄。検証に通ったときだけ親へ渡す（不正な入力をトレースに流さない）。 */
 export function InputEditor({
@@ -14,6 +15,7 @@ export function InputEditor({
   onCommit: (input: string) => void;
   error?: string;
 }) {
+  const { locale } = useLocale();
   const [draft, setDraft] = useState(value);
   // 親からの値が変わったら下書きを追従させる（エフェクトではなくレンダー中の調整）。
   const [trackedValue, setTrackedValue] = useState(value);
@@ -39,7 +41,7 @@ export function InputEditor({
         <input
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
-          aria-label="アルゴリズムへの入力"
+          aria-label={locale === 'en' ? 'Input for the algorithm' : 'アルゴリズムへの入力'}
           aria-describedby={`${errorId}-spec${error ? ` ${errorId}-error` : ''}`}
           aria-invalid={error ? true : undefined}
           spellCheck={false}
@@ -47,7 +49,7 @@ export function InputEditor({
           inputMode="text"
         />
         <button type="submit" className="btn btn--sm">
-          この入力で再生
+          {locale === 'en' ? 'Play this input' : 'この入力で再生'}
         </button>
       </div>
       {error ? (
@@ -56,7 +58,7 @@ export function InputEditor({
         </p>
       ) : null}
       {presets.length > 0 ? (
-        <div className="presets" aria-label="入力の例">
+        <div className="presets" aria-label={locale === 'en' ? 'Example inputs' : '入力の例'}>
           {presets.map((preset) => (
             <button
               key={preset.label}

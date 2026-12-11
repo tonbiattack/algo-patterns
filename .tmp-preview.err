@@ -1,0 +1,2 @@
+npm notice run algo-patterns@0.1.0 npx
+npm notice run ^"vite^" preview --base /algo-patterns/ --port 4181 --strictPort

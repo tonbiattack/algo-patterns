@@ -106,13 +106,24 @@ export function parseShare(search: string, traceLength: number): ParsedShare {
 }
 
 /** 共有ダイアログに出す「含まれるデータ」の説明。 */
-export function shareContents(state: ShareState, traceLength: number): string[] {
+export function shareContents(state: ShareState, traceLength: number, locale: 'ja' | 'en' = 'ja'): string[] {
   const preview =
     state.input.length > 60 ? `${state.input.slice(0, 60)}…` : state.input;
+  const step = Math.min(state.step + 1, Math.max(1, traceLength));
+  const total = Math.max(1, traceLength);
+  const lang = state.lang === 'ts' ? 'TypeScript' : state.lang === 'python' ? 'Python' : 'Go';
+  if (locale === 'en') {
+    return [
+      `Input: ${preview} (${state.input.length} chars)`,
+      `Step: STEP ${step} / ${total}`,
+      `Language: ${lang}`,
+      'No learning history or personal data is included.',
+    ];
+  }
   return [
     `入力: ${preview}（${state.input.length} 文字）`,
-    `再生位置: STEP ${Math.min(state.step + 1, Math.max(1, traceLength))} / ${Math.max(1, traceLength)}`,
-    `言語: ${state.lang === 'ts' ? 'TypeScript' : state.lang === 'python' ? 'Python' : 'Go'}`,
+    `再生位置: STEP ${step} / ${total}`,
+    `言語: ${lang}`,
     '学習履歴・個人情報は含みません。',
   ];
 }

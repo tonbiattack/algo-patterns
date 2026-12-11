@@ -3,6 +3,7 @@ import { LANG_LABEL, type Lang } from '../engine/lesson';
 import { syncedLine } from '../data/line-map';
 import { highlightLine } from './highlight';
 import { Check, Copy } from './icons';
+import { useLocale } from '../i18n/useLocale';
 
 const LANGS: Lang[] = ['python', 'ts', 'go'];
 
@@ -50,6 +51,8 @@ export function CodePane({
   lang?: Lang;
   onLangChange?: (lang: Lang) => void;
 }) {
+  const { locale } = useLocale();
+  const en = locale === 'en';
   const [internalLang, setLang] = useState<Lang>(defaultLang);
   const lang = controlledLang ?? internalLang;
   const shownActive = syncLessonId ? syncedLine(syncLessonId, activeLine, lang) : activeLine;
@@ -112,10 +115,10 @@ export function CodePane({
             const ok = await copyText(code[lang]);
             if (ok) setCopied(true);
           }}
-          aria-label={`${LANG_LABEL[lang]} のコードをコピー`}
+          aria-label={en ? `Copy ${LANG_LABEL[lang]} code` : `${LANG_LABEL[lang]} のコードをコピー`}
         >
           {copied ? <Check size={13} /> : <Copy size={13} />}
-          {copied ? 'コピーしました' : 'コピー'}
+          {copied ? (en ? 'Copied' : 'コピーしました') : en ? 'Copy' : 'コピー'}
         </button>
       </div>
 

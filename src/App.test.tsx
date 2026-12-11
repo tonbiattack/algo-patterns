@@ -387,7 +387,7 @@ describe("画面の組み立て", () => {
       .filter((button) => button.className.includes("quiz-option"));
     expect(options.length).toBe(4);
     fireEvent.click(options[0]);
-    expect(screen.getByText(/答えは/)).toBeInTheDocument();
+    expect(screen.getByText(/正解は|答えは/)).toBeInTheDocument();
     expect(screen.getByText(/このステップから教材で見る/)).toBeInTheDocument();
   });
 
