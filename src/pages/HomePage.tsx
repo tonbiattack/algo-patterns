@@ -118,7 +118,7 @@ export function HomePage() {
         </div>
         <ol className="steps">
           <li className="step">
-            <span className="step__num">（一）</span>
+            <span className="step__num">{en ? '(1)' : '（一）'}</span>
             <div>
               <h3>{tt('入力を選ぶ', 'Pick an input')}</h3>
               <p>
@@ -130,7 +130,7 @@ export function HomePage() {
             </div>
           </li>
           <li className="step">
-            <span className="step__num">（二）</span>
+            <span className="step__num">{en ? '(2)' : '（二）'}</span>
             <div>
               <h3>{tt('一手ずつ進める', 'Advance one step at a time')}</h3>
               <p>
@@ -142,7 +142,7 @@ export function HomePage() {
             </div>
           </li>
           <li className="step">
-            <span className="step__num">（三）</span>
+            <span className="step__num">{en ? '(3)' : '（三）'}</span>
             <div>
               <h3>{tt('コードと照合する', 'Check it against the code')}</h3>
               <p>
@@ -170,8 +170,8 @@ export function HomePage() {
           <Link className="tool-card" to="/complexity">
             <h3>{tt('計算量を見比べる', 'Compare complexity')}</h3>
             <p>
-              O(log n) から O(2ⁿ)
-              までを重ね、教材のコードで数えた操作回数と並べる。
+              {tt('O(log n) から O(2ⁿ)', 'O(log n) to O(2ⁿ)')}
+              {tt('までを重ね、教材のコードで数えた操作回数と並べる。', 'stacked and set beside the operation counts measured in each lesson’s code.')}
             </p>
           </Link>
           <Link className="tool-card" to="/map">

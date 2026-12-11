@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
 import type { ExportIndex } from "../lib/export-data";
+import { useLocale } from "../i18n/useLocale";
 
 /**
  * 教材データの書き出し。実際に公開している `export/` の中身を読んで見せる。
  * AI・ツールから機械的に取り込めることが目的なので、JSON の URL をそのまま載せる。
  */
 export function ExportPage() {
+  const { locale } = useLocale();
+  const en = locale === 'en';
   const [index, setIndex] = useState<ExportIndex | null>(null);
   const [error, setError] = useState(false);
 
@@ -28,51 +31,51 @@ export function ExportPage() {
     <div className="shell">
       <div className="page-head">
         <p className="page-head__index">EXPORT</p>
-        <h1 className="page-head__title">教材データを書き出す</h1>
+        <h1 className="page-head__title">{en ? 'Export lesson data' : '教材データを書き出す'}</h1>
         <p className="page-head__lead">
-          全教材を機械可読な JSON と Markdown で公開しています。教材定義から生成しており、
-          外部サイトの問題文や学習者のデータは含みません。
+          {en ? 'Every lesson is published as machine-readable JSON and Markdown, generated from the lesson definitions.' : '全教材を機械可読な JSON と Markdown で公開しています。教材定義から生成しており、'}
+          {en ? 'No third-party problem text or learner data is included.' : '外部サイトの問題文や学習者のデータは含みません。'}
         </p>
       </div>
 
       {error ? (
-        <p role="alert">書き出しデータを読み込めませんでした。ビルド後に生成されます。</p>
+        <p role="alert">{en ? 'Could not load the export data. It is generated after a build.' : '書き出しデータを読み込めませんでした。ビルド後に生成されます。'}</p>
       ) : !index ? (
-        <p>読み込み中…</p>
+        <p>{en ? 'Loading…' : '読み込み中…'}</p>
       ) : (
         <>
           <p className="page-head__meta">
-            スキーマ版 {index.schemaVersion} · 教材 {index.counts.lessons} 件 · 実行照合{" "}
-            {index.counts.executed} 件 · 関係 {index.counts.relationEdges} 本
+            {en ? 'Schema v' : 'スキーマ版 '}{index.schemaVersion}{en ? ' · ' : ' · 教材 '}{index.counts.lessons}{en ? ' lessons · execution-checked ' : ' 件 · 実行照合'}{" "}
+            {index.counts.executed}{en ? ' · relations ' : ' 件 · 関係 '}{index.counts.relationEdges}{en ? '' : ' 本'}
           </p>
           <ul className="export-links">
             <li>
-              <a href="./export/index.json">index.json（索引）</a>
+              <a href="./export/index.json">index.json{en ? ' (index)' : '（索引）'}</a>
             </li>
             <li>
-              <a href="./export/schema.json">schema.json（スキーマ）</a>
+              <a href="./export/schema.json">schema.json{en ? ' (schema)' : '（スキーマ）'}</a>
             </li>
             <li>
-              <a href="./export/README.md">README.md（使い方）</a>
+              <a href="./export/README.md">README.md{en ? ' (how to use)' : '（使い方）'}</a>
             </li>
           </ul>
           <p>
-            個別の教材は <code>export/lessons/&lt;id&gt;.json</code> と <code>.md</code> で取得できます。
-            たとえば 2 数の和なら{" "}
+            {en ? 'Each lesson is available as ' : '個別の教材は '}<code>export/lessons/&lt;id&gt;.json</code>{en ? ' and ' : ' と '}<code>.md</code>{en ? '.' : ' で取得できます。'}
+            {en ? 'For example, two-sum: ' : 'たとえば 2 数の和なら'}{" "}
             <a href="./export/lessons/two-sum.json">two-sum.json</a> と{" "}
             <a href="./export/lessons/two-sum.md">two-sum.md</a>。
           </p>
           <p>
-            データはこのリポジトリの MIT ライセンスです。引用するときは出典（応用アルゴリズム図鑑 /
-            tonbiattack/algo-patterns）を添えてください。
+            {en ? 'The data is MIT-licensed. When citing it, include the source (Applied Algorithms Atlas /' : 'データはこのリポジトリの MIT ライセンスです。引用するときは出典（応用アルゴリズム図鑑 /'}
+            {en ? 'tonbiattack/algo-patterns).' : 'tonbiattack/algo-patterns）を添えてください。'}
           </p>
 
           <table className="export-table">
-            <caption>公開している教材（{index.lessons.length} 件）</caption>
+            <caption>{en ? `Published lessons (${index.lessons.length})` : `公開している教材（${index.lessons.length} 件）`}</caption>
             <thead>
               <tr>
-                <th scope="col">図鑑番号</th>
-                <th scope="col">教材</th>
+                <th scope="col">{en ? 'Plate' : '図鑑番号'}</th>
+                <th scope="col">{en ? 'Lesson' : '教材'}</th>
                 <th scope="col">JSON</th>
                 <th scope="col">Markdown</th>
               </tr>
@@ -95,7 +98,7 @@ export function ExportPage() {
         </>
       )}
       <p className="page-foot-link">
-        <a href="./#/lessons">図鑑へ戻る</a>
+        <a href="./#/lessons">{en ? 'Back to the atlas' : '図鑑へ戻る'}</a>
       </p>
     </div>
   );

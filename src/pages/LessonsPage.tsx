@@ -12,6 +12,7 @@ import { useProgress } from '../hooks/useProgress';
 import { LessonRow } from '../components/LessonRow';
 import { Search } from '../components/icons';
 import { useLocale } from '../i18n/useLocale';
+import { CATEGORY_EN, DIFFICULTY_EN } from '../i18n/categories';
 
 type DifficultyFilter = Difficulty | 'all';
 type CategoryFilter = CategoryId | 'all';
@@ -100,7 +101,7 @@ export function LessonsPage() {
               aria-pressed={category === item.id}
               onClick={() => setCategory(category === item.id ? 'all' : item.id)}
             >
-              {item.label}
+              {locale === 'en' ? CATEGORY_EN[item.id] ?? item.label : item.label}
               <span className="chip__count">{counts.get(item.id) ?? 0}</span>
             </button>
           ))}
@@ -111,7 +112,7 @@ export function LessonsPage() {
               aria-pressed={difficulty === 'all'}
               onClick={() => setDifficulty('all')}
             >
-              全難易度
+              {locale === 'en' ? 'All levels' : '全難易度'}
             </button>
             {DIFFICULTY_ORDER.map((level) => (
               <button
@@ -120,7 +121,7 @@ export function LessonsPage() {
                 aria-pressed={difficulty === level}
                 onClick={() => setDifficulty(difficulty === level ? 'all' : level)}
               >
-                {DIFFICULTY_LABEL[level]}
+                {locale === 'en' ? DIFFICULTY_EN[level] : DIFFICULTY_LABEL[level]}
               </button>
             ))}
           </div>

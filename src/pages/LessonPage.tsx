@@ -179,7 +179,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           </p>
         ) : null}
         <p className="lesson-head__estimate">
-          目安 {estimateLessonMinutes(lesson)} 分（推定）
+          {locale === 'en' ? `About ${estimateLessonMinutes(lesson)} min (estimated)` : `目安 ${estimateLessonMinutes(lesson)} 分（推定）`}
         </p>
         <VerificationBadge lesson={lesson} />
       </header>
@@ -432,7 +432,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           {prevNc ? (
             <Link className="nc-nav__item" to={`/lessons/${prevNc.lessonId}`}>
               <span className="nc-nav__dir">
-                <ChevronLeft size={13} /> tt('前の問題', 'Previous')
+                <ChevronLeft size={13} /> {tt('前の問題', 'Previous')}
               </span>
               <strong>
                 #{String(ncOrderOf(prevNc.id)).padStart(3, '0')} {prevNc.title}
@@ -444,7 +444,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           {nextNc ? (
             <Link className="nc-nav__item nc-nav__item--next" to={`/lessons/${nextNc.lessonId}`}>
               <span className="nc-nav__dir">
-                tt('次の問題', 'Next') <ChevronRight size={13} />
+                {tt('次の問題', 'Next')} <ChevronRight size={13} />
               </span>
               <strong>
                 #{String(ncOrderOf(nextNc.id)).padStart(3, '0')} {nextNc.title}
