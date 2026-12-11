@@ -5,6 +5,7 @@ import { useProgress } from '../hooks/useProgress';
 import { ArrowRight } from '../components/icons';
 import { useLocale } from '../i18n/useLocale';
 import { CATEGORY_DESC_EN } from '../i18n/categories';
+import { LESSON_EN } from '../i18n/lessons.en';
 
 const ADVICE: Record<CategoryId, string> = {
   'array-string':
@@ -34,6 +35,7 @@ const ADVICE_EN: Record<CategoryId, string> = {
 export function RoadmapPage() {
   const { locale } = useLocale();
   const en = locale === 'en';
+  const titleOf = (lesson: Lesson) => (en ? (LESSON_EN[lesson.id]?.title ?? lesson.title) : lesson.title);
   const { seen, reset } = useProgress();
   const totalDone = LESSONS.filter((lesson) => seen.includes(lesson.id)).length;
   const next: Lesson | undefined = LESSONS.find((lesson) => !seen.includes(lesson.id)) ?? LESSONS[0];
@@ -99,7 +101,7 @@ export function RoadmapPage() {
                       <span className="phase-item__plate">
                         {String(lesson.plate).padStart(3, '0')}
                       </span>
-                      <span className="phase-item__title">{lesson.title}</span>
+                      <span className="phase-item__title">{titleOf(lesson)}</span>
                       <span className="phase-item__plate">{lesson.pattern}</span>
                     </Link>
                   ))
@@ -116,7 +118,7 @@ export function RoadmapPage() {
         <div className="next">
           <div>
             <span className="next__label">Next plate</span>
-            <strong>{next.title}</strong>
+            <strong>{titleOf(next)}</strong>
             <span className="phase__progress">
               {CATEGORY_MAP.get(next.category)?.label} · {String(next.plate).padStart(3, '0')}
             </span>
