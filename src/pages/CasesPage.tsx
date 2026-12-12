@@ -130,7 +130,7 @@ export function CasesPage() {
             <li key={item.id} className="case-card">
               <article aria-labelledby={`case-${item.id}`}>
                 <div className="case-card__meta">
-                  <span className="chip">{patternText(item.pattern, en)}</span>
+                  <span className="chip">{en ? CASES_EN[item.id].pattern : patternText(item.pattern, false)}</span>
                   <span className="chip chip--ghost">
                     {en ? CATEGORY_LABELS_EN[item.category] ?? item.category : CATEGORY_LABELS[item.category] ?? item.category}
                   </span>
