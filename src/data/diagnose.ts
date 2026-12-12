@@ -6,6 +6,8 @@
  * 条件を答えていない項目は「未確認」として扱い、断定しない。
  */
 
+import { NOTE_EN, OPTION_EN } from '../i18n/diagnose-en';
+
 export type ConditionKey =
   | 'structure'
   | 'size'
@@ -289,13 +291,14 @@ export interface Candidate {
   score: number;
 }
 
-function labelOf(key: ConditionKey, value: string): string {
+function labelOf(key: ConditionKey, value: string, en = false): string {
+  if (en) return OPTION_EN[key]?.[value] ?? value;
   const question = QUESTIONS.find((item) => item.key === key);
   return question?.options.find((option) => option.value === value)?.label ?? value;
 }
 
 /** 回答から候補を計算する。除外されたものも理由つきで返す。 */
-export function diagnose(answers: Answers): Candidate[] {
+export function diagnose(answers: Answers, en = false): Candidate[] {
   const candidates: Candidate[] = RULES.map((rule) => {
     const matched: string[] = [];
     const unknown: string[] = [];
@@ -307,18 +310,25 @@ export function diagnose(answers: Answers): Candidate[] {
       if (!values) continue;
       const answer = answers[key];
       if (answer === undefined || answer === UNKNOWN) {
-        unknown.push(labelOf(key, values[0]));
+        unknown.push(labelOf(key, values[0], en));
         continue;
       }
-      if (values.includes(answer)) matched.push(labelOf(key, answer));
-      else missing.push({ label: labelOf(key, answer), reason: `「${labelOf(key, answer)}」はこの手法の前提から外れる。` });
+      if (values.includes(answer)) matched.push(labelOf(key, answer, en));
+      else missing.push({
+        label: labelOf(key, answer, en),
+        reason: en
+          ? `“${labelOf(key, answer, en)}” falls outside this method's premise.`
+          : `「${labelOf(key, answer, en)}」はこの手法の前提から外れる。`,
+      });
     }
 
     for (const [key, values] of Object.entries(rule.excludes ?? {}) as [ConditionKey, string[]][]) {
       const answer = answers[key];
       if (answer && answer !== UNKNOWN && values.includes(answer)) {
         excluded = true;
-        excludedReason = `「${labelOf(key, answer)}」はこの手法が使えない条件。`;
+        excludedReason = en
+          ? `“${labelOf(key, answer, en)}” is a condition this method cannot handle.`
+          : `「${labelOf(key, answer, en)}」はこの手法が使えない条件。`;
       }
     }
 
@@ -333,23 +343,29 @@ export function diagnose(answers: Answers): Candidate[] {
     .sort((a, b) => {
       if (a.excluded !== b.excluded) return a.excluded ? 1 : -1;
       if (b.score !== a.score) return b.score - a.score;
-      return a.rule.technique.localeCompare(b.rule.technique, 'ja');
+      return a.rule.technique.localeCompare(b.rule.technique, en ? 'en' : 'ja');
     });
 }
 
 /** 回答どうしの矛盾を検出する（断定はせず、注意として返す）。 */
-export function contradictions(answers: Answers): string[] {
+export function contradictions(answers: Answers, en = false): string[] {
   const notes: string[] = [];
   if (answers.sorted === 'yes' && answers.contiguous === 'yes' && answers.negative === 'yes') {
     notes.push(
-      '整列済み・連続区間・負の数が同時に成り立つとき、窓を「広げる／縮める」で判断できるとは限りません。累積和とハッシュの併用を検討してください。',
+      en
+        ? NOTE_EN[0]
+        : '整列済み・連続区間・負の数が同時に成り立つとき、窓を「広げる／縮める」で判断できるとは限りません。累積和とハッシュの併用を検討してください。',
     );
   }
   if (answers.size === 'large' && answers.goal === 'enumerate') {
-    notes.push('入力が大きく、すべて列挙が目的の場合、出力そのものが膨大になります。数え上げや上位 k 件に置き換えられないか確認してください。');
+    notes.push(
+      en
+        ? NOTE_EN[1]
+        : '入力が大きく、すべて列挙が目的の場合、出力そのものが膨大になります。数え上げや上位 k 件に置き換えられないか確認してください。',
+    );
   }
   if (answers.weighted === 'yes' && answers.negative === 'yes') {
-    notes.push('重みに負の辺があると Dijkstra は使えません（Bellman-Ford などが必要）。');
+    notes.push(en ? NOTE_EN[2] : '重みに負の辺があると Dijkstra は使えません（Bellman-Ford などが必要）。');
   }
   return notes;
 }
