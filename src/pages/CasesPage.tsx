@@ -5,6 +5,7 @@ import { LESSONS } from "../lessons";
 import { useLocale } from "../i18n/useLocale";
 import { LESSON_EN } from "../i18n/lessons.en";
 import { patternText } from "../i18n/patterns";
+import { CASES_EN, EVIDENCE_EN } from "../i18n/cases-en";
 
 const CATEGORY_LABELS: Record<string, string> = {
   "array-string": "配列・文字列",
@@ -49,18 +50,19 @@ export function CasesPage() {
     return CASE_STUDIES.filter((item) => {
       if (kind !== "all" && item.evidence.kind !== kind) return false;
       if (needle === "") return true;
+      const text = en ? CASES_EN[item.id] : undefined;
       return [
-        item.title,
-        item.pattern,
-        item.problem,
-        item.why,
-        ...item.constraints,
+        text?.title ?? item.title,
+        text?.pattern ?? item.pattern,
+        text?.problem ?? item.problem,
+        text?.why ?? item.why,
+        ...(text?.constraints ?? item.constraints),
       ]
         .join(" ")
         .toLowerCase()
         .includes(needle);
     });
-  }, [kind, query]);
+  }, [en, kind, query]);
 
   const documented = CASE_STUDIES.filter(
     (item) => item.evidence.kind === "documented",
@@ -139,26 +141,26 @@ export function CasesPage() {
                   </span>
                 </div>
                 <h2 className="case-card__title" id={`case-${item.id}`}>
-                  {item.title}
+                  {en ? CASES_EN[item.id].title : item.title}
                 </h2>
-                <p className="case-card__problem">{item.problem}</p>
+                <p className="case-card__problem">{en ? CASES_EN[item.id].problem : item.problem}</p>
 
                 <div className="case-card__body">
                   <dl className="case-card__facts">
                     <dt>{en ? "Constraints" : "制約"}</dt>
                     <dd>
                       <ul>
-                        {item.constraints.map((constraint) => (
+                        {(en ? CASES_EN[item.id].constraints : item.constraints).map((constraint) => (
                           <li key={constraint}>{constraint}</li>
                         ))}
                       </ul>
                     </dd>
                     <dt>{en ? "Why it fits" : "採用理由"}</dt>
-                    <dd>{item.why}</dd>
+                    <dd>{en ? CASES_EN[item.id].why : item.why}</dd>
                     <dt>{en ? "Alternatives" : "代替案"}</dt>
                     <dd>
                       <ul>
-                        {item.alternatives.map((alternative) => (
+                        {(en ? CASES_EN[item.id].alternatives : item.alternatives).map((alternative) => (
                           <li key={alternative}>{alternative}</li>
                         ))}
                       </ul>
@@ -173,7 +175,7 @@ export function CasesPage() {
                     <pre
                       tabIndex={0}
                       role="region"
-                      aria-label={en ? "Code example for " + item.title : item.title + " のコード例"}
+                      aria-label={en ? "Code example for " + CASES_EN[item.id].title : item.title + " のコード例"}
                     >
                       <code>{item.code}</code>
                     </pre>
@@ -203,10 +205,10 @@ export function CasesPage() {
                       target="_blank"
                       rel="noreferrer noopener"
                     >
-                      {item.evidence.label} ↗
+                      {en ? EVIDENCE_EN[item.id] ?? item.evidence.label : item.evidence.label} ↗
                     </a>
                   ) : (
-                    <span className="muted">{item.evidence.label}</span>
+                    <span className="muted">{en ? EVIDENCE_EN[item.id] ?? item.evidence.label : item.evidence.label}</span>
                   )}
                 </div>
               </article>
