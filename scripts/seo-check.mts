@@ -44,9 +44,23 @@ for (const lesson of LESSONS) {
   }
 }
 
+for (const lesson of LESSONS) {
+  const enFile = join(dist, "en", "lessons", lesson.id, "index.html");
+  if (!(await exists(enFile))) {
+    problems.push(`${lesson.id}: English static HTML is missing`);
+    continue;
+  }
+  const enHtml = await readFile(enFile, "utf8");
+  const enUrl = `${SITE.url}/?lang=en#/lessons/${lesson.id}`;
+  if (!enHtml.includes('<html lang="en">')) problems.push(`${lesson.id}: English page is not lang=en`);
+  if (!enHtml.includes(`rel="canonical" href="${enUrl}"`)) problems.push(`${lesson.id}: English canonical is wrong`);
+  if (!enHtml.includes("<noscript>")) problems.push(`${lesson.id}: English page has no fallback body`);
+}
+
 const sitemap = await readFile(join(dist, "sitemap.xml"), "utf8");
 for (const lesson of LESSONS) {
   if (!sitemap.includes(`<loc>${lessonUrl(lesson.id)}</loc>`)) problems.push(`${lesson.id}: sitemap にありません`);
+  if (!sitemap.includes(`<loc>${SITE.url}/en/lessons/${lesson.id}/</loc>`)) problems.push(`${lesson.id}: sitemap に英語版がありません`);
 }
 if (!sitemap.includes(`<loc>${SITE.url}/</loc>`)) problems.push("sitemap にホームがありません");
 const robots = await readFile(join(dist, "robots.txt"), "utf8");
@@ -57,4 +71,4 @@ if (problems.length > 0) {
   for (const problem of problems.slice(0, 40)) console.error(`  - ${problem}`);
   process.exit(1);
 }
-console.log(`SEO: ${LESSONS.length} 図版の静的 HTML・OGP 画像・sitemap を確認しました`);
+console.log(`SEO: ${LESSONS.length} 図版（日英）の静的 HTML・OGP 画像・sitemap を確認しました`);

@@ -43,9 +43,10 @@
     "test:e2e:install": "playwright install chromium",
     "test:exec": "node scripts/verify-exec.mjs",
     "export": "vite-node scripts/export.mts",
-    "export:check": "vite-node scripts/export.mts --check",
+    "export:check": "vite-node scripts/export.mts -- --check && vite-node scripts/export.mts -- --lang=en --check",
     "i18n:coverage": "vite-node scripts/i18n-coverage.mts --strict",
-    "i18n:register": "vite-node scripts/i18n-register.mts"
+    "i18n:register": "vite-node scripts/i18n-register.mts",
+    "export:en": "vite-node scripts/export.mts -- --lang=en"
   },
   "dependencies": {
     "react": "^19.2.0",
@@ -74,4 +75,3 @@
     "vitest": "^3.2.4"
   }
 }
-

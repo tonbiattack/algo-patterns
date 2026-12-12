@@ -47,3 +47,12 @@
 
 - コードと図のノード名は翻訳しない（実行照合と教材 ID の同一性を保つため）
 - 言語ごとに別々の静的ページは作らない（ハッシュルーティング 1 本を維持し、`hreflang` と `?lang` で表現する）
+
+## 実装状況（2026-12-12 追記）
+
+- 英語の教材データは `src/i18n/en/` に 198 件（`src/i18n/en/index.ts` の `EN_LESSONS`）。`npm run i18n:coverage` が欠落を検出する。
+- 画面の文言は `src/i18n/index.ts` の辞書と、各データの `*-en.ts`（`cases-en.ts`、`diagnose-en.ts`、`patterns.ts` など）で英語化。コードの識別子・入力・期待値は翻訳しない。
+- ビルド時に `/lessons/<id>/`（日本語）と `/en/lessons/<id>/`（英語）の静的 HTML を生成し、`hreflang` と canonical を出し分ける（`scripts/seo.mts`）。
+- 教材エクスポートは `npm run export`（日本語）と `npm run export:en`（英語、`dist/export/en/`）。スキーマと教材 ID は共通。
+- 英語 README は `README.en.md`。統計は日本語 README と揃え、英語版スクリーンショット（`docs/images/*-en.jpg`）を使う。
+- 残る未翻訳はコード内コメントと作例の期待値のみ（教材コードの正本性を優先し、UI 文言は英語化済み）。

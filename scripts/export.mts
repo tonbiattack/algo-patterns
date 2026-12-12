@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { EN_LESSONS } from "../src/i18n/en";
 import { LESSONS } from "../src/lessons";
 import {
   EXPORT_SCHEMA_VERSION,
@@ -16,10 +17,28 @@ import {
  * `--check` を付けると、書き出さずに生成物が最新かを確かめる（CI 用）。
  */
 const check = process.argv.includes("--check");
-const out = resolve("dist/export");
+const lang = process.argv.includes("--lang=en") ? "en" : "ja";
+const out = resolve(lang === "en" ? "dist/export/en" : "dist/export");
 
-const all = LESSONS.map(lessonExport);
-const index = buildExportIndex(LESSONS);
+const source =
+  lang === "en"
+    ? LESSONS.map((lesson) => {
+        const t = EN_LESSONS[lesson.id];
+        return t
+          ? {
+              ...lesson,
+              title: t.title,
+              summary: t.summary,
+              problem: t.problem ?? lesson.problem,
+              insight: t.insight ?? lesson.insight,
+              tags: t.tags ?? lesson.tags,
+              pattern: t.pattern ?? lesson.pattern,
+            }
+          : lesson;
+      })
+    : LESSONS;
+const all = source.map(lessonExport);
+const index = buildExportIndex(source);
 const problems = validateExports(all, index);
 if (problems.length > 0) {
   for (const problem of problems.slice(0, 40)) console.error(`- ${problem}`);

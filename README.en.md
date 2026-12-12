@@ -14,7 +14,7 @@ Algo Atlas is a Japanese-language learning site for applied algorithm patterns. 
 
 ## Features
 
-- **40 animated plates** across arrays, two pointers, sliding windows, stacks, maps, trees, graphs, DP tables, and bits.
+- **198 animated plates** across arrays, two pointers, sliding windows, stacks, maps, trees, graphs, DP tables, and bits.
 - **Trace playback** — step forward/back, play/pause, speed, seek, reset. Timers are always disposed on stop.
 - **Code in three languages** — TypeScript, Python, and Go, with copy and line highlighting (TypeScript).
 - **Editable inputs** — change the input, try presets and boundary cases. No arbitrary code execution.
@@ -24,8 +24,11 @@ Algo Atlas is a Japanese-language learning site for applied algorithm patterns. 
 
 ## Screenshots
 
+English pages are generated at build time under /en/lessons/<id>/ and linked with hreflang. The Japanese pages remain at /lessons/<id>/.
+
 | Trace and code | Pattern quiz |
 | --- | --- |
+| ![Two Sum plate in English with the trace player](docs/images/lesson-two-sum-en.jpg) | ![Verification dashboard in English](docs/images/verification-en.jpg) |
 | ![Dijkstra plate with graph, distance table, and highlighted TypeScript line](docs/images/lesson-dijkstra.webp) | ![Quiz with four options and 01 / 15 progress](docs/images/quiz-selection.webp) |
 
 ## Quick start
@@ -47,10 +50,10 @@ npx vite preview --base /algo-patterns/
 
 ## What is verified
 
-- 111 tests execute every plate's default input, presets, and boundary cases, and compare the exact output.
+- 1,041 tests execute every plate's default input, presets, and boundary cases, and compare the exact output.
 - Traces are deterministic, step lines stay inside the TypeScript source, and frames do not mutate earlier steps.
 - CI runs lint, type check, tests, and the GitHub Pages build on every push and pull request.
-- All 120 code snippets (40 plates × TS/Python/Go) are checked for syntax during development.
+- All 594 code snippets (198 plates × TypeScript/Python/Go) are checked for syntax during development.
 
 ## Architecture
 
@@ -75,3 +78,4 @@ The public site uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-a
 [MIT](LICENSE) © 2026 tonbiattack
 
 All lesson text, diagrams, and code are original to this repository.
+

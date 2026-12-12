@@ -4,9 +4,11 @@ import { dirname, join, resolve } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 
 import { CATEGORY_MAP } from "../src/engine/lesson";
+import { EN_LESSONS } from "../src/i18n/en";
 import { LESSONS } from "../src/lessons";
 import {
   buildSitemap,
+  escapeHtml,
   injectSeo,
   lessonFallbackHtml,
   lessonSeo,
@@ -39,6 +41,32 @@ for (const lesson of LESSONS) {
   written += 1;
 }
 
+// English static pages: same content, lang=en, canonical with ?lang=en.
+let writtenEn = 0;
+for (const lesson of LESSONS) {
+  const t = EN_LESSONS[lesson.id];
+  const base = lessonSeo(lesson);
+  const title = `${t?.title ?? lesson.title} (${t?.pattern ?? lesson.pattern}) — ${SITE.latin}`;
+  const summary = t?.summary ?? lesson.summary;
+  const canonical = `${SITE.url}/?lang=en#/lessons/${lesson.id}`;
+  const fallback = [
+    `<h1>${escapeHtml(t?.title ?? lesson.title)}</h1>`,
+    `<p>${escapeHtml(summary)}</p>`,
+    `<p>${escapeHtml(`Time ${lesson.complexity.time} / space ${lesson.complexity.space}`)}</p>`,
+    `<p><a href="${canonical}">Open in Algo Atlas</a></p>`,
+  ].join("\n      ");
+  const html = injectSeo(
+    template,
+    { ...base, title, description: summary, canonical, imageAlt: `${t?.title ?? lesson.title} plate` },
+    fallback,
+    canonical
+  ).replace(/<html lang="ja">/, '<html lang="en">');
+  const file = join(dist, "en", "lessons", lesson.id, "index.html");
+  await mkdir(dirname(file), { recursive: true });
+  await writeFile(file, html, "utf8");
+  writtenEn += 1;
+}
+
 await mkdir(join(dist, "lessons"), { recursive: true });
 await writeFile(
   join(dist, "lessons", "index.html"),
@@ -46,7 +74,12 @@ await writeFile(
   "utf8"
 );
 
-await writeFile(join(dist, "sitemap.xml"), buildSitemap(LESSONS.map((lesson) => lesson.id)), "utf8");
+const sitemap = buildSitemap(LESSONS.map((lesson) => lesson.id)).replace(
+  "</urlset>",
+  `${LESSONS.map((lesson) => `  <url><loc>${SITE.url}/en/lessons/${lesson.id}/</loc></url>`).join("\n")}\n</urlset>`
+);
+await writeFile(join(dist, "sitemap.xml"), sitemap, "utf8");
 await writeFile(join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`, "utf8");
 
-console.log(`静的 HTML: ${written} 図版 / OGP 画像 ${written} 枚 / sitemap.xml`);
+console.log(`静的 HTML: ${written} 図版（日）/ ${writtenEn} 図版（英） / OGP 画像 ${written} 枚 / sitemap.xml`);
+
