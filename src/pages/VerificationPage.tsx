@@ -95,10 +95,10 @@ export function VerificationPage() {
                     : "既定入力・プリセット・境界値ケースを run() に通し、出力が期待値と一致すること。あわせて、同じ入力から同じステップ列が返ること、Step.line がコード行数に収まること、レイヤーが過去のフレームを書き換えないこと、マーカーが実在する行を指すことを検査する。"}
                 </td>
                 <td>
-                  全 {STATS.lessonCount} 図版 / {STATS.caseCount} ケース
+                  {en ? <>{STATS.lessonCount} lessons / {STATS.caseCount} cases</> : <>全 {STATS.lessonCount} 図版 / {STATS.caseCount} ケース</>}
                 </td>
                 <td>
-                  <code>npm run test</code>（CI）
+                  <code>npm run test</code>{en ? " (CI)" : "（CI）"}
                 </td>
               </tr>
               <tr>
@@ -113,7 +113,7 @@ export function VerificationPage() {
                   組み合わせ
                 </td>
                 <td>
-                  <code>npm run test:exec</code>（CI）
+                  <code>npm run test:exec</code>{en ? " (CI)" : "（CI）"}
                 </td>
               </tr>
               <tr>
@@ -125,7 +125,7 @@ export function VerificationPage() {
                 </td>
                 <td>{en ? "5 key pages" : "主要 5 ページ"}</td>
                 <td>
-                  <code>npm run test:e2e</code>（CI）
+                  <code>npm run test:e2e</code>{en ? " (CI)" : "（CI）"}
                 </td>
               </tr>
               <tr>
@@ -137,7 +137,7 @@ export function VerificationPage() {
                 </td>
                 <td>{en ? "README / site" : "README / サイト"}</td>
                 <td>
-                  <code>npm run stats:check</code>（CI）
+                  <code>npm run stats:check</code>{en ? " (CI)" : "（CI）"}
                 </td>
               </tr>
             </tbody>
