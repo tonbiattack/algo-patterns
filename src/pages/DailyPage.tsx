@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 
 import { RichText } from "../components/RichText";
 import { useLocale } from "../i18n/useLocale";
+import { localizeSelectItem } from "../i18n/quiz/localize";
 import {
   buildDailyQuestions,
   currentStreak,
@@ -18,7 +19,9 @@ export function DailyPage() {
   const { locale } = useLocale();
   const en = locale === "en";
   const today = dateKey();
-  const questions = useMemo(() => buildDailyQuestions(today), [today]);
+  const questions = useMemo(() => buildDailyQuestions(today).map((item) =>
+      en ? { ...item, ...localizeSelectItem(item) } : item,
+    ), [today, en]);
   const [store, setStore] = useState<DailyStore>(() => loadDailyStore(window.localStorage));
   const [answers, setAnswers] = useState<Record<number, number | null>>({});
 
@@ -52,8 +55,8 @@ export function DailyPage() {
         <span className="badge">{en ? "Daily" : "毎日"}</span>
         <h1>{en ? "Daily challenge" : "デイリーチャレンジ"}</h1>
         <p className="page-head__lead">
-          {today} の {questions.length} 問。日付と教材の版から決まるので、同じ日に開けば同じ問題が出ます。
-          解かなくても記録は減りません。未達成でも罰則はありません。
+          {en ? "Three questions for " + today + ". The set is derived from the date and the lesson version, so opening it on the same day gives the same questions." : today + " の " + questions.length + " 問。日付と教材の版から決まるので、同じ日に開けば同じ問題が出ます。"}
+          {en ? "Skipping a day does not remove records. There is no penalty for missing one." : "解かなくても記録は減りません。未達成でも罰則はありません。"}
         </p>
         <div className="daily__summary">
           <span className="daily__streak">{en ? streak + "-day streak" : "連続 " + streak + " 日"}</span>

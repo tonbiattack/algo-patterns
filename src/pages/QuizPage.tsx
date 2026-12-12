@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocale } from "../i18n/useLocale";
 import { Link } from "react-router-dom";
 import { QUIZ, type QuizItem } from "../data/quiz";
+
 import { localizeSelectItem } from "../i18n/quiz/localize";
 import { LESSON_EN } from "../i18n/lessons.en";
 import { getLesson } from "../lessons";
