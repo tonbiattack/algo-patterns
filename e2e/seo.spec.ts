@@ -32,3 +32,34 @@ test("静的 URL を開くと図鑑の教材へ遷移する", async ({ page }) =
   await expect(page).toHaveURL(/#\/lessons\/two-sum/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("2 数の和");
 });
+
+test("英語の静的 HTML は lang・canonical・hreflang を持つ", async ({ request }) => {
+  const response = await request.get("./en/lessons/two-sum/");
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain('<html lang="en">');
+  expect(html).toContain('rel="canonical" href="https://tonbiattack.github.io/algo-patterns/?lang=en#/lessons/two-sum"');
+  expect(html).toContain('hreflang="ja" href="https://tonbiattack.github.io/algo-patterns/?lang=ja#/lessons/two-sum"');
+  expect(html).toContain('hreflang="x-default" href="https://tonbiattack.github.io/algo-patterns/lessons/two-sum/"');
+  expect(html).toContain("Find two numbers");
+  expect(html).toContain("<noscript>");
+});
+
+test("英語の静的 URL を開くと英語の教材へ遷移する", async ({ page }) => {
+  await page.goto("./en/lessons/two-sum/");
+  await expect(page).toHaveURL(/lang=en/);
+  await expect(page).toHaveURL(/#\/lessons\/two-sum/);
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(/two numbers/i);
+});
+
+test("英語ルートは主要画面が英語で表示される", async ({ page }) => {
+  for (const route of ["", "lessons", "quiz", "verification", "cases", "plan"]) {
+    await page.goto(`./?lang=en#/${route}`);
+    const h1 = page.getByRole("heading", { level: 1 });
+    await expect(h1).toBeVisible();
+    const text = (await h1.innerText()).trim();
+    expect(text, route).toMatch(/[A-Za-z]/);
+    expect(text, route).not.toMatch(/[ぁ-んァ-ヶ一-龠]/);
+  }
+});
+

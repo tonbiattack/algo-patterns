@@ -128,12 +128,12 @@
 
 | カテゴリ | 枚数 | 主な型 |
 | --- | ---: | --- |
-| 配列・文字列 | 24 | Hash Map、Two Pointers、Sliding Window、Prefix Sum、Prefix / Suffix |
-| 探索・区間 | 15 | Binary Search、Monotonic Stack、Heap、Sort + Sweep、Greedy、Stack |
-| グラフ・木 | 28 | BFS / DFS、Topological Sort、Union Find、Trie、Dijkstra |
-| 全探索・DP | 23 | Backtracking、1 次元 DP、ナップサック、LCS、LIS、Coin Change |
-| ビット演算 | 3 | XOR、Bitmask、Bit DP |
-| 数学・数論 | 7 | GCD、拡張 Euclid、篩、冪乗、二項係数（mod）、Catalan、行列累乗 |
+| 配列・文字列 | 35 | Hash Map、Two Pointers、Sliding Window、Prefix Sum、Prefix / Suffix |
+| 探索・区間 | 31 | Binary Search、Monotonic Stack、Heap、Sort + Sweep、Greedy、Stack |
+| グラフ・木 | 61 | BFS / DFS、Topological Sort、Union Find、Trie、Dijkstra |
+| 全探索・DP | 49 | Backtracking、1 次元 DP、ナップサック、LCS、LIS、Coin Change |
+| ビット演算 | 8 | XOR、Bitmask、Bit DP |
+| 数学・数論 | 14 | GCD、拡張 Euclid、篩、冪乗、二項係数（mod）、Catalan、行列累乗 |
 
 <details>
 <summary>全図版の一覧を開く（101 番以降は NeetCode 150 対応の追加分）</summary>
@@ -446,8 +446,9 @@ Issue・Pull Request を歓迎します。参加前に [CONTRIBUTING.md](CONTRIB
 
 - 切り替えても**教材 ID・URL・学習状態は変わりません**（表示言語だけが変わります）
 - 英語にしたときは `<html lang="en">` と `hreflang="en"` を出します
-- いまは UI と代表 8 教材（two-sum など）が英語です。それ以外の教材は日本語のまま「一部のみ英語」と注記します
+- UI も全 198 教材も英語にできます（タイトル・要約・制約・手順の説明まで）。日本語版はそのまま残ります
 - 残りの翻訳の進め方は [docs/i18n-plan.md](docs/i18n-plan.md)
 
 翻訳キーの欠損は `src/i18n/i18n.test.ts` が、切り替え時の状態保持は `e2e/language.spec.ts` が検査します。
+
 

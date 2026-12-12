@@ -55,12 +55,27 @@ for (const lesson of LESSONS) {
     `<p>${escapeHtml(`Time ${lesson.complexity.time} / space ${lesson.complexity.space}`)}</p>`,
     `<p><a href="${canonical}">Open in Algo Atlas</a></p>`,
   ].join("\n      ");
+  const englishJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: t?.title ?? lesson.title,
+    description: summary,
+    inLanguage: 'en',
+    url: canonical,
+    isPartOf: { '@type': 'WebSite', name: 'Algo Atlas', url: SITE.url },
+    about: [t?.pattern ?? lesson.pattern],
+  };
   const html = injectSeo(
     template,
     { ...base, title, description: summary, canonical, imageAlt: `${t?.title ?? lesson.title} plate` },
     fallback,
     canonical
-  ).replace(/<html lang="ja">/, '<html lang="en">');
+  )
+    .replace(/<html lang="ja">/, '<html lang="en">')
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeHtml(summary)}" />`)
+    .replace('<meta property="og:site_name" content="アルゴリズム図鑑" />', '<meta property="og:site_name" content="Algo Atlas" />')
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(englishJsonLd)}</script>`)
+    .replace(`hreflang="x-default" href="${canonical}"`, `hreflang="x-default" href="${SITE.url}/lessons/${lesson.id}/"`);
   const file = join(dist, "en", "lessons", lesson.id, "index.html");
   await mkdir(dirname(file), { recursive: true });
   await writeFile(file, html, "utf8");
@@ -82,4 +97,5 @@ await writeFile(join(dist, "sitemap.xml"), sitemap, "utf8");
 await writeFile(join(dist, "robots.txt"), `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`, "utf8");
 
 console.log(`静的 HTML: ${written} 図版（日）/ ${writtenEn} 図版（英） / OGP 画像 ${written} 枚 / sitemap.xml`);
+
 

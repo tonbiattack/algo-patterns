@@ -33,7 +33,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run stats:check && npm run line-map:check && npm run i18n:register && npm run i18n:coverage && npm run lint && npm run typecheck && npm run test",
+    "check": "npm run stats:check && npm run line-map:check && npm run i18n:register && npm run i18n:coverage && npm run i18n:audit && npm run docs:check && npm run lint && npm run typecheck && npm run test",
     "stats": "vite-node scripts/sync-stats.mts",
     "line-map": "vite-node scripts/line-map.mts",
     "line-map:check": "vite-node scripts/line-map.mts --check",
@@ -46,7 +46,9 @@
     "export:check": "vite-node scripts/export.mts -- --check && vite-node scripts/export.mts -- --lang=en --check",
     "i18n:coverage": "vite-node scripts/i18n-coverage.mts --strict",
     "i18n:register": "vite-node scripts/i18n-register.mts",
-    "export:en": "vite-node scripts/export.mts -- --lang=en"
+    "docs:check": "vite-node scripts/docs-sync.mts",
+    "export:en": "vite-node scripts/export.mts -- --lang=en",
+    "i18n:audit": "vite-node scripts/i18n-audit.mts"
   },
   "dependencies": {
     "react": "^19.2.0",

@@ -5,7 +5,7 @@ export const translation: LessonTranslation = {
   "title": "Order by Dependencies",
   "summary": "Fix vertices with in-degree 0 one by one and remove their edges. If anything remains, there is a cycle.",
   "pattern": "Topological Sort — Kahn's Algorithm",
-  "problem": "There are several dependency constraints such as \"task A must be finished before task B can start\". We want to line up all tasks in a single order with no contradictions.\n\nYou are given a list of directed edges. An edge A->B means \"B comes after A\". Return one ordering of the vertices that satisfies the dependencies. If there is a cycle and no ordering is possible, return \"閉路あり\".",
+  "problem": "There are several dependency constraints such as \"task A must be finished before task B can start\". We want to line up all tasks in a single order with no contradictions.\n\nYou are given a list of directed edges. An edge A->B means \"B comes after A\". Return one ordering of the vertices that satisfies the dependencies. If there is a cycle and no ordering is possible, return \"cycle detected\".",
   "inputSpec": "Enter directed edges separated by commas. Vertices are single letters A-F. Example: A->B, B->C",
   "outputSpec": "Return the topological order separated by spaces (e.g. A B C). If there is a cycle, return 閉路あり.",
   "constraints": [
@@ -20,7 +20,7 @@ export const translation: LessonTranslation = {
     "You can manage in-degrees and take out vertices that are \"ready to start now\"."
   ],
   "counterexamples": [
-    "You want to output a partial order even when a cycle exists → in this problem we return \"閉路あり\" as cycle detection.",
+    "You want to output a partial order even when a cycle exists → in this problem we return \"cycle detected\" as cycle detection.",
     "You need shortest paths or minimum-cost order → that is a different criterion from topological order.",
     "Dependencies are added/removed dynamically online → a dedicated dynamic algorithm is better than rerunning Kahn's algorithm every time."
   ],
@@ -72,3 +72,4 @@ export const translation: LessonTranslation = {
   },
   "details": {}
 }
+

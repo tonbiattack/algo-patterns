@@ -53,6 +53,13 @@ for (const lesson of LESSONS) {
   const enHtml = await readFile(enFile, "utf8");
   const enUrl = `${SITE.url}/?lang=en#/lessons/${lesson.id}`;
   if (!enHtml.includes('<html lang="en">')) problems.push(`${lesson.id}: English page is not lang=en`);
+  const enDescription = /<meta name="description" content="([^"]*)"/.exec(enHtml)?.[1] ?? '';
+  if (!/[A-Za-z]/.test(enDescription)) problems.push(`${lesson.id}: English meta description is missing`);
+  if (/[ぁ-んァ-ヶ一-龠]/.test(enDescription)) problems.push(`${lesson.id}: English meta description contains Japanese`);
+  if (!enHtml.includes('content="Algo Atlas"')) problems.push(`${lesson.id}: English og:site_name is not Algo Atlas`);
+  if (!enHtml.includes(`hreflang="x-default" href="${SITE.url}/lessons/${lesson.id}/"`)) {
+    problems.push(`${lesson.id}: x-default does not point at the Japanese page`);
+  }
   if (!enHtml.includes(`rel="canonical" href="${enUrl}"`)) problems.push(`${lesson.id}: English canonical is wrong`);
   if (!enHtml.includes("<noscript>")) problems.push(`${lesson.id}: English page has no fallback body`);
 }
@@ -72,3 +79,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 console.log(`SEO: ${LESSONS.length} 図版（日英）の静的 HTML・OGP 画像・sitemap を確認しました`);
+

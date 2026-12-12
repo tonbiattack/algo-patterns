@@ -5,7 +5,7 @@ export const translation: LessonTranslation = {
   "title": "Minimum Spanning Tree (Kruskal)",
   "summary": "Look at edges in ascending order of weight and adopt only edges that do not create a cycle; this connects all vertices with minimum total weight.",
   "pattern": "Greedy + Union-Find",
-  "problem": "Cities are numbered `0` to `n-1`, and candidate roads between cities with construction costs are given. We want to choose roads so that all cities are connected (even indirectly) while minimizing the total construction cost. Return the minimum total. If they cannot be connected, return \"非連結\".",
+  "problem": "Cities are numbered `0` to `n-1`, and candidate roads between cities with construction costs are given. We want to choose roads so that all cities are connected (even indirectly) while minimizing the total construction cost. Return the minimum total. If they cannot be connected, return \"disconnected\".",
   "inputSpec": "\"number of vertices | list of edges\". An edge is written as `city-city:weight`, comma-separated (example: 4 | 0-1:1, 1-2:2, 2-3:4).",
   "outputSpec": "The total weight of the selected roads. \"非連結\" when all cities cannot be connected.",
   "constraints": [
@@ -83,3 +83,4 @@ export const translation: LessonTranslation = {
   },
   "details": {}
 }
+

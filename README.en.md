@@ -6,7 +6,7 @@
 
 **Learn algorithm patterns by watching them, one step at a time.**
 
-Algo Atlas is a Japanese-language learning site for applied algorithm patterns. Each plate plays a deterministic execution trace — input, comparison, update, output — synchronized with the highlighted line of code. Everything runs in the browser; there is no login and no server.
+Algo Atlas is a learning site for applied algorithm patterns, available in Japanese and English. Each plate plays a deterministic execution trace — input, comparison, update, output — synchronized with the highlighted line of code. Everything runs in the browser; there is no login and no server.
 
 **[Open the live site →](https://tonbiattack.github.io/algo-patterns/)** (Japanese UI) ／ [日本語 README](README.md)
 
@@ -78,4 +78,5 @@ The public site uses [Cloudflare Web Analytics](https://www.cloudflare.com/web-a
 [MIT](LICENSE) © 2026 tonbiattack
 
 All lesson text, diagrams, and code are original to this repository.
+
 
