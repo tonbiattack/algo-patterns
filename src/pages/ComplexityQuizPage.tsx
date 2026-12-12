@@ -1,3 +1,4 @@
+import { useArrowKeys } from "../hooks/useArrowKeys";
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, Rewind } from '../components/icons';
@@ -88,6 +89,8 @@ export function ComplexityQuizPage() {
     recordQuiz('complexity-prediction', answers.filter(Boolean).length, total);
     setFinished(true);
   };
+
+  useArrowKeys({ next: answered ? advance : undefined });
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

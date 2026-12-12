@@ -1,3 +1,4 @@
+import { useArrowKeys } from "../hooks/useArrowKeys";
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CodePane } from '../components/CodePane';
@@ -69,6 +70,7 @@ function StepQuizSession({ seed }: { seed: number }) {
     setPicked(null);
   }
 
+  useArrowKeys({ next: answered ? next : undefined });
   function restart(nextSeed: number) {
     navigate(`/quiz/steps?seed=${nextSeed}`);
   }

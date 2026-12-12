@@ -1,6 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-export const SPEEDS = [0.5, 1, 2, 4] as const;
+export const SPEEDS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4] as const;
+export const SPEED_STORAGE_KEY = 'algo-atlas:speed';
+
+function readStoredSpeed(): Speed {
+  try {
+    const value = Number(window.localStorage.getItem(SPEED_STORAGE_KEY));
+    return (SPEEDS as readonly number[]).includes(value) ? (value as Speed) : 1;
+  } catch {
+    return 1;
+  }
+}
 export type Speed = (typeof SPEEDS)[number];
 
 interface PlayerOptions {
@@ -34,7 +44,15 @@ export function usePlayer(stepCount: number, options: PlayerOptions = {}) {
     if (!respectReducedMotion) return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
-  const [speed, setSpeed] = useState<Speed>(1);
+  const [speed, setSpeedState] = useState<Speed>(readStoredSpeed);
+  const setSpeed = useCallback((value: Speed) => {
+    setSpeedState(value);
+    try {
+      window.localStorage.setItem(SPEED_STORAGE_KEY, String(value));
+    } catch {
+      // 保存できない環境ではその場の設定だけで動かす
+    }
+  }, []);
   const timer = useRef<number | null>(null);
 
   // ステップ数や入力が変わったら先頭に戻す。レンダー中の状態調整として扱う

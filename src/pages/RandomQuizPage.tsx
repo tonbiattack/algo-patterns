@@ -131,6 +131,11 @@ export function RandomQuizPage() {
         if (choice < question.options.length) choose(choice);
       } else if (event.key === 'Enter' && answered) {
         advance();
+      } else if (event.key === 'ArrowRight' && answered) {
+        advance();
+      } else if (event.key === 'ArrowLeft' && index > 0) {
+        setIndex((prev) => Math.max(0, prev - 1));
+        setPicked(null);
       }
     };
     window.addEventListener('keydown', onKey);

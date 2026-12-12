@@ -1,3 +1,4 @@
+import { useArrowKeys } from "../hooks/useArrowKeys";
 import { useMemo, useState } from "react";
 import { patternText } from '../i18n/patterns';
 import { Link } from "react-router-dom";
@@ -85,6 +86,17 @@ export function BugsQuizPage() {
     setHint("");
     setRevealed(false);
   };
+
+  const prev = () => {
+    setIndex((value) => (value - 1 + BUG_CHALLENGES.length) % BUG_CHALLENGES.length);
+    setLine(null);
+    setFixIndex(null);
+    setAttempts(0);
+    setHint("");
+    setRevealed(false);
+  };
+
+  useArrowKeys({ next, prev });
 
   return (
     <div className="shell bugs">
