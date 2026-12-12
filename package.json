@@ -27,7 +27,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite-node scripts/seo.mts && vite-node scripts/pwa.mts && vite-node scripts/export.mts",
+    "build": "tsc --noEmit && vite build && vite-node scripts/seo.mts && vite-node scripts/pwa.mts && vite-node scripts/export.mts && vite-node scripts/export.mts -- --lang=en",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
