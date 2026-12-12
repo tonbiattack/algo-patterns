@@ -5,7 +5,7 @@ import { LESSONS } from "../lessons";
 import { useLocale } from "../i18n/useLocale";
 import { LESSON_EN } from "../i18n/lessons.en";
 import { patternText } from "../i18n/patterns";
-import { CASES_EN, EVIDENCE_EN } from "../i18n/cases-en";
+import { CASES_COMPLEXITY_EN, CASES_EN, EVIDENCE_EN } from "../i18n/cases-en";
 
 const CATEGORY_LABELS: Record<string, string> = {
   "array-string": "配列・文字列",
@@ -167,7 +167,7 @@ export function CasesPage() {
                     </dd>
                     <dt>{en ? "Cost" : "計算量"}</dt>
                     <dd>
-                      <code>{item.complexity}</code>
+                      <code>{en ? CASES_COMPLEXITY_EN[item.id] ?? item.complexity : item.complexity}</code>
                     </dd>
                   </dl>
 

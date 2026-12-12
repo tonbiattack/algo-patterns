@@ -276,3 +276,22 @@ export const EVIDENCE_EN: Record<string, string> = {
   bisect: "git bisect (official documentation)",
   rooms: "Booking allocation for meeting and exam rooms",
 };
+
+/** English version of the complexity note, keyed by case id. */
+export const CASES_COMPLEXITY_EN: Record<string, string> = {
+  "hash-join": "O(n + m) (build the index + match)",
+  "rate-limit": "O(n) (each record enters and leaves once)",
+  "moving-average": "O(n) (each element once)",
+  "job-queue": "O(n log n) (n inserts + n extractions)",
+  "build-order": "O(V + E)",
+  "related-groups": "O((n + m) α(n))",
+  "booking-overlap": "O(n log n) (sorting the events)",
+  lru: "O(1) per operation",
+  bloom: "O(k) per query (k = number of hashes)",
+  "consistent-hash": "O(log n) per key (binary search on the ring)",
+  "range-max": "O(log n) per update and query",
+  "prefix-sum": "O(n) preprocessing + O(1) per query",
+  routing: "O((V + E) log V) (with a heap)",
+  bisect: "O(log n)",
+  rooms: "O(n log n)",
+};
