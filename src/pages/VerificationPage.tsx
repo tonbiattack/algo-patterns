@@ -43,9 +43,17 @@ export function VerificationPage() {
           ただし、どこまで機械で確かめているかは図版によって違います。その内訳をここに全部出します。
         </p>
         <p className="page-head__meta">
-          全 <b>{STATS.lessonCount}</b> 図版 · 境界値ケース{" "}
-          <b>{STATS.caseCount}</b> 件 · 実行照合している{" "}
-          <b>{STATS.execVerifiedCount}</b> 図版
+          {en ? (
+            <>
+              <b>{STATS.lessonCount}</b> lessons · <b>{STATS.caseCount}</b> boundary cases ·{" "}
+              <b>{STATS.execVerifiedCount}</b> execution-verified
+            </>
+          ) : (
+            <>
+              全 <b>{STATS.lessonCount}</b> 図版 · 境界値ケース <b>{STATS.caseCount}</b> 件 · 実行照合している{" "}
+              <b>{STATS.execVerifiedCount}</b> 図版
+            </>
+          )}
         </p>
       </header>
 
@@ -72,11 +80,9 @@ export function VerificationPage() {
               <tr>
                 <th scope="row">G1 ケース照合</th>
                 <td>
-                  既定入力・プリセット・境界値ケースを <code>run()</code>{" "}
-                  に通し、出力が期待値と一致すること。
-                  あわせて、同じ入力から同じステップ列が返ること、
-                  <code>Step.line</code> がコード行数に収まること、
-                  レイヤーが過去のフレームを書き換えないこと、マーカーが実在する行を指すことを検査する。
+                  {en
+                    ? "Runs the default input, the presets and the boundary cases through run() and checks the output. It also checks that the same input produces the same step list, that Step.line stays inside the code, that layers never rewrite past frames, and that markers point at real lines."
+                    : "既定入力・プリセット・境界値ケースを run() に通し、出力が期待値と一致すること。あわせて、同じ入力から同じステップ列が返ること、Step.line がコード行数に収まること、レイヤーが過去のフレームを書き換えないこと、マーカーが実在する行を指すことを検査する。"}
                 </td>
                 <td>
                   全 {STATS.lessonCount} 図版 / {STATS.caseCount} ケース
@@ -88,9 +94,9 @@ export function VerificationPage() {
               <tr>
                 <th scope="row">G2 言語ごとの実行照合</th>
                 <td>
-                  教材に載せている TS / Python / Go のコードを
-                  <strong>そのまま</strong>実行し、戻り値がトレースの出力と
-                  一致すること。言語ごとの差を吸収するアダプタがある図版だけが対象。
+                  {en
+                    ? "Executes the TS / Python / Go code shown in the lesson as-is and checks that the return value matches the trace. Only lessons with a per-language adapter are covered."
+                    : "教材に載せている TS / Python / Go のコードをそのまま実行し、戻り値がトレースの出力と一致すること。言語ごとの差を吸収するアダプタがある図版だけが対象。"}
                 </td>
                 <td>
                   {STATS.execVerifiedCount} 図版 / {STATS.execRunCount}{" "}
@@ -103,10 +109,9 @@ export function VerificationPage() {
               <tr>
                 <th scope="row">G3 ブラウザ</th>
                 <td>
-                  Playwright
-                  で本番ビルドを操作し、ページ遷移・キーボード操作・再生・クイズが動くこと。
-                  axe で serious / critical の違反が 0 件であること。ホームと 1
-                  ステップの描画が予算内であること。
+                  {en
+                    ? "Drives the production build with Playwright to check navigation, keyboard use, playback and quizzes. axe reports no serious or critical violations. Home and a single step render within budget."
+                    : "Playwright で本番ビルドを操作し、ページ遷移・キーボード操作・再生・クイズが動くこと。axe で serious / critical の違反が 0 件であること。ホームと 1 ステップの描画が予算内であること。"}
                 </td>
                 <td>主要 5 ページ</td>
                 <td>
@@ -116,9 +121,9 @@ export function VerificationPage() {
               <tr>
                 <th scope="row">G4 数字の同期</th>
                 <td>
-                  README
-                  とこのページの図版数・ケース数・実行照合の範囲を、実データから生成して照合する。
-                  手書きの数字が陳腐化したら CI が落ちる。
+                  {en
+                    ? "Generates the lesson count, case count and execution coverage in the README and on this page from the real data. Stale hand-written numbers fail CI."
+                    : "README とこのページの図版数・ケース数・実行照合の範囲を、実データから生成して照合する。手書きの数字が陳腐化したら CI が落ちる。"}
                 </td>
                 <td>README / サイト</td>
                 <td>
@@ -134,6 +139,27 @@ export function VerificationPage() {
         <div className="section__head">
           <h2 className="section__title">{en ? "Where the steps come from" : "ステップはどこから来るか"}</h2>
         </div>
+        {en ? (
+        <div className="lesson-prose">
+          <p>
+            Every lesson ships the reference implementation of its solution as <code>run(input)</code>. Each run
+            records which line executed and how the variables changed, and the site plays that sequence back.
+            The steps are not a hand-written script.
+          </p>
+          <p>
+            The code shown beside the figure is a separate file from the reference implementation. G2 checks that
+            both return the same result, but only for the {STATS.execVerifiedCount} lessons with an adapter. The
+            other {STATS.execExcludedCount} are verified up to “the reference implementation matches its expected
+            values”.
+          </p>
+          <p>
+            The limits: expected values come from the reference implementation, so a bug shared by the
+            implementation and the displayed code slips past G1 (G2 catches it). Cases focus on boundaries and do
+            not cover the whole input space. What the figures guarantee is exactly what these four gates actually
+            exercised.
+          </p>
+        </div>
+      ) : (
         <div className="lesson-prose">
           <p>
             各図版は、その解法の参照実装を <code>run(input)</code>{" "}
@@ -157,6 +183,7 @@ export function VerificationPage() {
             4 つのゲートが 実際に通した範囲だけです。
           </p>
         </div>
+      )}
       </section>
 
       <section className="section">
