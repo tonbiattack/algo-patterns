@@ -18,3 +18,5 @@ test-results
 tmp/
 .tmp-*
 
+preview.err
+preview.log
