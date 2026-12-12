@@ -39,8 +39,18 @@ export function VerificationPage() {
       <header className="page-head">
         <h1>{en ? "About verification" : "検証について"}</h1>
         <p className="page-head__lead">
+          {en ? (
+            <>
+              The figures in the guide are drawn from running each lesson's reference implementation, not from
+              illustrations that merely look plausible. How far each lesson is checked mechanically differs,
+              though. This page shows the whole breakdown.
+            </>
+          ) : (
+            <>
           図鑑の図は、それらしい絵ではなく、各図版の参照実装を実行した結果から描いています。
           ただし、どこまで機械で確かめているかは図版によって違います。その内訳をここに全部出します。
+        </>
+          )}
         </p>
         <p className="page-head__meta">
           {en ? (
@@ -78,7 +88,7 @@ export function VerificationPage() {
             </thead>
             <tbody>
               <tr>
-                <th scope="row">G1 ケース照合</th>
+                <th scope="row">{en ? "G1 Cases" : "G1 ケース照合"}</th>
                 <td>
                   {en
                     ? "Runs the default input, the presets and the boundary cases through run() and checks the output. It also checks that the same input produces the same step list, that Step.line stays inside the code, that layers never rewrite past frames, and that markers point at real lines."
@@ -92,7 +102,7 @@ export function VerificationPage() {
                 </td>
               </tr>
               <tr>
-                <th scope="row">G2 言語ごとの実行照合</th>
+                <th scope="row">{en ? "G2 Per-language execution" : "G2 言語ごとの実行照合"}</th>
                 <td>
                   {en
                     ? "Executes the TS / Python / Go code shown in the lesson as-is and checks that the return value matches the trace. Only lessons with a per-language adapter are covered."
@@ -107,25 +117,25 @@ export function VerificationPage() {
                 </td>
               </tr>
               <tr>
-                <th scope="row">G3 ブラウザ</th>
+                <th scope="row">{en ? "G3 Browser" : "G3 ブラウザ"}</th>
                 <td>
                   {en
                     ? "Drives the production build with Playwright to check navigation, keyboard use, playback and quizzes. axe reports no serious or critical violations. Home and a single step render within budget."
                     : "Playwright で本番ビルドを操作し、ページ遷移・キーボード操作・再生・クイズが動くこと。axe で serious / critical の違反が 0 件であること。ホームと 1 ステップの描画が予算内であること。"}
                 </td>
-                <td>主要 5 ページ</td>
+                <td>{en ? "5 key pages" : "主要 5 ページ"}</td>
                 <td>
                   <code>npm run test:e2e</code>（CI）
                 </td>
               </tr>
               <tr>
-                <th scope="row">G4 数字の同期</th>
+                <th scope="row">{en ? "G4 Number sync" : "G4 数字の同期"}</th>
                 <td>
                   {en
                     ? "Generates the lesson count, case count and execution coverage in the README and on this page from the real data. Stale hand-written numbers fail CI."
                     : "README とこのページの図版数・ケース数・実行照合の範囲を、実データから生成して照合する。手書きの数字が陳腐化したら CI が落ちる。"}
                 </td>
-                <td>README / サイト</td>
+                <td>{en ? "README / site" : "README / サイト"}</td>
                 <td>
                   <code>npm run stats:check</code>（CI）
                 </td>
