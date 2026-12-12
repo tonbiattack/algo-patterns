@@ -109,8 +109,15 @@ export function VerificationPage() {
                     : "教材に載せている TS / Python / Go のコードをそのまま実行し、戻り値がトレースの出力と一致すること。言語ごとの差を吸収するアダプタがある図版だけが対象。"}
                 </td>
                 <td>
-                  {STATS.execVerifiedCount} 図版 / {STATS.execRunCount}{" "}
-                  組み合わせ
+                  {en ? (
+                    <>
+                      {STATS.execVerifiedCount} lessons / {STATS.execRunCount} combinations
+                    </>
+                  ) : (
+                    <>
+                      {STATS.execVerifiedCount} 図版 / {STATS.execRunCount} 組み合わせ
+                    </>
+                  )}
                 </td>
                 <td>
                   <code>npm run test:exec</code>{en ? " (CI)" : "（CI）"}
