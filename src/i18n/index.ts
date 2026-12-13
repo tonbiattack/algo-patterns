@@ -87,6 +87,7 @@ const ja = {
   'quiz.retry': 'もう一度解く',
   'quiz.seeAtlas': '図鑑で確認する',
   'quiz.linkRandom': '条件から選ぶランダム出題',
+  'quiz.linkGenerated': '条件を自動生成するクイズ',
   'quiz.linkComplexity': 'コードから計算量を読む',
   'quiz.linkSteps': 'ステップを予測する',
   'quiz.linkFill': 'コードの要所を埋める',
@@ -186,6 +187,7 @@ const en: Record<keyof typeof ja, string> = {
   'quiz.retry': 'Try again',
   'quiz.seeAtlas': 'Review in the atlas',
   'quiz.linkRandom': 'Random questions from constraints',
+  'quiz.linkGenerated': 'Generated quiz from a seed',
   'quiz.linkComplexity': 'Read complexity from code',
   'quiz.linkSteps': 'Predict the next step',
   'quiz.linkFill': 'Fill in the key line',
@@ -336,3 +338,4 @@ export function writeLocale(locale: Locale): void {
   document.documentElement.lang = locale
   window.dispatchEvent(new Event(LOCALE_EVENT))
 }
+

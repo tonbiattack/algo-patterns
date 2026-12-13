@@ -30,6 +30,7 @@ import { CasesPage } from "./pages/CasesPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { CoursePage } from "./pages/CoursePage";
 import { PlanPage } from "./pages/PlanPage";
+import { GeneratedQuizPage } from "./pages/GeneratedQuizPage";
 
 function renderAt(path: string) {
   return render(
@@ -39,6 +40,7 @@ function renderAt(path: string) {
         <Route path="/lessons/:id" element={<LessonPage />} />
         <Route path="/quiz" element={<QuizPage />} />
         <Route path="/quiz/random" element={<RandomQuizPage />} />
+        <Route path="/quiz/generated" element={<GeneratedQuizPage />} />
         <Route path="/quiz/complexity" element={<ComplexityQuizPage />} />
         <Route path="/quiz/steps" element={<StepQuizPage />} />
         <Route path="/quiz/fill" element={<FillQuizPage />} />
@@ -587,18 +589,30 @@ describe("画面の組み立て", () => {
     expect(weakNode?.getAttribute("aria-label")).toContain("2 数の和");
   });
 });
+describe("自動生成クイズ", () => {
+  it("seed から 10 問を作り、回答すると解説と途中経過が出る", () => {
+    renderAt("/quiz/generated?seed=123");
+    expect(screen.getByText("10 問中 1 問目")).toBeTruthy();
+    const options = document.querySelectorAll(".quiz-option");
+    expect(options.length).toBeGreaterThanOrEqual(3);
+    fireEvent.click(options[0]);
+    expect(document.querySelector(".quiz-feedback")).toBeTruthy();
+    expect(document.querySelectorAll(".quiz-trace li").length).toBeGreaterThan(0);
+  });
 
+  it("同じ seed で開き直すと、回答済みの状態が復元される", () => {
+    renderAt("/quiz/generated?seed=123");
+    fireEvent.click(document.querySelectorAll(".quiz-option")[0]);
+    const feedback = document.querySelector(".quiz-feedback");
+    expect(feedback).toBeTruthy();
+    document.body.innerHTML = "";
+    renderAt("/quiz/generated?seed=123");
+    expect(document.querySelector(".quiz-feedback")).toBeTruthy();
+  });
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+  it("カテゴリで絞り込むとそのカテゴリだけになる", () => {
+    renderAt("/quiz/generated?seed=5&genCategory=sorting");
+    expect(screen.getByText("10 問中 1 問目")).toBeTruthy();
+    expect(document.querySelector(".quiz-chip")?.textContent).toContain("ソート");
+  });
+});

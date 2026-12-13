@@ -131,6 +131,9 @@ export function QuizPage() {
               <Link className="btn btn--ghost" to="/quiz/random">
                 {t("quiz.linkRandom")} <ArrowRight size={14} />
               </Link>
+              <Link className="btn btn--ghost" to="/quiz/generated">
+                {t("quiz.linkGenerated")} <ArrowRight size={14} />
+              </Link>
               <Link className="btn btn--ghost" to="/quiz/complexity">
                 {t("quiz.linkComplexity")} <ArrowRight size={14} />
               </Link>
@@ -273,4 +276,5 @@ export function QuizPage() {
     </div>
   );
 }
+
 

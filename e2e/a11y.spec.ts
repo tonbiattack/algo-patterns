@@ -7,6 +7,7 @@ const PAGES = [
   { path: "./#/lessons/two-sum", name: "教材" },
   { path: "./#/quiz", name: "クイズ" },
   { path: "./#/quiz/random", name: "ランダム出題" },
+  { path: "./#/quiz/generated?seed=7", name: "自動生成クイズ" },
   { path: "./#/quiz/complexity", name: "計算量クイズ" },
   { path: "./#/quiz/steps?seed=42", name: "ステップ予測クイズ" },
   { path: "./#/quiz/fill?seed=5", name: "穴埋めクイズ" },
@@ -51,5 +52,6 @@ for (const target of PAGES) {
     expect(serious, detail).toEqual([]);
   });
 }
+
 
 

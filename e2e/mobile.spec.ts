@@ -12,6 +12,7 @@ const ROUTES = [
   '/quiz',
   '/quiz/steps',
   '/quiz/random',
+  '/quiz/generated?seed=1',
   '/review',
   '/map',
   '/compare',
@@ -116,3 +117,4 @@ test.describe('スマートフォンの学習フロー', () => {
     await expect(page.locator(':focus')).toBeVisible()
   })
 })
+
