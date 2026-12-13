@@ -11,6 +11,7 @@ import { LessonRow } from "../components/LessonRow";
 import { Player } from "../components/Player";
 import { Stage } from "../components/viz/Stage";
 import { ArrowRight } from "../components/icons";
+import { NEXT_STEPS } from "../data/next-steps";
 import { RELATED_SERVICES } from "../data/related-services";
 
 const HERO_LESSON = twoSum;
@@ -309,9 +310,41 @@ export function HomePage() {
           </ul>
         </div>
       </section>
+      <section className="section next-section" aria-labelledby="next-steps-title">
+        <div className="section__head">
+          <h2 className="section__title" id="next-steps-title">
+            {tt('次に試す', 'Try next')}
+          </h2>
+          <p className="section__note">
+            {tt('この図鑑と相性のよい教材を 2 つだけ。', 'Two lessons that pair well with this atlas.')}
+          </p>
+        </div>
+        <div className="related next-steps">
+          {NEXT_STEPS.map((step) => (
+            <a
+              className="related-card"
+              key={step.id}
+              href={step.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="related-card__name">
+                {step.name}
+                <span className="related-card__external" aria-label={tt('外部リンク', 'External link')}>
+                  ↗
+                </span>
+              </span>
+              <span className="related-card__summary">{step.summary[locale]}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
     </div>
   );
 }
+
+
 
 
 

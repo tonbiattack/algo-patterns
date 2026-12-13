@@ -11,6 +11,21 @@ test.describe('ホームと直接リンク', () => {
     await expect(nav.getByRole('link', { name: 'クイズ' })).toBeVisible();
     await expect(nav.getByRole('link', { name: 'ロードマップ' })).toBeVisible();
     await expect(page.getByRole('link', { name: /この図版を開く/ })).toHaveAttribute('href', /lesson/);
+    const next = page.getByRole('heading', { name: '次に試す' });
+    await next.scrollIntoViewIfNeeded();
+    await expect(next).toBeVisible();
+    const nextSection = page.locator('section').filter({ has: next });
+    await expect(nextSection.getByRole('link')).toHaveCount(2);
+    await expect(nextSection.getByRole('link', { name: /Java by Tests/ })).toHaveAttribute(
+      'href',
+      'https://tonbiattack.github.io/java-by-tests/',
+    );
+    await expect(nextSection.getByRole('link', { name: /Security Visualizer/ })).toHaveAttribute(
+      'href',
+      'https://tonbiattack.github.io/security-visualizer/',
+    );
+    const portal = page.getByRole('link', { name: /他のアプリを見る|See other apps/ });
+    await expect(portal).toHaveAttribute('href', 'https://tonbiattack.github.io/');
   });
 
   test('教材の直接リンクを開いてリロードしても描画される', async ({ page }) => {
@@ -71,6 +86,8 @@ for (const viewport of [
     }
   });
 }
+
+
 
 
 

@@ -93,6 +93,23 @@ describe("画面の組み立て", () => {
     }
   });
 
+  it("ホーム下部に次に試す外部リンクが 2 件出る", () => {
+    renderAt("/");
+    const heading = screen.getByRole("heading", { name: "次に試す" });
+    const section = heading.closest("section");
+    expect(section).not.toBeNull();
+    const links = Array.from(section!.querySelectorAll("a"));
+    expect(links).toHaveLength(2);
+    expect(links.map((link) => link.textContent)).toEqual(
+      expect.arrayContaining([expect.stringContaining("Java by Tests"), expect.stringContaining("Security Visualizer")]),
+    );
+    for (const link of links) {
+      expect(link.getAttribute("href")).toMatch(/^https:\/\/tonbiattack\.github\.io\//);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link.textContent).toMatch(/Java の仕様|Web セキュリティ/);
+    }
+  });
+
   it("学習の目安は目標を保存し、7 日分を表示する", async () => {
     renderAt("/plan");
     expect(
