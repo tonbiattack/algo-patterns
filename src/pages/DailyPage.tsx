@@ -110,6 +110,9 @@ export function DailyPage() {
                           aria-pressed={answer === index}
                           disabled={revealed}
                         >
+                          <span className="quiz-option__key" aria-hidden="true">
+                            {String.fromCharCode(65 + index)}
+                          </span>
                           <span>{option}</span>
                         </button>
                       </li>

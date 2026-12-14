@@ -5,6 +5,11 @@ test("デイリーチャレンジは今日の3問を出し、回答すると履�
   await expect(page.getByRole("heading", { name: "デイリーチャレンジ" })).toBeVisible();
   const cards = page.locator(".daily__item");
   await expect(cards).toHaveCount(3);
+  const firstOption = cards.first().locator(".quiz-option").first();
+  await expect(firstOption.locator(".quiz-option__key")).toHaveText("A");
+  const optionBox = await firstOption.boundingBox();
+  expect(optionBox?.width ?? 0).toBeGreaterThan(240);
+  expect(optionBox?.height ?? 0).toBeLessThan(160);
   for (let index = 0; index < 3; index += 1) {
     await cards.nth(index).locator(".quiz-option").first().click();
   }
