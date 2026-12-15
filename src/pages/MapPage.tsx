@@ -13,7 +13,6 @@ import { useProgress } from '../hooks/useProgress';
 import { useLocale } from '../i18n/useLocale';
 import { LESSON_EN } from '../i18n/lessons.en';
 import { MASTERY_GLYPH, MASTERY_LABEL, masteryFor, recommendNext, type MasteryState } from '../data/mastery';
-import { dependencyCycles, missingRelationTargets } from '../data/map';
 import { loadReviewStore } from '../data/review';
 
 const TYPE_ORDER: RelationType[] = ['prerequisite', 'application', 'alternative', 'similar'];
@@ -119,8 +118,6 @@ export function MapPage() {
     cards,
     (lessonId) => RELATIONS.filter((relation) => relation.type === 'prerequisite' && relation.to === lessonId).map((relation) => relation.from),
   );
-  const relationIssues = [...missingRelationTargets(), ...dependencyCycles()];
-
   const { columns, positions, width, height } = useMemo(() => layout(), []);
 
   const matched = useMemo(() => {
@@ -216,10 +213,6 @@ export function MapPage() {
           <p className="chart-note">{tt('読了は図版を開いただけ、習得はクイズで連続正解した状態です。', 'Read means the lesson was opened; mastered means consecutive correct quiz answers.')}</p>
         </div>
       </section>
-      {relationIssues.length > 0 && (
-        <p className="map-reco__warn" role="status">
-          {tt('関係データの確認: ', 'Relation data check: ')}{relationIssues.join(en ? ', ' : '、')}{tt('（相互依存は学習順の提案では無視します）', ' (cycles are ignored when suggesting an order)')}`n        </p>
-      )}
       <section className="section" aria-labelledby="map-controls-heading">
         <div className="section__head">
           <h2 className="section__title" id="map-controls-heading">

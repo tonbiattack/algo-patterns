@@ -30,6 +30,8 @@ test('つながりページに理解度・根拠・次の提案が出る', async
   await seed(page);
   await page.goto('./#/map');
   await expect(page.getByRole('heading', { name: '次にやるなら' })).toBeVisible();
+  await expect(page.locator('.map-reco__warn')).toHaveCount(0);
+  await expect(page.getByText('関係データの確認')).toHaveCount(0);
   await expect(page.locator('.map-reco__reason')).toContainText('弱点');
   await expect(page.locator('.map-reco')).toContainText('弱点');
   await expect(page.locator('.map__node[aria-label*="弱点"]')).toHaveCount(1);
