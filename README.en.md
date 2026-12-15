@@ -54,6 +54,7 @@ npx vite preview --base /algo-patterns/
 - Traces are deterministic, step lines stay inside the TypeScript source, and frames do not mutate earlier steps.
 - CI runs lint, type check, tests, and the GitHub Pages build on every push and pull request.
 - All 594 code snippets (198 plates × TypeScript/Python/Go) are checked for syntax during development.
+- Every one of the 198 lessons also has a fast-check property test (see [docs/property-inventory.md](docs/property-inventory.md)). Randomly generated inputs are compared against independently written reference implementations, brute force, or standard-library results; failures report the seed and shrinking path so they can be replayed with `PROPERTY_ONLY=<id> PROPERTY_REPRO="<seed>:<path>" npm test`. The short run (15 samples per lesson) is part of CI; `npm run property:soak -- --runs 1000` runs the longer search. So far 0 lesson implementation bugs have been found. These tests are empirical checks over generated inputs, not a formal proof, and are separate from the 3-language execution checks above. Details and the current count are tracked in the [Japanese QA section](README.md#プロパティベーステストとランダム差分検証).
 
 ## Architecture
 

@@ -33,7 +33,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "check": "npm run stats:check && npm run line-map:check && npm run i18n:register && npm run i18n:coverage && npm run i18n:audit && npm run docs:check && npm run lint && npm run typecheck && npm run test",
+    "check": "npm run stats:check && npm run line-map:check && npm run i18n:register && npm run i18n:coverage && npm run i18n:audit && npm run property:inventory:check && npm run docs:check && npm run lint && npm run typecheck && npm run test",
     "stats": "vite-node scripts/sync-stats.mts",
     "line-map": "vite-node scripts/line-map.mts",
     "line-map:check": "vite-node scripts/line-map.mts --check",
@@ -42,6 +42,10 @@
     "test:e2e": "playwright test",
     "test:e2e:install": "playwright install chromium",
     "test:exec": "node scripts/verify-exec.mjs",
+    "property": "vitest run src/property/property.test.ts",
+    "property:soak": "vite-node scripts/property-soak.mts",
+    "property:inventory": "vite-node scripts/property-inventory.mts",
+    "property:inventory:check": "vite-node scripts/property-inventory.mts --check",
     "export": "vite-node scripts/export.mts",
     "export:check": "vite-node scripts/export.mts -- --check && vite-node scripts/export.mts -- --lang=en --check",
     "i18n:coverage": "vite-node scripts/i18n-coverage.mts --strict",
@@ -69,6 +73,7 @@
     "eslint": "^9.38.0",
     "eslint-plugin-react-hooks": "^7.0.0",
     "eslint-plugin-react-refresh": "^0.4.24",
+    "fast-check": "^4.11.0",
     "globals": "^16.4.0",
     "jsdom": "^28.0.0",
     "typescript": "^5.9.3",
@@ -77,3 +82,4 @@
     "vitest": "^3.2.4"
   }
 }
+
