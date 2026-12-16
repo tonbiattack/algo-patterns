@@ -1,4 +1,5 @@
 import { useArrowKeys } from "../hooks/useArrowKeys";
+import { NewTabLink } from "../components/NewTabLink"
 import { useMemo, useState } from "react";
 import { patternText } from '../i18n/patterns';
 import { Link } from "react-router-dom";
@@ -214,7 +215,7 @@ export function BugsQuizPage() {
               <p className="bugs__why">
                 <strong>{en ? "Related lessons:" : "関連図版:"}</strong>{" "}
                 {challenge.lessonIds.map((id) => (
-                  <Link key={id} to={`/lessons/${id}`}>{id}</Link>
+                  <NewTabLink key={id} to={`/lessons/${id}`}>{id}</NewTabLink>
                 ))}
               </p>
             )}

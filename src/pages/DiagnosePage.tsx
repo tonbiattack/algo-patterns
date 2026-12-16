@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NewTabLink } from '../components/NewTabLink'
 import { LESSON_BY_ID } from '../lessons';
 import {
   QUESTIONS,
@@ -194,10 +194,10 @@ export function DiagnosePage() {
                     </p>
                   )}
                   {lesson ? (
-                    <Link className="diagnose-card__link" to={`/lessons/${lesson.id}`}>
+                    <NewTabLink className="diagnose-card__link" to={`/lessons/${lesson.id}`}>
                       {en ? `Open the lesson: ${String(lesson.plate).padStart(3, '0')} ` : `教材を開く: ${String(lesson.plate).padStart(3, '0')} `}
                       {en ? (LESSON_EN[lesson.id]?.title ?? lesson.title) : lesson.title}
-                    </Link>
+                    </NewTabLink>
                   ) : null}
                 </li>
               );

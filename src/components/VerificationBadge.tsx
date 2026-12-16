@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { NewTabLink } from './NewTabLink'
 import type { Lesson } from '../engine/lesson';
 import { EXEC_EXCLUDED_REASONS, EXEC_VERIFIED } from '../data/verification';
 import { useLocale } from '../i18n/useLocale';
@@ -21,9 +21,9 @@ export function VerificationBadge({ lesson }: { lesson: Lesson }) {
           ? `${lesson.cases.length} preset cases checked in CI.${verified ? ' TypeScript, Python and Go runs match the trace.' : ' 3-language execution is not checked.'}`
           : `境界値・プリセット ${lesson.cases.length} ケースを CI で照合${verified ? '。TS / Python / Go のコード実行もトレースと一致' : '。3 言語の実行一致は未確認'}`}
       </span>
-      <Link to="/verification" title={reason}>
+      <NewTabLink to="/verification" title={reason}>
         {en ? 'How it is checked' : verified ? '検証方法' : '理由と範囲'}
-      </Link>
+      </NewTabLink>
     </p>
   );
 }

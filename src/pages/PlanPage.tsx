@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { NewTabLink } from '../components/NewTabLink'
 import { Link } from 'react-router-dom'
 import { LESSONS } from '../lessons'
 import { LESSON_EN } from '../i18n/lessons.en'
@@ -226,7 +227,7 @@ export function PlanPage() {
         <ul className="plan-estimate__list">
           {samples.map((lesson) => (
             <li key={lesson.id}>
-              <Link className="plan-estimate__row" to={`/lessons/${lesson.id}`}>
+              <NewTabLink className="plan-estimate__row" to={`/lessons/${lesson.id}`}>
                 <span className="plan-estimate__plate">
                   {String(lesson.plate).padStart(3, '0')}
                 </span>
@@ -234,7 +235,7 @@ export function PlanPage() {
                 <span className="plan-estimate__minutes">
                   {estimateLessonMinutes(lesson)}{tt(' 分', ' min')}
                 </span>
-              </Link>
+              </NewTabLink>
             </li>
           ))}
         </ul>

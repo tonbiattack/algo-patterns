@@ -183,6 +183,13 @@ hr {
   border: 0;
 }
 
+.newtab-icon {
+  display: inline-block;
+  margin-left: 0.25em;
+  vertical-align: -0.1em;
+  opacity: 0.75;
+}
+
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

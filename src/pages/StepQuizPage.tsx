@@ -1,4 +1,5 @@
 import { useArrowKeys } from "../hooks/useArrowKeys";
+import { NewTabLink } from '../components/NewTabLink'
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CodePane } from '../components/CodePane';
@@ -187,7 +188,7 @@ function StepQuizSession({ seed }: { seed: number }) {
               {lesson && revealLine ? (
                 <p className="quiz-reveal">
                   {t('steps.revealPrefix')} {revealLine} {t('steps.revealSuffix')}
-                  <Link to={`/lessons/${lesson.id}?step=${question.revealStep + 1}`}>{t('steps.openLesson')}</Link>
+                  <NewTabLink to={`/lessons/${lesson.id}?step=${question.revealStep + 1}`}>{t('steps.openLesson')}</NewTabLink>
                 </p>
               ) : null}
               <div className="quiz-result__actions">

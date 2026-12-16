@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ExportIndex } from "../lib/export-data";
 import { useLocale } from "../i18n/useLocale";
+import { NewTabAnchor } from "../components/NewTabLink";
 
 /**
  * 教材データの書き出し。実際に公開している `export/` の中身を読んで見せる。
@@ -50,20 +51,20 @@ export function ExportPage() {
           </p>
           <ul className="export-links">
             <li>
-              <a href="./export/index.json">index.json{en ? ' (index)' : '（索引）'}</a>
+              <NewTabAnchor href="./export/index.json">index.json{en ? ' (index)' : '（索引）'}</NewTabAnchor>
             </li>
             <li>
-              <a href="./export/schema.json">schema.json{en ? ' (schema)' : '（スキーマ）'}</a>
+              <NewTabAnchor href="./export/schema.json">schema.json{en ? ' (schema)' : '（スキーマ）'}</NewTabAnchor>
             </li>
             <li>
-              <a href="./export/README.md">README.md{en ? ' (how to use)' : '（使い方）'}</a>
+              <NewTabAnchor href="./export/README.md">README.md{en ? ' (how to use)' : '（使い方）'}</NewTabAnchor>
             </li>
           </ul>
           <p>
             {en ? 'Each lesson is available as ' : '個別の教材は '}<code>export/lessons/&lt;id&gt;.json</code>{en ? ' and ' : ' と '}<code>.md</code>{en ? '.' : ' で取得できます。'}
             {en ? 'For example, two-sum: ' : 'たとえば 2 数の和なら'}{" "}
-            <a href="./export/lessons/two-sum.json">two-sum.json</a> と{" "}
-            <a href="./export/lessons/two-sum.md">two-sum.md</a>。
+            <NewTabAnchor href="./export/lessons/two-sum.json">two-sum.json</NewTabAnchor> と{" "}
+            <NewTabAnchor href="./export/lessons/two-sum.md">two-sum.md</NewTabAnchor>。
           </p>
           <p>
             {en ? 'The data is MIT-licensed. When citing it, include the source (Applied Algorithms Atlas /' : 'データはこのリポジトリの MIT ライセンスです。引用するときは出典（応用アルゴリズム図鑑 /'}
@@ -86,10 +87,10 @@ export function ExportPage() {
                   <td>{lesson.plate}</td>
                   <td>{lesson.title}</td>
                   <td>
-                    <a href={`./export/lessons/${lesson.id}.json`}>json</a>
+                    <NewTabAnchor href={`./export/lessons/${lesson.id}.json`}>json</NewTabAnchor>
                   </td>
                   <td>
-                    <a href={`./export/lessons/${lesson.id}.md`}>md</a>
+                    <NewTabAnchor href={`./export/lessons/${lesson.id}.md`}>md</NewTabAnchor>
                   </td>
                 </tr>
               ))}

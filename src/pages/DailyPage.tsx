@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { NewTabLink } from "../components/NewTabLink"
 
 import { RichText } from "../components/RichText";
 import { useLocale } from "../i18n/useLocale";
@@ -128,7 +128,7 @@ export function DailyPage() {
                       <RichText text={question.explanation} />
                     </p>
                     <div className="quiz-feedback__meta">
-                      <Link to={"/lessons/" + question.lessonId}>{en ? "Read the lesson" : "教材を読む"}</Link>
+                      <NewTabLink to={"/lessons/" + question.lessonId}>{en ? "Read the lesson" : "教材を読む"}</NewTabLink>
                       {!isCorrect && question.alternative ? <span>{question.alternative}</span> : null}
                     </div>
                   </div>

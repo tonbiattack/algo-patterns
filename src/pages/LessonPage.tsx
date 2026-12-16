@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { NewTabLink } from '../components/NewTabLink'
 import { useStudyTimer } from '../hooks/useStudyTimer';
 import { estimateLessonMinutes } from '../data/study-plan';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
@@ -416,10 +417,10 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           <ul>
             {related.map((item) => (
               <li key={item.id}>
-                <Link to={`/lessons/${item.id}`}>
+                <NewTabLink to={`/lessons/${item.id}`}>
                   <span className="mono">{String(item.plate).padStart(3, '0')}</span>
                   <span>{item.title}</span>
-                </Link>
+                </NewTabLink>
               </li>
             ))}
           </ul>

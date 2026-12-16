@@ -1,4 +1,5 @@
 import { useArrowKeys } from "../hooks/useArrowKeys";
+import { NewTabLink } from '../components/NewTabLink'
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronLeft, Rewind } from '../components/icons';
@@ -275,19 +276,19 @@ export function ComplexityQuizPage() {
               {lesson ? (
                 <p>
                   {t('complexity.figure')}{' '}
-                  <Link to={`/lessons/${lesson.id}`}>
+                  <NewTabLink to={`/lessons/${lesson.id}`}>
                     {titleOf(lesson.id, lesson.title)}
-                  </Link>
+                  </NewTabLink>
                 </p>
               ) : null}
               <p>
-                <Link to="/complexity">{t('complexity.curvesLink')}</Link>
+                <NewTabLink to="/complexity">{t('complexity.curvesLink')}</NewTabLink>
                 {question.compareId ? (
                   <>
                     {' / '}
-                    <Link to={`/compare/${question.compareId}`}>
+                    <NewTabLink to={`/compare/${question.compareId}`}>
                       {t('complexity.compareLink')}
-                    </Link>
+                    </NewTabLink>
                   </>
                 ) : null}
               </p>

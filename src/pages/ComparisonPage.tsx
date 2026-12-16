@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { NewTabLink } from '../components/NewTabLink'
 import { Link, useParams } from 'react-router-dom';
 import { COMPARISON_BY_ID, COMPARISONS, type Comparison } from '../data/comparisons';
 import { Stage } from '../components/viz/Stage';
@@ -213,9 +214,9 @@ function ComparisonView({ comparison }: { comparison: Comparison }) {
         <p className="page-head__meta">
           関連教材:{' '}
           {Object.entries(comparison.lessonTitles).map(([lessonId, lessonTitle]) => (
-            <Link key={lessonId} to={`/lessons/${lessonId}`} className="compare-lesson-link">
+            <NewTabLink key={lessonId} to={`/lessons/${lessonId}`} className="compare-lesson-link">
               {lessonTitle}
-            </Link>
+            </NewTabLink>
           ))}
         </p>
       </header>

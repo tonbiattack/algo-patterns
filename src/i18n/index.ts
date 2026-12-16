@@ -247,6 +247,7 @@ const ja = {
   'game.figure': '図版',
   'game.clues': '手がかり',
   'game.notice': 'このページの一部は日本語のままです。',
+  'link.newTab': '（新しいタブで開きます）',
 } as const
 
 
@@ -488,6 +489,7 @@ const en: Record<keyof typeof ja, string> = {
   'game.figure': 'Plate',
   'game.clues': 'Clues',
   'game.notice': 'Some text on this page is still in Japanese.',
+  'link.newTab': ' (opens in a new tab)',
 }
 
 export type TranslationKey = keyof typeof ja

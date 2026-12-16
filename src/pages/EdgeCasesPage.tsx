@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { NewTabLink } from '../components/NewTabLink'
 import { Link } from 'react-router-dom'
 import {
   EDGE_CASES,
@@ -82,9 +83,9 @@ export function EdgeCasesPage() {
                     <h2 className="edge-card__title">{text?.title ?? item.title}</h2>
                   </div>
                   {lesson ? (
-                    <Link className="edge-card__badge" to={`/lessons/${lesson.id}`}>
+                    <NewTabLink className="edge-card__badge" to={`/lessons/${lesson.id}`}>
                       {en ? LESSON_EN[lesson.id]?.title ?? lesson.title : lesson.title}
-                    </Link>
+                    </NewTabLink>
                   ) : null}
                 </div>
                 <div className="edge-card__body">

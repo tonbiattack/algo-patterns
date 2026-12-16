@@ -1,4 +1,5 @@
 import { useMemo, useState, type KeyboardEvent } from 'react';
+import { NewTabLink } from '../components/NewTabLink'
 import { Link } from 'react-router-dom';
 import { CATEGORIES } from '../engine/lesson';
 import { LESSONS, LESSON_BY_ID } from '../lessons';
@@ -392,9 +393,9 @@ export function MapPage() {
         {selectedLesson ? (
           <div className="map-detail">
             <p className="map-detail__title">
-              <Link to={`/lessons/${selectedLesson.id}`}>
+              <NewTabLink to={`/lessons/${selectedLesson.id}`}>
                 {String(selectedLesson.plate).padStart(3, '0')} {lessonTitle(selectedLesson)}
-              </Link>
+              </NewTabLink>
               {selectedInfo && (
                 <span className={`map-detail__state map-detail__state--${selectedInfo.state}`}>
                   <span aria-hidden="true">{MASTERY_GLYPH[selectedInfo.state]}</span>{' '}
@@ -418,9 +419,9 @@ export function MapPage() {
                     {items.map((item) => (
                       <li key={`${item.type}-${item.lesson.id}`}>
                         {item.direction === 'in' ? '← ' : '→ '}
-                        <Link to={`/lessons/${item.lesson.id}`}>
+                        <NewTabLink to={`/lessons/${item.lesson.id}`}>
                           {String(item.lesson.plate).padStart(3, '0')} {lessonTitle(item.lesson)}
-                        </Link>
+                        </NewTabLink>
                       </li>
                     ))}
                   </ul>
