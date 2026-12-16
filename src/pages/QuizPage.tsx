@@ -149,6 +149,9 @@ export function QuizPage() {
               <Link className="btn btn--ghost" to="/quiz/bugs">
                 {t("quiz.linkBugs")} <ArrowRight size={14} />
               </Link>
+              <Link className="btn btn--ghost" to="/quiz/game">
+                {t("game.playLink")} <ArrowRight size={14} />
+              </Link>
             </div>
           </div>
           <nav className="breadcrumbs" style={{ marginTop: "2rem" }}>

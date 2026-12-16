@@ -13,6 +13,7 @@ const ROUTES = [
   '/quiz/steps',
   '/quiz/random',
   '/quiz/generated?seed=1',
+  '/quiz/game?seed=1',
   '/review',
   '/map',
   '/compare',
