@@ -31,6 +31,7 @@ import { HistoryPage } from "./pages/HistoryPage";
 import { CoursePage } from "./pages/CoursePage";
 import { PlanPage } from "./pages/PlanPage";
 import { GeneratedQuizPage } from "./pages/GeneratedQuizPage";
+import { SlideshowPage } from "./pages/SlideshowPage";
 
 function renderAt(path: string) {
   return render(
@@ -60,6 +61,7 @@ function renderAt(path: string) {
         <Route path="/course" element={<CoursePage />} />
         <Route path="/edge-cases" element={<EdgeCasesPage />} />
         <Route path="/cases" element={<CasesPage />} />
+        <Route path="/slideshow" element={<SlideshowPage />} />
         <Route path="/history" element={<HistoryPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>

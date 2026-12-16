@@ -24,7 +24,7 @@ const QUIZ_ROUTES: Record<string, string> = {
 };
 
 export function ReviewPage() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const en = locale === "en";
   const { due, accuracy, mastery } = useReview();
   const total = accuracy.reduce((sum, row) => sum + row.attempts, 0);
@@ -42,6 +42,17 @@ export function ReviewPage() {
         <p className="page-head__meta">{todayLabel()} ・ {en ? `${total} recorded` : `記録 ${total} 問`}</p>
         <p className="review__history">
           <Link to="/history">{en ? "Back up and restore your history" : "学習履歴を保存・復元する"}</Link>
+        </p>
+        <p className="page-head__actions">
+          <Link className="btn btn--sm" to="/slideshow?scope=review">
+            {t("slideshow.startReview")}
+          </Link>
+          <Link className="btn btn--ghost btn--sm" to="/slideshow?scope=weak">
+            {t("slideshow.startWeak")}
+          </Link>
+          <Link className="btn btn--ghost btn--sm" to="/slideshow?scope=unseen">
+            {t("slideshow.startUnseen")}
+          </Link>
         </p>
       </header>
 

@@ -1,0 +1,263 @@
+/* スライドショーモード */
+.slideshow {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 100vh;
+  padding: 1rem clamp(1rem, 3vw, 2.5rem) 2rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.slideshow__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.slideshow__position {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.slideshow__position b {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.slideshow__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.slideshow__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.slideshow__stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.slideshow__lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.slideshow__lesson h1 {
+  font-size: clamp(1.4rem, 2.6vw, 2rem);
+}
+
+.slideshow__slide {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 40vh;
+  padding: clamp(1.2rem, 3vw, 2.5rem);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.slideshow__slide h2 {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.5;
+}
+
+.slideshow__body {
+  max-width: 46rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 2;
+}
+
+.slideshow__meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.slideshow__code {
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+}
+
+.slideshow__output {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+.slideshow__visual {
+  display: grid;
+  gap: 1rem;
+}
+
+.slideshow__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.slideshow__hint,
+.slideshow__note {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--ink-3);
+}
+
+.slideshow__settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+}
+
+.slideshow__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+
+.slideshow__field select,
+.slideshow__field input {
+  padding: 0.3rem 0.45rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.slideshow__check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--ink-2);
+}
+
+.slideshow__empty,
+.slideshow__finished {
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  max-width: 40rem;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.slideshow__finished h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.slideshow__finished .slideshow__actions {
+  justify-content: center;
+}
+
+/* 全画面時はサイトのナビゲーションを隠す */
+html[data-slideshow='fullscreen'] .masthead,
+html[data-slideshow='fullscreen'] .footer {
+  display: none;
+}
+
+.slideshow--fullscreen {
+  min-height: 100vh;
+}
+
+/* 図鑑の選択モード */
+.lesson-row-select {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.lesson-row-select__toggle {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  cursor: pointer;
+}
+
+.lesson-row-select__toggle[aria-checked='true'] {
+  color: var(--accent);
+}
+
+.selection-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.selection-bar__count {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-3);
+}
+
+.page-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 820px) {
+  .slideshow__bar {
+    align-items: flex-start;
+  }
+
+  .slideshow__stage {
+    max-width: none;
+  }
+
+  .slideshow__slide {
+    min-height: 30vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slideshow *,
+  .slideshow *::before,
+  .slideshow *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

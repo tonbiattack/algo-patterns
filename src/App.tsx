@@ -147,6 +147,11 @@ const CasesPage = page(() =>
     default: module.CasesPage,
   })),
 );
+const SlideshowPage = page(() =>
+  import("./pages/SlideshowPage").then((module) => ({
+    default: module.SlideshowPage,
+  })),
+);
 const NotFoundPage = page(() =>
   import("./pages/NotFoundPage").then((module) => ({
     default: module.NotFoundPage,
@@ -189,6 +194,7 @@ export function App() {
         <Route path="plan" element={<PlanPage />} />
           <Route path="course" element={<CoursePage />} />
           <Route path="edge-cases" element={<EdgeCasesPage />} />
+          <Route path="slideshow" element={<SlideshowPage />} />
         <Route path="compare/:id" element={<ComparisonPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

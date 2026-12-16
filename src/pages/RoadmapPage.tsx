@@ -34,7 +34,7 @@ const ADVICE_EN: Record<CategoryId, string> = {
   math: 'Remainders and primes are patterns of repeated ranges. Check zero division, overflow and negative remainders first.',
 };
 export function RoadmapPage() {
-  const { locale } = useLocale();
+  const { locale, t } = useLocale();
   const en = locale === 'en';
   const titleOf = (lesson: Lesson) => (en ? (LESSON_EN[lesson.id]?.title ?? lesson.title) : lesson.title);
   const { seen, reset } = useProgress();
@@ -61,6 +61,14 @@ export function RoadmapPage() {
             {en ? 'Reset learning history' : '学習の記録をリセット'}
           </button>
         </p>
+        <p className="page-head__actions">
+          <Link className="btn btn--sm" to="/slideshow?scope=all">
+            {t('slideshow.startAll')}
+          </Link>
+          <Link className="btn btn--ghost btn--sm" to="/slideshow?scope=review">
+            {t('slideshow.startReview')}
+          </Link>
+        </p>
       </header>
 
       <div className="roadmap">
@@ -85,6 +93,11 @@ export function RoadmapPage() {
                 <div className="meter" aria-hidden="true">
                   <span style={{ width: `${percent}%` }} />
                 </div>
+                <p className="page-head__actions">
+                  <Link className="btn btn--ghost btn--sm" to={`/slideshow?scope=category&category=${category.id}`}>
+                    {t('slideshow.startCategory')}
+                  </Link>
+                </p>
               </div>
 
               <div className="phase__list">

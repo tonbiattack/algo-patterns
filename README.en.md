@@ -20,6 +20,7 @@ Algo Atlas is a learning site for applied algorithm patterns, available in Japan
 - **Editable inputs** — change the input, try presets and boundary cases. No arbitrary code execution.
 - **Pattern-selection quiz** — 15 questions about choosing a pattern from problem features.
 - **Learning roadmap and progress** — progress is stored only in `localStorage`.
+- **Slideshow mode** — play lessons continuously from all lessons, a category, difficulty, selection, unseen/weak areas, or due reviews. Reading time and diagram speed are set independently; supports loops (once/count/infinite), shuffle, repeating with different inputs, fullscreen, and screen wake lock. Auto-display does not count as completing a lesson.
 - **Accessible** — responsive, dark mode, keyboard controls, `prefers-reduced-motion`, and no color-only state.
 
 ## Screenshots
