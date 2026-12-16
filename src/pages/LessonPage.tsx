@@ -21,18 +21,11 @@ import { VerificationBadge } from '../components/VerificationBadge';
 import { ChevronLeft, ChevronRight } from '../components/icons';
 import { NC_BY_LESSON, NC_PROBLEMS } from '../data/neetcode';
 import { buildShareUrl, encodeInput, parseShare, shareContents, SHARE_MAX_INPUT } from '../lib/share';
+import { safeRun } from '../lib/safe-run';
 
 const FALLBACK_FRAME: Frame = {
   caption: '入力を読み取れませんでした。入力欄を直して「更新」を押してください。',
 };
-
-function safeRun(lesson: Lesson, raw: string): { trace?: Trace; error?: string } {
-  try {
-    return { trace: lesson.run(raw) };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : '入力の解析に失敗しました。' };
-  }
-}
 
 function LessonView({ lesson }: { lesson: Lesson }) {
   const { locale, t } = useLocale();
@@ -183,6 +176,11 @@ function LessonView({ lesson }: { lesson: Lesson }) {
           {locale === 'en' ? `About ${estimateLessonMinutes(lesson)} min (estimated)` : `目安 ${estimateLessonMinutes(lesson)} 分（推定）`}
         </p>
         <VerificationBadge lesson={lesson} />
+        <p className="lesson-head__slideshow">
+          <Link className="btn btn--ghost btn--sm" to={`/slideshow?scope=custom&ids=${encodeURIComponent(lesson.id)}`}>
+            {t('slideshow.startFromLesson')}
+          </Link>
+        </p>
       </header>
 
       <div className="lesson-grid">

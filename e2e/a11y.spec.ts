@@ -26,6 +26,7 @@ const PAGES = [
   { path: "./#/cases", name: "実務事例" },
   { path: "./#/diagnose", name: "診断" },
   { path: "./#/map", name: "つながり" },
+  { path: "./#/slideshow?scope=custom&ids=two-sum", name: "スライドショー" },
 ];
 
 for (const target of PAGES) {

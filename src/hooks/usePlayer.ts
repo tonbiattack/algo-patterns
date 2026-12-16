@@ -22,6 +22,10 @@ interface PlayerOptions {
   respectReducedMotion?: boolean;
   /** これが変わると先頭に戻る（入力の変更など） */
   resetKey?: string;
+  /** 初期速度（指定時は保存値より優先） */
+  initialSpeed?: Speed;
+  /** 速度変更を localStorage に保存するか（スライドショーでは保存しない） */
+  persistSpeed?: boolean;
 }
 
 /**
@@ -34,6 +38,8 @@ export function usePlayer(stepCount: number, options: PlayerOptions = {}) {
     autoPlay = false,
     respectReducedMotion = true,
     resetKey = '',
+    initialSpeed,
+    persistSpeed = true,
   } = options;
   const lastIndex = Math.max(0, stepCount - 1);
 
@@ -44,15 +50,19 @@ export function usePlayer(stepCount: number, options: PlayerOptions = {}) {
     if (!respectReducedMotion) return true;
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
-  const [speed, setSpeedState] = useState<Speed>(readStoredSpeed);
-  const setSpeed = useCallback((value: Speed) => {
-    setSpeedState(value);
-    try {
-      window.localStorage.setItem(SPEED_STORAGE_KEY, String(value));
-    } catch {
-      // 保存できない環境ではその場の設定だけで動かす
-    }
-  }, []);
+  const [speed, setSpeedState] = useState<Speed>(() => initialSpeed ?? readStoredSpeed());
+  const setSpeed = useCallback(
+    (value: Speed) => {
+      setSpeedState(value);
+      if (!persistSpeed) return;
+      try {
+        window.localStorage.setItem(SPEED_STORAGE_KEY, String(value));
+      } catch {
+        // 保存できない環境ではその場の設定だけで動かす
+      }
+    },
+    [persistSpeed],
+  );
   const timer = useRef<number | null>(null);
 
   // ステップ数や入力が変わったら先頭に戻す。レンダー中の状態調整として扱う

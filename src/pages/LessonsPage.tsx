@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   CATEGORIES,
   DIFFICULTY_LABEL,
@@ -10,7 +11,7 @@ import {
 import { LESSONS } from '../lessons';
 import { useProgress } from '../hooks/useProgress';
 import { LessonRow } from '../components/LessonRow';
-import { Search } from '../components/icons';
+import { ArrowRight, Search } from '../components/icons';
 import { useLocale } from '../i18n/useLocale';
 import { CATEGORY_EN, DIFFICULTY_EN } from '../i18n/categories';
 import { patternText } from '../i18n/patterns';
@@ -27,6 +28,8 @@ export function LessonsPage() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
   const [difficulty, setDifficulty] = useState<DifficultyFilter>('all');
+  const [selectMode, setSelectMode] = useState(false);
+  const [selected, setSelected] = useState<string[]>([]);
   const { seen } = useProgress();
 
   const visible = useMemo(() => {
@@ -56,6 +59,18 @@ export function LessonsPage() {
     setDifficulty('all');
   };
 
+  const toggleSelected = (id: string) => {
+    setSelected((current) => (current.includes(id) ? current.filter((item) => item !== id) : [...current, id]));
+  };
+
+  const params = new URLSearchParams();
+  if (category !== 'all') params.set('category', category);
+  if (difficulty !== 'all') params.set('difficulty', difficulty);
+  if (query.trim()) params.set('q', query.trim());
+  const filterQuery = params.toString();
+  const slideshowHref = `/slideshow?scope=${filterQuery ? 'filtered' : 'all'}${filterQuery ? `&${filterQuery}` : ''}`;
+  const selectedHref = `/slideshow?scope=custom&ids=${selected.map(encodeURIComponent).join(',')}`;
+
   return (
     <div className="shell">
       {locale === "en" ? <p className="i18n-notice">{t("home.notice")}</p> : null}
@@ -64,6 +79,14 @@ export function LessonsPage() {
         <p className="page-head__lead">{t("lessons.lead")}</p>
         <p className="page-head__meta">
           <b>{LESSONS.length}</b> {t("lessons.count")}
+        </p>
+        <p className="page-head__actions">
+          <Link className="btn btn--sm" to={slideshowHref}>
+            {t("slideshow.startFiltered")} <ArrowRight size={15} />
+          </Link>
+          <Link className="btn btn--ghost btn--sm" to="/slideshow?scope=all">
+            {t("slideshow.startAll")}
+          </Link>
         </p>
       </header>
 
@@ -83,6 +106,17 @@ export function LessonsPage() {
           <span className="filterbar__count" aria-live="polite">
             {visible.length} / {LESSONS.length}
           </span>
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={selectMode}
+            onClick={() => {
+              setSelectMode((value) => !value);
+              setSelected([]);
+            }}
+          >
+            {t("slideshow.select")}
+          </button>
         </div>
 
         <div className="filter-row">
@@ -129,11 +163,56 @@ export function LessonsPage() {
         </div>
       </div>
 
+      {selectMode ? (
+        <div className="selection-bar">
+          <span className="selection-bar__count">
+            {t("slideshow.selectedCount")} {selected.length}
+          </span>
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={() => setSelected(visible.map((lesson) => lesson.id))}
+          >
+            {t("slideshow.selectAll")}
+          </button>
+          <button
+            type="button"
+            className="btn btn--ghost btn--sm"
+            onClick={() => setSelected([])}
+          >
+            {t("slideshow.clearSelection")}
+          </button>
+          {selected.length > 0 ? (
+            <Link className="btn btn--sm" to={selectedHref}>
+              {t("slideshow.startSelected")}
+            </Link>
+          ) : (
+            <span className="selection-bar__count">{t("slideshow.selectHint")}</span>
+          )}
+        </div>
+      ) : null}
+
       {visible.length > 0 ? (
         <div className="lesson-list">
-          {visible.map((lesson) => (
-            <LessonRow key={lesson.id} lesson={lesson} done={seen.includes(lesson.id)} />
-          ))}
+          {visible.map((lesson) =>
+            selectMode ? (
+              <div className="lesson-row-select" key={lesson.id}>
+                <button
+                  type="button"
+                  className="lesson-row-select__toggle"
+                  role="checkbox"
+                  aria-checked={selected.includes(lesson.id)}
+                  aria-label={`${t("slideshow.select")} ${lesson.title}`}
+                  onClick={() => toggleSelected(lesson.id)}
+                >
+                  {selected.includes(lesson.id) ? '✓' : '○'}
+                </button>
+                <LessonRow lesson={lesson} done={seen.includes(lesson.id)} />
+              </div>
+            ) : (
+              <LessonRow key={lesson.id} lesson={lesson} done={seen.includes(lesson.id)} />
+            ),
+          )}
         </div>
       ) : (
         <div className="empty">

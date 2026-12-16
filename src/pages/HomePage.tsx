@@ -86,6 +86,9 @@ export function HomePage() {
             <Link className="btn btn--ghost" to="/roadmap">
               {t("home.roadmap")}
             </Link>
+            <Link className="btn btn--ghost" to="/slideshow?scope=all">
+              {t("slideshow.start")}
+            </Link>
             <button
               type="button"
               className="btn btn--ghost"
