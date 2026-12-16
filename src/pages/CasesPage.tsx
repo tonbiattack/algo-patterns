@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { NewTabLink } from "../components/NewTabLink"
 import { CASE_STUDIES, type CaseEvidence } from "../data/cases";
 import { LESSONS } from "../lessons";
 import { useLocale } from "../i18n/useLocale";
@@ -193,9 +193,9 @@ export function CasesPage() {
                       <span className="muted">{en ? "No lesson yet (candidate)" : "未収録（教材化の候補）"}</span>
                     ) : (
                       item.lessonIds.map((id) => (
-                        <Link key={id} to={`/lessons/${id}`}>
+                        <NewTabLink key={id} to={`/lessons/${id}`}>
                           {lessonTitle(id, en)}
-                        </Link>
+                        </NewTabLink>
                       ))
                     )}
                   </div>

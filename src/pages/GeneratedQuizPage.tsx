@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { NewTabLink } from "../components/NewTabLink"
+import { useSearchParams } from "react-router-dom";
 import { getLesson } from "../lessons";
 import type { Difficulty } from "../engine/lesson";
 import { useReview } from "../hooks/useReview";
@@ -293,9 +294,9 @@ export function GeneratedQuizPage() {
           <span className="quiz-chip">{categoryLabel ? categoryLabel[locale] : question.category}</span>
           <span className="quiz-chip">{DIFFICULTY_LABEL[question.difficulty][locale]}</span>
           {lesson ? (
-            <Link className="quiz-chip quiz-chip--link" to={`/lessons/${lesson.id}`}>
+            <NewTabLink className="quiz-chip quiz-chip--link" to={`/lessons/${lesson.id}`}>
               {en ? "Related lesson" : "関連教材"}
-            </Link>
+            </NewTabLink>
           ) : null}
         </div>
         <p className="quiz-prompt">{question.prompt[locale]}</p>

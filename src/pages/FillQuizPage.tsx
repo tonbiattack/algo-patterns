@@ -1,4 +1,5 @@
 import { useArrowKeys } from "../hooks/useArrowKeys";
+import { NewTabLink } from '../components/NewTabLink'
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { buildFillQuestions, LANGUAGE_LABEL, type FillQuestion } from '../data/fill-quiz';
@@ -167,7 +168,7 @@ function FillQuizSession({ seed }: { seed: number }) {
               </span>
               <p>{question.explanation}</p>
               <p>
-                <Link to={`/lessons/${question.lessonId}?step=${question.stepIndex + 1}`}>{en ? 'Open this line in the lesson' : 'この行が出るステップから教材で見る'}</Link>
+                <NewTabLink to={`/lessons/${question.lessonId}?step=${question.stepIndex + 1}`}>{en ? 'Open this line in the lesson' : 'この行が出るステップから教材で見る'}</NewTabLink>
               </p>
               <div className="quiz-result__actions">
                 <button type="button" className="btn" onClick={next}>

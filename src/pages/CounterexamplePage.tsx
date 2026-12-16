@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { NewTabLink } from "../components/NewTabLink"
 import {
   COUNTEREXAMPLE_PATTERNS,
   type CounterexamplePattern,
@@ -178,9 +178,9 @@ export function CounterexamplePage() {
 
         <p className="quiz-context">
           {en ? "Related: " : "関連: "}
-          <Link to="/lessons?category=search-stack">{en ? "Binary search and intervals" : "二分探索と区間"}</Link>{" "}
-          {en ? "·" : "・"} <Link to="/lessons?category=graph-tree">{en ? "Shortest paths" : "グラフの最短経路"}</Link> ・{" "}
-          <Link to="/lessons?category=dp-backtracking">{en ? "Dynamic programming" : "動的計画法"}</Link>
+          <NewTabLink to="/lessons?category=search-stack">{en ? "Binary search and intervals" : "二分探索と区間"}</NewTabLink>{" "}
+          {en ? "·" : "・"} <NewTabLink to="/lessons?category=graph-tree">{en ? "Shortest paths" : "グラフの最短経路"}</NewTabLink> ・{" "}
+          <NewTabLink to="/lessons?category=dp-backtracking">{en ? "Dynamic programming" : "動的計画法"}</NewTabLink>
         </p>
       </div>
     </div>

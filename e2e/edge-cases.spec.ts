@@ -14,12 +14,11 @@ test.describe('境界値と壊れた入力', () => {
 
     await page.getByRole('button', { name: /すべて/ }).click()
     await expect(page.locator('.edge-card')).toHaveCount(7)
-    await page
-      .locator('.edge-card')
-      .first()
-      .getByRole('link')
-      .click()
-    await expect(page.getByRole('heading', { level: 1 })).not.toContainText(
+    const [popup] = await Promise.all([
+      page.waitForEvent('popup'),
+      page.locator('.edge-card').first().getByRole('link').click(),
+    ])
+    await expect(popup.getByRole('heading', { level: 1 })).not.toContainText(
       '境界値と壊れた入力',
     )
   })

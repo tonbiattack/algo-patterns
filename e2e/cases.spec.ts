@@ -33,14 +33,17 @@ test.describe("実務事例", () => {
 
   test("関連する図版へ移動できる", async ({ page }) => {
     await page.goto("./#/cases");
-    await page
-      .getByRole("article")
-      .filter({ hasText: "2 つのテーブルを ID で突き合わせる" })
-      .getByRole("link", { name: "2 数の和" })
-      .click();
-    await expect(page).toHaveURL(/#\/lessons\/two-sum/);
+    const [popup] = await Promise.all([
+      page.waitForEvent("popup"),
+      page
+        .getByRole("article")
+        .filter({ hasText: "2 つのテーブルを ID で突き合わせる" })
+        .getByRole("link", { name: "2 数の和" })
+        .click(),
+    ]);
+    await expect(popup).toHaveURL(/#\/lessons\/two-sum/);
     await expect(
-      page.getByRole("heading", { level: 1, name: /2 数の和/ }),
+      popup.getByRole("heading", { level: 1, name: /2 数の和/ }),
     ).toBeVisible();
   });
 });

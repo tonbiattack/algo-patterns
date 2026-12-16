@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { NewTabLink } from '../components/NewTabLink'
 import { Link, useSearchParams } from 'react-router-dom';
 import { useLocale } from '../i18n/useLocale';
 import type { TranslationKey } from '../i18n';
@@ -474,7 +475,7 @@ export function QuizGamePage() {
               {lesson ? (
                 <p>
                   {t('quiz.figure')}{' '}
-                  <Link to={`/lessons/${lesson.id}`}>{lessonTitle}</Link>
+                  <NewTabLink to={`/lessons/${lesson.id}`}>{lessonTitle}</NewTabLink>
                 </p>
               ) : null}
             </div>

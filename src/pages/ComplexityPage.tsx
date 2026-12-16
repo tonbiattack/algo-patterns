@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { NewTabLink } from '../components/NewTabLink'
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/icons';
 import { LESSON_BY_ID } from '../lessons';
@@ -304,7 +305,7 @@ export function ComplexityPage() {
               return (
                 <tr key={algorithm.id}>
                   <th scope="row">
-                    {lesson ? <Link to={`/lessons/${lesson.id}`}>{lesson.title}</Link> : algorithm.label}
+                    {lesson ? <NewTabLink to={`/lessons/${lesson.id}`}>{lesson.title}</NewTabLink> : algorithm.label}
                     <span className="cell-note">
                       {algorithm.label}（{algorithm.counts}回数）
                     </span>

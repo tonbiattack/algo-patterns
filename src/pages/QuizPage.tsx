@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NewTabLink } from "../components/NewTabLink"
 import { useLocale } from "../i18n/useLocale";
 import { Link } from "react-router-dom";
 import { QUIZ, type QuizItem } from "../data/quiz";
@@ -106,9 +107,9 @@ export function QuizPage() {
                     </span>
                     <span>
                       {lesson ? (
-                        <Link to={`/lessons/${lesson.id}`}>
+                        <NewTabLink to={`/lessons/${lesson.id}`}>
                           {titleOf(lesson.id, lesson.title)}
-                        </Link>
+                        </NewTabLink>
                       ) : (
                         quiz.prompt.slice(0, 40) + "…"
                       )}
@@ -245,9 +246,9 @@ export function QuizPage() {
               {lesson ? (
                 <p>
                   {t("quiz.figure")}{" "}
-                  <Link to={`/lessons/${lesson.id}`}>
+                  <NewTabLink to={`/lessons/${lesson.id}`}>
                     {titleOf(lesson.id, lesson.title)}
-                  </Link>
+                  </NewTabLink>
                 </p>
               ) : null}
             </div>

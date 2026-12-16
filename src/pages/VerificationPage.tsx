@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { NewTabLink } from "../components/NewTabLink"
 import { CATEGORIES } from "../engine/lesson";
 import type { Lesson } from "../engine/lesson";
 import { LESSONS } from "../lessons";
@@ -257,9 +258,9 @@ export function VerificationPage() {
               <ul>
                 {lessons.map((lesson) => (
                   <li key={lesson.id}>
-                    <Link to={`/lessons/${lesson.id}`}>
+                    <NewTabLink to={`/lessons/${lesson.id}`}>
                       {String(lesson.plate).padStart(3, "0")} {en ? (LESSON_EN[lesson.id]?.title ?? lesson.title) : lesson.title}
-                    </Link>
+                    </NewTabLink>
                   </li>
                 ))}
               </ul>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { NewTabLink } from '../components/NewTabLink'
 import { Link, useSearchParams } from 'react-router-dom';
 import { getLesson } from '../lessons';
 import { CATEGORIES, type CategoryId, type Difficulty } from '../engine/lesson';
@@ -323,7 +324,7 @@ export function RandomQuizPage() {
                     </span>
                     <span>
                       {lesson ? (
-                        <Link to={`/lessons/${lesson.id}`}>{LESSON_EN[lesson.id]?.title ?? lesson.title}</Link>
+                        <NewTabLink to={`/lessons/${lesson.id}`}>{LESSON_EN[lesson.id]?.title ?? lesson.title}</NewTabLink>
                       ) : (
                         round.item.id
                       )}
@@ -437,7 +438,7 @@ export function RandomQuizPage() {
               ) : null}
               {lesson ? (
                 <p>
-                  {en ? "Lesson: " : "図版: "}<Link to={`/lessons/${lesson.id}`}>{LESSON_EN[lesson.id]?.title ?? lesson.title}</Link>
+                  {en ? "Lesson: " : "図版: "}<NewTabLink to={`/lessons/${lesson.id}`}>{LESSON_EN[lesson.id]?.title ?? lesson.title}</NewTabLink>
                 </p>
               ) : null}
             </div>

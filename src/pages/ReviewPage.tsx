@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { NewTabLink } from "../components/NewTabLink"
 import { useLocale } from "../i18n/useLocale";
 import { useReview } from "../hooks/useReview";
 import { getLesson } from "../lessons";
@@ -70,7 +71,7 @@ export function ReviewPage() {
                   <p className="review__category">{en ? QUIZ_CATEGORY_EN[card.category] ?? card.category : card.category}</p>
                   <p className="review__lesson">
                     {getLesson(card.lessonId) ? (
-                      <Link to={`/lessons/${card.lessonId}`}>{getLesson(card.lessonId)?.title}</Link>
+                      <NewTabLink to={`/lessons/${card.lessonId}`}>{getLesson(card.lessonId)?.title}</NewTabLink>
                     ) : (
                       card.lessonId
                     )}
