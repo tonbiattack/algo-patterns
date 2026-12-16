@@ -90,6 +90,12 @@ const DailyPage = page(() =>
   import("./pages/DailyPage").then((module) => ({ default: module.DailyPage }))
 );
 
+const QuizGamePage = page(() =>
+  import("./pages/QuizGamePage").then((module) => ({
+    default: module.QuizGamePage,
+  })),
+);
+
 const HistoryPage = page(() =>
   import("./pages/HistoryPage").then((module) => ({ default: module.HistoryPage }))
 );
@@ -183,6 +189,7 @@ export function App() {
         <Route path="review" element={<ReviewPage />} />
         <Route path="history" element={<HistoryPage />} />
         <Route path="daily" element={<DailyPage />} />
+        <Route path="quiz/game" element={<QuizGamePage />} />
         <Route path="verification" element={<VerificationPage />} />
         <Route path="complexity" element={<ComplexityPage />} />
         <Route path="diagnose" element={<DiagnosePage />} />

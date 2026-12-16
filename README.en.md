@@ -19,6 +19,7 @@ Algo Atlas is a learning site for applied algorithm patterns, available in Japan
 - **Code in three languages** — TypeScript, Python, and Go, with copy and line highlighting (TypeScript).
 - **Editable inputs** — change the input, try presets and boundary cases. No arbitrary code execution.
 - **Pattern-selection quiz** — 15 questions about choosing a pattern from problem features.
+- **Quiz game "Algorithm Rush"** — a timed run mixing 15 pattern-selection questions and 26 complexity questions, with three lives and a shrinking clock. A streak multiplier and speed bonus grow the score; ranks and high scores are saved in the browser. Escape or a button ends the run at any time to show the result, and Enter starts another attempt immediately.
 - **Learning roadmap and progress** — progress is stored only in `localStorage`.
 - **Slideshow mode** — play lessons continuously from all lessons, a category, difficulty, selection, unseen/weak areas, or due reviews. Reading time and diagram speed are set independently; supports loops (once/count/infinite), shuffle, repeating with different inputs, fullscreen, and screen wake lock. Auto-display does not count as completing a lesson.
 - **Accessible** — responsive, dark mode, keyboard controls, `prefers-reduced-motion`, and no color-only state.

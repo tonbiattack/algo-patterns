@@ -227,6 +227,12 @@ export function HomePage() {
               {tt('初心者・実務・競プロの 3 コース。章ごとに目標と確認クイズがあり、次の 1 枚が分かる。', 'Three courses: beginner, practical, and competitive. Each chapter has a goal, a checkpoint, and a clear next lesson.')}
             </p>
           </Link>
+          <Link className="tool-card" to="/quiz/game">
+            <h3>{tt('秒読みクイズゲーム', 'Timed quiz game')}</h3>
+            <p>
+              {tt('3 つのライフと制限時間で解き続ける。コンボと速度でスコアを伸ばし、自己ベストを更新する。', 'Keep answering with three lives and a shrinking clock. Build combos and speed for a higher score.')}
+            </p>
+          </Link>
           <Link className="tool-card" to="/verification">
             <h3>{tt('何を確かめたか', 'What has been verified')}</h3>
             <p>

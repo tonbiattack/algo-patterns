@@ -31,6 +31,7 @@ import { HistoryPage } from "./pages/HistoryPage";
 import { CoursePage } from "./pages/CoursePage";
 import { PlanPage } from "./pages/PlanPage";
 import { GeneratedQuizPage } from "./pages/GeneratedQuizPage";
+import { QuizGamePage } from "./pages/QuizGamePage";
 import { SlideshowPage } from "./pages/SlideshowPage";
 
 function renderAt(path: string) {
@@ -47,6 +48,7 @@ function renderAt(path: string) {
         <Route path="/quiz/fill" element={<FillQuizPage />} />
         <Route path="/quiz/counterexample" element={<CounterexamplePage />} />
         <Route path="/quiz/bugs" element={<BugsQuizPage />} />
+        <Route path="/quiz/game" element={<QuizGamePage />} />
         <Route path="/review" element={<ReviewPage />} />
         <Route path="/daily" element={<DailyPage />} />
         <Route path="/roadmap" element={<RoadmapPage />} />
